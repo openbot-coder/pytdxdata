@@ -1,0 +1,142 @@
+[
+ {
+  "category": 0,
+  "market": 42,
+  "code": "IMCI",
+  "name": "上期有色",
+  "desc": ""
+ },
+ {
+  "category": 0,
+  "market": 42,
+  "code": "T001",
+  "name": "通达信商品",
+  "desc": ""
+ },
+ {
+  "category": 0,
+  "market": 42,
+  "code": "T002",
+  "name": "农产品",
+  "desc": ""
+ },
+ {
+  "category": 0,
+  "market": 42,
+  "code": "T003",
+  "name": "工业品",
+  "desc": ""
+ },
+ {
+  "category": 0,
+  "market": 42,
+  "code": "T004",
+  "name": "谷物板块",
+  "desc": ""
+ },
+ {
+  "category": 0,
+  "market": 42,
+  "code": "T005",
+  "name": "油脂板块",
+  "desc": ""
+ },
+ {
+  "category": 0,
+  "market": 42,
+  "code": "T006",
+  "name": "石油板块",
+  "desc": ""
+ },
+ {
+  "category": 0,
+  "market": 42,
+  "code": "T007",
+  "name": "化工板块",
+  "desc": ""
+ },
+ {
+  "category": 0,
+  "market": 42,
+  "code": "T008",
+  "name": "钢铁板块",
+  "desc": ""
+ },
+ {
+  "category": 0,
+  "market": 42,
+  "code": "T009",
+  "name": "有色板块",
+  "desc": ""
+ },
+ {
+  "category": 0,
+  "market": 42,
+  "code": "T010",
+  "name": "软商品板块",
+  "desc": ""
+ },
+ {
+  "category": 0,
+  "market": 42,
+  "code": "T011",
+  "name": "建材板块",
+  "desc": ""
+ },
+ {
+  "category": 0,
+  "market": 42,
+  "code": "T012",
+  "name": "贵金属",
+  "desc": ""
+ },
+ {
+  "category": 0,
+  "market": 42,
+  "code": "T013",
+  "name": "煤炭板块",
+  "desc": ""
+ },
+ {
+  "category": 0,
+  "market": 42,
+  "code": "T014",
+  "name": "煤化工板块",
+  "desc": ""
+ },
+ {
+  "category": 0,
+  "market": 42,
+  "code": "T015",
+  "name": "铁合金板块",
+  "desc": ""
+ },
+ {
+  "category": 0,
+  "market": 42,
+  "code": "T016",
+  "name": "饲料板块",
+  "desc": ""
+ },
+ {
+  "category": 0,
+  "market": 42,
+  "code": "T030",
+  "name": "金融期货",
+  "desc": ""
+ },
+ {
+  "category": 0,
+  "market": 42,
+  "code": "T031",
+  "name": "油脂链",
+  "desc": ""
+ },
+ {
+  "category": 0,
+  "market": 42,
+  "code": "T032",
+  "name": "玉米链",
+  "desc": ""
+ }
+]

@@ -1,0 +1,10002 @@
+[
+ {
+  "market": 1,
+  "code": "999999",
+  "name": "上证指数",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3476.881591796875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "999998",
+  "name": "Ａ股指数",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3645.68212890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "999997",
+  "name": "Ｂ股指数",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 260.7008972167969,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000001",
+  "name": "上证指数",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3476.881591796875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000002",
+  "name": "Ａ股指数",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3645.68212890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000003",
+  "name": "Ｂ股指数",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 260.7008972167969,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000004",
+  "name": "工业指数",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2986.306640625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000005",
+  "name": "商业指数",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2507.95849609375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000006",
+  "name": "地产指数",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3522.905517578125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000007",
+  "name": "公用指数",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4200.29443359375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000008",
+  "name": "综合指数",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3606.869384765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000009",
+  "name": "上证380",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5437.9501953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000010",
+  "name": "上证180",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 8846.6357421875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000011",
+  "name": "基金指数",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 6145.35791015625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000012",
+  "name": "国债指数",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 232.20689392089844,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000015",
+  "name": "红利指数",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3302.6826171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000016",
+  "name": "上证50",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2753.7080078125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000017",
+  "name": "新综指",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2938.488037109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000018",
+  "name": "180金融",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5688.73828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000019",
+  "name": "治理指数",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1163.824951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000020",
+  "name": "中型综指",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1323.8924560546875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000021",
+  "name": "180治理",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1024.496826171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000022",
+  "name": "沪公司债",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 260.3965759277344,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000025",
+  "name": "180基建",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1730.5184326171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000026",
+  "name": "180资源",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4597.85546875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000027",
+  "name": "180运输",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 746.6962280273438,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000028",
+  "name": "180成长",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3177.97900390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000029",
+  "name": "180价值",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4396.38818359375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000030",
+  "name": "180R成长",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2145.776123046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000031",
+  "name": "180R价值",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3173.322265625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000032",
+  "name": "上证能源",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2250.286865234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000033",
+  "name": "上证材料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2661.3818359375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000034",
+  "name": "上证工业",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1877.6109619140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000035",
+  "name": "上证可选",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1998.67578125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000036",
+  "name": "上证消费",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 9601.1767578125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000037",
+  "name": "上证医药",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5906.1884765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000038",
+  "name": "上证金融",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5686.39599609375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000039",
+  "name": "上证信息",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4739.2490234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000040",
+  "name": "上证电信",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3531.5029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000041",
+  "name": "上证公用",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2575.6640625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000042",
+  "name": "上证央企",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1790.6051025390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000043",
+  "name": "超大盘",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2427.535888671875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000044",
+  "name": "上证中盘",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4041.942626953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000045",
+  "name": "上证小盘",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4522.84814453125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000046",
+  "name": "上证中小",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4295.17041015625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000047",
+  "name": "上证全指",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3427.318603515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000048",
+  "name": "责任指数",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1285.6173095703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000049",
+  "name": "上证民企",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1547.9906005859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000050",
+  "name": "50等权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2169.078125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000051",
+  "name": "180等权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 8307.5400390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000052",
+  "name": "50基本",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2917.779541015625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000053",
+  "name": "180基本",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 11920.93359375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000054",
+  "name": "上证海外",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1408.7508544921875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000055",
+  "name": "上证地企",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1383.158447265625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000056",
+  "name": "上证国企",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1198.12060546875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000057",
+  "name": "全指成长",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3114.27880859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000058",
+  "name": "全指价值",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4566.41015625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000059",
+  "name": "全R成长",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2698.723876953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000060",
+  "name": "全R价值",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4176.13427734375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000061",
+  "name": "沪企债30",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 185.73060607910156,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000062",
+  "name": "上证沪企",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1837.072265625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000063",
+  "name": "上证周期",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3650.07470703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000064",
+  "name": "非周期",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3124.685791015625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000065",
+  "name": "上证龙头",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3285.594482421875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000066",
+  "name": "上证商品",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2981.741943359375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000067",
+  "name": "上证新兴",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 7244.001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000068",
+  "name": "上证资源",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3382.292236328125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000069",
+  "name": "消费80",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4227.39111328125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000070",
+  "name": "能源等权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2945.60400390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000071",
+  "name": "材料等权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3731.32470703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000072",
+  "name": "工业等权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2558.447998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000073",
+  "name": "可选等权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2355.706298828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000074",
+  "name": "消费等权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 6102.189453125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000075",
+  "name": "医药等权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5812.02490234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000076",
+  "name": "金融等权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5548.04541015625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000077",
+  "name": "信息等权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5569.65087890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000078",
+  "name": "电信等权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3042.6552734375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000079",
+  "name": "公用等权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2500.615234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000090",
+  "name": "上证流通",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1216.6517333984375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000091",
+  "name": "沪财中小",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 12044.5703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000092",
+  "name": "资源50",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4002.260009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000093",
+  "name": "180分层",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 10972.8837890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000094",
+  "name": "上证上游",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3703.88134765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000095",
+  "name": "上证中游",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3219.302001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000096",
+  "name": "上证下游",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3743.8095703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000097",
+  "name": "高端装备",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 9848.0673828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000098",
+  "name": "上证F200",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5220.6943359375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000099",
+  "name": "上证F300",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 7793.6689453125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000100",
+  "name": "上证F500",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5807.248046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000101",
+  "name": "5年信用",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 258.6856994628906,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000102",
+  "name": "沪投资品",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 6023.10546875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000103",
+  "name": "沪消费品",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 6671.57666015625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000104",
+  "name": "380能源",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1298.803955078125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000105",
+  "name": "380材料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4149.1572265625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000106",
+  "name": "380工业",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4497.9716796875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000107",
+  "name": "380可选",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4211.38720703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000108",
+  "name": "380消费",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 10416.6533203125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000109",
+  "name": "380医药",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 8458.880859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000110",
+  "name": "380金融",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3551.209228515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000111",
+  "name": "380信息",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 8604.806640625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000112",
+  "name": "380电信",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 6355.501953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000113",
+  "name": "380公用",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2688.083740234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000114",
+  "name": "持续产业",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1101.106201171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000115",
+  "name": "380等权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 7347.4345703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000116",
+  "name": "信用100",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 206.61880493164062,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000117",
+  "name": "380成长",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3415.73779296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000118",
+  "name": "380价值",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 9303.263671875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000119",
+  "name": "380R成长",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3506.234619140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000120",
+  "name": "380R价值",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 8338.6865234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000121",
+  "name": "医药主题",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 6533.76416015625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000122",
+  "name": "农业主题",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1259.322021484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000123",
+  "name": "180动态",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5411.21044921875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000125",
+  "name": "180稳定",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 12519.73828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000126",
+  "name": "消费50",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 6395.9013671875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000128",
+  "name": "380基本",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 7962.2275390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000129",
+  "name": "180波动",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 14895.572265625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000130",
+  "name": "380波动",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 12263.162109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000131",
+  "name": "上证高新",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2640.645263671875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000132",
+  "name": "上证100",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4909.4013671875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000133",
+  "name": "上证150",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4779.09033203125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000134",
+  "name": "上证银行",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1129.8221435546875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000135",
+  "name": "180高贝",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5007.56640625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000136",
+  "name": "180低贝",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 13533.3408203125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000137",
+  "name": "380高贝",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4530.037109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000138",
+  "name": "380低贝",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 8398.416015625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000139",
+  "name": "上证转债",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 362.6387939453125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000141",
+  "name": "380动态",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2956.75830078125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000142",
+  "name": "380稳定",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 8865.72265625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000145",
+  "name": "优势资源",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 6688.142578125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000146",
+  "name": "优势制造",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5769.18896484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000147",
+  "name": "优势消费",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5496.3388671875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000148",
+  "name": "消费领先",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 8650.6875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000149",
+  "name": "180红利",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4571.7412109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000150",
+  "name": "380红利",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 11657.966796875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000151",
+  "name": "上国红利",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1611.57666015625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000152",
+  "name": "上央红利",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3072.920166015625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000153",
+  "name": "上民红利",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2944.4404296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000155",
+  "name": "市值百强",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2942.656005859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000158",
+  "name": "上证环保",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 903.9738159179688,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000159",
+  "name": "沪股通",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3091.212890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000160",
+  "name": "沪新丝路",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1916.566162109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000161",
+  "name": "沪中国造",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1312.575439453125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000162",
+  "name": "沪互联+",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2740.174072265625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000170",
+  "name": "50AH优选",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5309.48681640625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000300",
+  "name": "沪深300",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3900.54833984375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000510",
+  "name": "中证A500",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4615.0126953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000680",
+  "name": "科创综指",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1304.36572265625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000681",
+  "name": "科创价格",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1255.2010498046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000682",
+  "name": "科创信息",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1817.5892333984375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000683",
+  "name": "科创生物",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 812.2536010742188,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000685",
+  "name": "科创芯片",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2605.34326171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000687",
+  "name": "科创高装",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1007.8958740234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000688",
+  "name": "科创50",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1169.9913330078125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000689",
+  "name": "科创材料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 931.5645141601562,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000690",
+  "name": "科创成长",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1386.21435546875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000691",
+  "name": "科创ESG",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1123.3865966796875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000692",
+  "name": "科创新能",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 634.3663940429688,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000693",
+  "name": "科创机械",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1153.39892578125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000695",
+  "name": "科长三角",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 812.6697998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000697",
+  "name": "科大湾区",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1069.469482421875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000698",
+  "name": "科创100",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1192.7939453125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000699",
+  "name": "科创200",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1011.6069946289062,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000802",
+  "name": "500沪市",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 6235.42236328125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000814",
+  "name": "细分医药",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 7813.8662109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000819",
+  "name": "有色金属",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 6186.99658203125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000823",
+  "name": "800有色",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 7206.1884765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000827",
+  "name": "中证环保",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1303.177001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000847",
+  "name": "腾讯济安",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3026.1943359375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000849",
+  "name": "300非银",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 8642.2236328125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000851",
+  "name": "百发100",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 15674.529296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000852",
+  "name": "中证1000",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5531.837890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000853",
+  "name": "CSSW丝路",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1442.957275390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000854",
+  "name": "500原料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4334.734375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000855",
+  "name": "央视500",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1438.810791015625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000856",
+  "name": "500工业",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5297.22509765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000857",
+  "name": "500医药",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 9043.205078125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000858",
+  "name": "500信息",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 8830.2333984375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000860",
+  "name": "结构调整",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1118.7869873046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000863",
+  "name": "CS精准医",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2464.373046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000865",
+  "name": "上海国企",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1224.7864990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000867",
+  "name": "港中小企",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1845.15234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000869",
+  "name": "HK银行",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5213.3876953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000888",
+  "name": "上证收益",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4068.232421875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000891",
+  "name": "新兴综指",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1419.103759765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000901",
+  "name": "小康指数",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5820.8291015625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000903",
+  "name": "中证A100",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3735.9794921875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000905",
+  "name": "中证500",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5863.33642578125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000906",
+  "name": "中证800",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4229.5244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000913",
+  "name": "300医药",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 8074.1005859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000914",
+  "name": "300金融",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 6303.24267578125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000928",
+  "name": "中证能源",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3328.052490234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000932",
+  "name": "中证消费",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 13026.46875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000933",
+  "name": "中证医药",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 7466.8310546875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000934",
+  "name": "中证金融",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5804.85009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000935",
+  "name": "中证信息",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5371.8125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000974",
+  "name": "800金融",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 6567.25634765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000982",
+  "name": "500等权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 7474.82177734375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000986",
+  "name": "全指能源",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2568.89453125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000987",
+  "name": "全指材料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3563.79541015625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000989",
+  "name": "全指可选",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4160.85546875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000991",
+  "name": "全指医药",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 7967.6630859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000992",
+  "name": "全指金融",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5498.0830078125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "000993",
+  "name": "全指信息",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 7050.484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "888880",
+  "name": "新标准券",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1.0,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880001",
+  "name": "总市值",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 9476.330078125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880002",
+  "name": "流通市值",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 8380.76953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880007",
+  "name": "活筹市值",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4141.22998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880003",
+  "name": "平均股价",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 20.139999389648438,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880004",
+  "name": "成交均价",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 13.210000038146973,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880005",
+  "name": "涨跌家数",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2791.0,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880006",
+  "name": "停板家数",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 68.0,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880008",
+  "name": "全Ａ等权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1133.8599853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880009",
+  "name": "全Ａ中位",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 644.3800048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880011",
+  "name": "主板总值",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 6952.39013671875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880012",
+  "name": "主板流通",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 6518.25,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880017",
+  "name": "主板活筹",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2942.010009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880013",
+  "name": "主板平均",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 14.0600004196167,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880014",
+  "name": "主板均价",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 9.989999771118164,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880015",
+  "name": "主板涨跌",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1597.0,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880016",
+  "name": "主板停板",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 65.0,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880018",
+  "name": "主板等权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1077.050048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880019",
+  "name": "主板中位",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 686.489990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880031",
+  "name": "创业总值",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1303.300048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880032",
+  "name": "创业流通",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1040.6700439453125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880037",
+  "name": "创业活筹",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 721.7999877929688,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880033",
+  "name": "创业平均",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 22.81999969482422,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880034",
+  "name": "创业均价",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 20.3700008392334,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880035",
+  "name": "创业涨跌",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 706.0,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880036",
+  "name": "创业停板",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3.0,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880038",
+  "name": "创业等权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1106.72998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880039",
+  "name": "创业中位",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 569.0,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880041",
+  "name": "科创总值",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1155.3900146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880042",
+  "name": "科创流通",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 785.3499755859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880047",
+  "name": "科创活筹",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 454.1199951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880043",
+  "name": "科创平均",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 47.83000183105469,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880044",
+  "name": "科创均价",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 46.400001525878906,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880045",
+  "name": "科创涨跌",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 310.0,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880046",
+  "name": "科创停板",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 0.009999999776482582,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880048",
+  "name": "科创等权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 974.1500244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880049",
+  "name": "科创中位",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 449.739990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880071",
+  "name": "北证总值",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 65.23999786376953,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880077",
+  "name": "北证活筹",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 23.299999237060547,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880073",
+  "name": "北证平均",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 15.930000305175781,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880074",
+  "name": "北证均价",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 16.3700008392334,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880075",
+  "name": "北证涨跌",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 179.0,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880076",
+  "name": "北证停板",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 0.009999999776482582,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880078",
+  "name": "北证等权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1307.1099853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880079",
+  "name": "北证中位",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 735.8300170898438,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880096",
+  "name": "ETF等权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 815.8499755859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880097",
+  "name": "REITs",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4.070000171661377,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880098",
+  "name": "可转债",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 131.74000549316406,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880099",
+  "name": "通用回购",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 137.13999938964844,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880081",
+  "name": "轮动趋势",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1389.1099853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880082",
+  "name": "板块趋势",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 464.17999267578125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880201",
+  "name": "黑龙江",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 683.8900146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880202",
+  "name": "新疆板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 782.469970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880203",
+  "name": "吉林板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 659.260009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880204",
+  "name": "甘肃板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1001.6699829101562,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880205",
+  "name": "辽宁板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 842.030029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880206",
+  "name": "青海板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1338.6500244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880207",
+  "name": "北京板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2156.10009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880208",
+  "name": "陕西板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1568.9000244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880209",
+  "name": "天津板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1352.4200439453125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880210",
+  "name": "广西板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 856.219970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880211",
+  "name": "河北板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 912.0700073242188,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880212",
+  "name": "广东板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2325.360107421875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880213",
+  "name": "河南板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1436.219970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880214",
+  "name": "宁夏板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 781.9099731445312,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880215",
+  "name": "山东板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1856.75,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880216",
+  "name": "上海板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1565.31005859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880217",
+  "name": "山西板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 882.5499877929688,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880218",
+  "name": "深圳板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2593.080078125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880219",
+  "name": "湖北板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1327.3800048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880220",
+  "name": "福建板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2722.02001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880221",
+  "name": "湖南板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1065.030029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880222",
+  "name": "江西板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1085.6800537109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880223",
+  "name": "四川板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1918.9000244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880224",
+  "name": "安徽板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1463.18994140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880225",
+  "name": "重庆板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1315.1099853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880226",
+  "name": "江苏板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1839.8800048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880227",
+  "name": "云南板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1312.739990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880228",
+  "name": "浙江板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1943.97998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880229",
+  "name": "贵州板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 7556.18017578125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880230",
+  "name": "海南板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 597.02001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880231",
+  "name": "西藏板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 839.1199951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880232",
+  "name": "内蒙板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2163.3798828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880301",
+  "name": "煤炭",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2006.2900390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880302",
+  "name": "煤炭开采",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2274.550048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880303",
+  "name": "焦炭加工",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 284.82000732421875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880305",
+  "name": "电力",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2350.75,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880306",
+  "name": "水力发电",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3932.3701171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880307",
+  "name": "火力发电",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1703.8299560546875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880308",
+  "name": "新型电力",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1118.469970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880310",
+  "name": "石油",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1600.6300048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880311",
+  "name": "石油开采",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1642.5799560546875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880312",
+  "name": "石油加工",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1491.93994140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880313",
+  "name": "石油贸易",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 771.6300048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880318",
+  "name": "钢铁",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 789.989990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880319",
+  "name": "普钢",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 696.3699951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880320",
+  "name": "特种钢",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1406.8800048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880321",
+  "name": "钢加工",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 988.4400024414062,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880324",
+  "name": "有色",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1180.4100341796875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880325",
+  "name": "铜",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1209.4100341796875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880326",
+  "name": "铝",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1098.2900390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880327",
+  "name": "铅锌",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 657.5800170898438,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880328",
+  "name": "黄金",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1792.2900390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880329",
+  "name": "小金属",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1215.02001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880330",
+  "name": "化纤",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1916.0899658203125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880335",
+  "name": "化工",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1623.4300537109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880336",
+  "name": "化工原料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1849.6600341796875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880337",
+  "name": "农药化肥",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1352.9599609375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880338",
+  "name": "塑料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1623.4300537109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880339",
+  "name": "橡胶",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 711.6300048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880340",
+  "name": "染料涂料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1987.3399658203125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880344",
+  "name": "建材",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1196.449951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880345",
+  "name": "陶瓷",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2315.75,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880346",
+  "name": "水泥",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 770.9600219726562,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880347",
+  "name": "玻璃",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2240.010009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880348",
+  "name": "其他建材",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1253.5699462890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880350",
+  "name": "造纸",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1079.6400146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880351",
+  "name": "矿物制品",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1703.5899658203125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880355",
+  "name": "日用化工",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 889.719970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880360",
+  "name": "农林牧渔",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1550.050048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880361",
+  "name": "种植业",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1116.030029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880362",
+  "name": "渔业",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 484.25,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880363",
+  "name": "林业",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1201.699951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880364",
+  "name": "饲料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2511.820068359375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880366",
+  "name": "农业综合",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1439.3900146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880367",
+  "name": "纺织服饰",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 922.4400024414062,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880368",
+  "name": "纺织",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1040.8399658203125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880369",
+  "name": "服饰",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 883.4400024414062,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880372",
+  "name": "食品饮料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2400.820068359375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880373",
+  "name": "乳制品",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4189.72021484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880374",
+  "name": "软饮料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1530.06005859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880375",
+  "name": "食品",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1955.780029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880380",
+  "name": "酿酒",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5170.740234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880381",
+  "name": "白酒",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 6678.35009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880382",
+  "name": "啤酒",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1216.9300537109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880383",
+  "name": "红黄酒",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 560.1400146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880387",
+  "name": "家用电器",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4617.5498046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880390",
+  "name": "汽车类",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1859.1700439453125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880391",
+  "name": "汽车整车",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1731.199951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880392",
+  "name": "汽车配件",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2122.22998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880393",
+  "name": "汽车服务",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 309.1400146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880394",
+  "name": "摩托车",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1501.8399658203125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880398",
+  "name": "医疗保健",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2564.56005859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880399",
+  "name": "家居用品",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1836.3299560546875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880400",
+  "name": "医药",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1843.0799560546875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880401",
+  "name": "化学制药",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2262.1201171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880402",
+  "name": "生物制药",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1775.06005859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880403",
+  "name": "中成药",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1450.8900146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880406",
+  "name": "商业连锁",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 650.8200073242188,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880407",
+  "name": "百货",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 632.530029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880408",
+  "name": "超市连锁",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 545.4600219726562,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880409",
+  "name": "电器连锁",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 161.80999755859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880410",
+  "name": "医药商业",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1235.22998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880411",
+  "name": "其他商业",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 292.94000244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880412",
+  "name": "商品城",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1157.4200439453125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880413",
+  "name": "批发业",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 638.9600219726562,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880414",
+  "name": "商贸代理",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 717.1500244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880418",
+  "name": "传媒娱乐",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1035.5699462890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880419",
+  "name": "出版业",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1481.0400390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880420",
+  "name": "影视音像",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 892.9299926757812,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880421",
+  "name": "广告包装",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1252.97998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880422",
+  "name": "文教休闲",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1064.1099853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880423",
+  "name": "酒店餐饮",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 744.7100219726562,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880424",
+  "name": "旅游",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4481.2001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880425",
+  "name": "旅游服务",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2082.699951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880426",
+  "name": "旅游景点",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 872.989990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880430",
+  "name": "航空",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1494.6600341796875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880431",
+  "name": "船舶",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 881.489990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880432",
+  "name": "运输设备",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1377.760009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880437",
+  "name": "通用机械",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1895.8900146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880438",
+  "name": "机床制造",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 857.1300048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880439",
+  "name": "机械基件",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2176.919921875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880440",
+  "name": "工业机械",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1943.8900146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880441",
+  "name": "化工机械",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1570.4300537109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880442",
+  "name": "轻工机械",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1537.780029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880443",
+  "name": "纺织机械",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 604.510009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880444",
+  "name": "农用机械",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1135.8199462890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880445",
+  "name": "专用机械",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2742.179931640625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880446",
+  "name": "电气设备",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1327.81005859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880447",
+  "name": "工程机械",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1114.1500244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880448",
+  "name": "电器仪表",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3994.080078125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880452",
+  "name": "电信运营",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1448.2099609375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880453",
+  "name": "公共交通",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 866.739990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880454",
+  "name": "水务",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1153.47998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880455",
+  "name": "供气供热",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 781.2100219726562,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880456",
+  "name": "环境保护",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1028.1300048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880459",
+  "name": "运输服务",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1212.699951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880460",
+  "name": "铁路",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1257.3499755859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880461",
+  "name": "水运",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2266.27001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880462",
+  "name": "空运",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 602.989990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880463",
+  "name": "公路",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 791.0499877929688,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880464",
+  "name": "仓储物流",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1644.5899658203125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880465",
+  "name": "交通设施",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1928.300048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880466",
+  "name": "路桥",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2634.429931640625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880467",
+  "name": "机场",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1597.1300048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880468",
+  "name": "港口",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1819.02001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880471",
+  "name": "银行",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4130.27001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880472",
+  "name": "证券",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1354.3699951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880473",
+  "name": "保险",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2364.6201171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880474",
+  "name": "多元金融",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1099.6700439453125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880476",
+  "name": "建筑",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1118.3499755859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880477",
+  "name": "建筑工程",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1164.77001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880478",
+  "name": "装修装饰",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 846.280029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880482",
+  "name": "房地产",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 685.47998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880483",
+  "name": "全国地产",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 598.72998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880484",
+  "name": "区域地产",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 622.9600219726562,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880485",
+  "name": "园区开发",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1238.6800537109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880486",
+  "name": "房产服务",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 732.010009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880489",
+  "name": "IT设备",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1745.81005859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880490",
+  "name": "通信设备",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3422.340087890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880491",
+  "name": "半导体",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3848.97998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880492",
+  "name": "元器件",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3284.510009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880493",
+  "name": "软件服务",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1862.4599609375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880494",
+  "name": "互联网",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1948.1099853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880497",
+  "name": "综合类",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1139.02001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880501",
+  "name": "含H股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2141.89990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880502",
+  "name": "含B股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1115.0699462890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880505",
+  "name": "稀缺资源",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1002.8099975585938,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880506",
+  "name": "5G概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2529.389892578125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880507",
+  "name": "国防军工",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1516.5999755859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880513",
+  "name": "海峡西岸",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1652.6099853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880515",
+  "name": "通达信88",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2418.4599609375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880516",
+  "name": "ST板块",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 861.8300170898438,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880519",
+  "name": "碳中和",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1354.1199951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880520",
+  "name": "智能电网",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2339.81005859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880521",
+  "name": "黄金概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1264.9599609375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880522",
+  "name": "低空经济",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1302.530029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880523",
+  "name": "铜缆高速",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1761.93994140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880524",
+  "name": "含可转债",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1326.0899658203125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880525",
+  "name": "高铁",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1078.5899658203125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880526",
+  "name": "高分红股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1177.300048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880527",
+  "name": "承诺不减",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1529.800048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880528",
+  "name": "军工信息",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1061.8499755859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880529",
+  "name": "次新股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 553.7000122070312,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880530",
+  "name": "合成生物",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 998.5999755859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880531",
+  "name": "低安全分",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1029.969970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880532",
+  "name": "整体上市",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1763.1199951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880533",
+  "name": "物联网",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1738.72998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880534",
+  "name": "锂电池概",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2305.239990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880535",
+  "name": "稀土永磁",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 899.9099731445312,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880536",
+  "name": "微盘精选",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1732.260009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880537",
+  "name": "核电核能",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1370.3900146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880538",
+  "name": "参股金融",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1583.199951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880539",
+  "name": "股权激励",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2878.070068359375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880540",
+  "name": "创投概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1499.22998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880541",
+  "name": "AI手机PC",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1362.93994140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880542",
+  "name": "水利建设",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1253.1600341796875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880543",
+  "name": "外资背景",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3316.409912109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880544",
+  "name": "光伏",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2683.52001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880545",
+  "name": "云计算",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2302.889892578125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880546",
+  "name": "卫星导航",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2468.9599609375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880547",
+  "name": "玻璃基板",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1530.260009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880548",
+  "name": "商业航天",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1474.06005859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880549",
+  "name": "可燃冰",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1578.9599609375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880550",
+  "name": "PCB概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2225.22998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880551",
+  "name": "大基金持",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1947.8399658203125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880552",
+  "name": "车联网",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1118.3699951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880553",
+  "name": "页岩气",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1565.4100341796875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880554",
+  "name": "科创板次",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 729.780029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880555",
+  "name": "财税数字",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1189.1400146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880556",
+  "name": "昨ST连板",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1692.6700439453125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880557",
+  "name": "生物疫苗",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2332.60009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880558",
+  "name": "节能环保",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2619.3701171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880559",
+  "name": "要约收购",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 10482.0302734375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880560",
+  "name": "高端装备",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1939.8199462890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880561",
+  "name": "折叠屏",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1784.6500244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880562",
+  "name": "高校背景",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2394.64990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880563",
+  "name": "食品安全",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2564.68994140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880564",
+  "name": "白酒概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5771.89990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880565",
+  "name": "送转潜力",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 10641.25,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880566",
+  "name": "AI眼镜",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1768.199951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880567",
+  "name": "海南自贸",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3045.800048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880568",
+  "name": "生物质能",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1311.0899658203125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880569",
+  "name": "3D打印",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2769.659912109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880570",
+  "name": "高应收款",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1047.949951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880571",
+  "name": "碳纤维概",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1755.9100341796875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880572",
+  "name": "新零售",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1043.0899658203125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880573",
+  "name": "摘帽",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1539.0,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880574",
+  "name": "苹果概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5098.7900390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880575",
+  "name": "地热能",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2144.7099609375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880576",
+  "name": "并购重组",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2387.2900390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880577",
+  "name": "安防服务",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3940.5400390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880578",
+  "name": "专项贷款",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1191.93994140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880579",
+  "name": "智谱AI",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 984.239990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880580",
+  "name": "智能交通",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3112.639892578125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880581",
+  "name": "控制权变",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1110.8900146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880582",
+  "name": "风电",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2393.56005859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880583",
+  "name": "充电桩",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3843.090087890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880584",
+  "name": "石墨烯",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1735.77001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880585",
+  "name": "风沙治理",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 920.219970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880586",
+  "name": "土地流转",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 996.5,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880587",
+  "name": "聚氨酯",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4359.39013671875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880588",
+  "name": "MLCC概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 504.239990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880589",
+  "name": "智能穿戴",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2345.10009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880590",
+  "name": "网络游戏",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1188.1800537109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880591",
+  "name": "上海自贸",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2055.340087890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880592",
+  "name": "互联金融",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2220.219970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880593",
+  "name": "婴童概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2147.22998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880594",
+  "name": "一带一路",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2537.75,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880596",
+  "name": "体育概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1324.3299560546875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880597",
+  "name": "养老概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1195.760009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880598",
+  "name": "博彩概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1949.1800537109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880599",
+  "name": "民营医院",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1791.1500244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880601",
+  "name": "智慧政务",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1037.6099853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880602",
+  "name": "免税概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 963.719970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880603",
+  "name": "新进指标",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 731.9000244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880604",
+  "name": "PVDF概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1030.239990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880605",
+  "name": "装配式建",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 987.5499877929688,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880606",
+  "name": "辅助生殖",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 827.5,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880607",
+  "name": "东数西算",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1290.1600341796875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880608",
+  "name": "第三代半",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1203.5400390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880609",
+  "name": "跨境支付",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1155.6700439453125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880610",
+  "name": "中俄贸易",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1089.699951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880611",
+  "name": "核污染防",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1053.5699462890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880612",
+  "name": "镍金属",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 943.6199951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880613",
+  "name": "电子身份",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 939.8400268554688,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880614",
+  "name": "绿色建筑",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 940.8699951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880615",
+  "name": "家庭医生",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 903.6400146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880616",
+  "name": "大飞机",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1142.8499755859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880617",
+  "name": "IP经济",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 961.5599975585938,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880618",
+  "name": "化肥概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 825.6199951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880619",
+  "name": "业绩预增",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1752.8399658203125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880620",
+  "name": "券商金股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 758.7999877929688,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880621",
+  "name": "NFT概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1006.239990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880622",
+  "name": "破增发价",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1583.0,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880623",
+  "name": "肝炎概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 957.1400146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880624",
+  "name": "新型城镇",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 860.5900268554688,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880625",
+  "name": "主营变更",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 559.22998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880626",
+  "name": "粮食概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 675.5599975585938,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880627",
+  "name": "超临界发",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1239.4599609375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880628",
+  "name": "钒电池",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 990.4400024414062,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880629",
+  "name": "MicroLED",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1328.3900146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880630",
+  "name": "虚拟电厂",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1088.2900390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880631",
+  "name": "一体压铸",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 841.97998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880632",
+  "name": "动力电池",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 700.72998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880633",
+  "name": "汽车热管",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1349.47998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880634",
+  "name": "含GDR",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 828.530029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880635",
+  "name": "先进封装",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1622.4000244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880636",
+  "name": "热泵概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1238.760009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880637",
+  "name": "EDA概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 997.47998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880638",
+  "name": "TOPCon电",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 606.3400268554688,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880639",
+  "name": "光热发电",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 752.8499755859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880640",
+  "name": "历史新高",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2979.8701171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880641",
+  "name": "历史新低",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 84.58999633789062,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880642",
+  "name": "供销社",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 918.7100219726562,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880643",
+  "name": "Web3概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1197.719970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880644",
+  "name": "DRG-DIP",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 779.3099975585938,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880645",
+  "name": "AIGC概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1476.8199462890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880646",
+  "name": "复合铜箔",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1275.9000244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880647",
+  "name": "数据确权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1110.449951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880648",
+  "name": "私募新进",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 858.1599731445312,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880649",
+  "name": "POE胶膜",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 725.7999877929688,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880650",
+  "name": "血氧仪",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1134.510009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880651",
+  "name": "旅游概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1005.260009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880652",
+  "name": "创新药",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 910.8499755859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880653",
+  "name": "私募重仓",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 965.3900146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880654",
+  "name": "ChatGPT�",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1328.280029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880655",
+  "name": "钙钛矿电",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 718.5599975585938,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880656",
+  "name": "CPO概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4025.02001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880657",
+  "name": "数字水印",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 864.2899780273438,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880658",
+  "name": "高压快充",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1117.3900146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880659",
+  "name": "毫米波雷",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1495.02001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880660",
+  "name": "工业软件",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1044.52001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880661",
+  "name": "6G概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1689.3800048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880662",
+  "name": "时空大数",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 997.5999755859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880664",
+  "name": "机器视觉",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1227.1400146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880665",
+  "name": "昨ST首板",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 19401.98046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880666",
+  "name": "可控核聚",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1564.9300537109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880667",
+  "name": "数据要素",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 829.0399780273438,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880668",
+  "name": "知识付费",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1066.97998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880669",
+  "name": "算力租赁",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 988.4400024414062,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880670",
+  "name": "光通信",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1897.280029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880671",
+  "name": "中特估",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1102.77001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880672",
+  "name": "存储芯片",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1915.52001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880673",
+  "name": "混合现实",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1288.22998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880674",
+  "name": "英伟达概",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1403.760009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880675",
+  "name": "减速器",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1472.2900390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880676",
+  "name": "活跃ETF",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 978.7000122070312,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880677",
+  "name": "活跃可转",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 465.5299987792969,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880678",
+  "name": "陆股通重",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1028.3699951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880679",
+  "name": "周期股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1039.739990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880680",
+  "name": "非周期股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 966.72998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880681",
+  "name": "减肥药",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1000.5800170898438,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880682",
+  "name": "华为海思",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1343.52001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880683",
+  "name": "星闪概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1008.989990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880684",
+  "name": "BC电池",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 814.530029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880685",
+  "name": "液冷服务",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1708.510009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880686",
+  "name": "华为汽车",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1184.0,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880687",
+  "name": "活跃小盘",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1205.469970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880688",
+  "name": "新型工业",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1213.8800048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880689",
+  "name": "华为算力",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 963.5,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880690",
+  "name": "昨日强势",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 28.290000915527344,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880691",
+  "name": "昨日弱势",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 148.1199951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880692",
+  "name": "短剧游戏",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1076.989990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880693",
+  "name": "多模态AI",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 956.989990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880694",
+  "name": "活跃小盘",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 858.6099853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880695",
+  "name": "PEEK材料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1339.9100341796875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880696",
+  "name": "小米汽车",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1148.8199462890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880697",
+  "name": "飞行汽车",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1253.5400390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880698",
+  "name": "宽基ETF",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1325.9200439453125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880699",
+  "name": "最近情绪",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1524.5699462890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880702",
+  "name": "壳资源",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1834.1099853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880703",
+  "name": "人形机器",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1692.0,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880704",
+  "name": "工业大麻",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 720.219970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880705",
+  "name": "氢能源",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1337.1199951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880706",
+  "name": "分散染料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 690.0999755859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880707",
+  "name": "宠物经济",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1017.1199951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880708",
+  "name": "台资背景",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2928.330078125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880709",
+  "name": "人造肉",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1169.1700439453125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880710",
+  "name": "种业",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1337.6099853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880711",
+  "name": "操作系统",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 971.9400024414062,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880712",
+  "name": "微小盘股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1381.239990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880713",
+  "name": "ETC概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1447.1300048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880714",
+  "name": "氟概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2901.320068359375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880715",
+  "name": "磷概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2102.330078125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880716",
+  "name": "光刻机",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2850.409912109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880717",
+  "name": "C2M概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1615.3599853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880718",
+  "name": "小红书概",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 987.030029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880720",
+  "name": "抖音概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 921.3699951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880721",
+  "name": "北上重仓",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1023.3300170898438,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880722",
+  "name": "华为鸿蒙",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1027.31005859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880723",
+  "name": "发可转债",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 798.3900146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880724",
+  "name": "地下管网",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 990.1300048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880725",
+  "name": "MiniLED",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1001.3099975585938,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880726",
+  "name": "MCU芯片",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1001.72998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880727",
+  "name": "盐湖提锂",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 920.1099853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880728",
+  "name": "航运概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1421.2900390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880729",
+  "name": "CXO概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 772.1400146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880730",
+  "name": "储能",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1277.2900390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880731",
+  "name": "新材料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1237.1300048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880732",
+  "name": "AI智能体",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 938.3599853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880733",
+  "name": "人脑工程",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1277.31005859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880734",
+  "name": "工业气体",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1118.1400146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880735",
+  "name": "专精特新",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 708.8800048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880736",
+  "name": "工业母机",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1375.530029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880737",
+  "name": "HJT电池",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 811.8900146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880738",
+  "name": "数字孪生",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1339.1700439453125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880739",
+  "name": "边缘计算",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1290.4000244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880740",
+  "name": "新型烟草",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1239.0899658203125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880741",
+  "name": "代糖概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 876.739990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880742",
+  "name": "固态电池",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 909.3400268554688,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880743",
+  "name": "物业管理",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 936.489990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880744",
+  "name": "汽车拆解",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1043.3599853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880745",
+  "name": "NMN概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1268.8699951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880746",
+  "name": "国资云",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1320.489990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880747",
+  "name": "AI医疗概",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 940.1599731445312,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880748",
+  "name": "元宇宙概",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1500.1400146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880749",
+  "name": "云游戏",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1390.510009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880750",
+  "name": "天然气",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1109.81005859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880751",
+  "name": "昨日跌停",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 33.97999954223633,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880752",
+  "name": "昨曾跌停",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 62.4900016784668,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880753",
+  "name": "绿色电力",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 930.9000244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880754",
+  "name": "培育钻石",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1575.0699462890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880755",
+  "name": "钠电池",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 731.239990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880756",
+  "name": "机构吸筹",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 886.780029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880757",
+  "name": "冷链物流",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1132.22998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880758",
+  "name": "汽车芯片",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 826.2899780273438,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880759",
+  "name": "换电概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 806.260009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880760",
+  "name": "预制菜",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 921.2899780273438,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880761",
+  "name": "锂矿",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 747.719970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880762",
+  "name": "信创",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1095.8599853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880763",
+  "name": "自由现金",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1161.949951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880764",
+  "name": "鸡肉",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 698.5599975585938,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880765",
+  "name": "海洋经济",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 927.5,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880766",
+  "name": "幽门螺杆",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 786.0599975585938,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880767",
+  "name": "电子纸",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 965.8699951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880769",
+  "name": "股权集中",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1255.8299560546875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880770",
+  "name": "昨日上榜",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5545.72998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880771",
+  "name": "MSCI中盘",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1191.9100341796875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880774",
+  "name": "昨日首板",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 15452.2197265625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880778",
+  "name": "次新预增",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 885.469970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880779",
+  "name": "高融资盘",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1249.469970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880780",
+  "name": "融资增加",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 90.8499984741211,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880781",
+  "name": "QFII新进",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1544.1600341796875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880782",
+  "name": "保险新进",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1023.8099975585938,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880783",
+  "name": "社保新进",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2021.3199462890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880784",
+  "name": "昨日较弱",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 82.79000091552734,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880785",
+  "name": "最近多板",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 728.8900146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880786",
+  "name": "海外业务",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1845.7099609375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880787",
+  "name": "高商誉",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 665.7999877929688,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880789",
+  "name": "昨成交20",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 283.3699951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880790",
+  "name": "高负债率",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 790.3099975585938,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880791",
+  "name": "网红经济",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 890.8200073242188,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880792",
+  "name": "基金增仓",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 824.4199829101562,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880793",
+  "name": "基金减仓",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1258.239990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880794",
+  "name": "远程办公",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 790.9099731445312,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880795",
+  "name": "口罩防护",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1672.1600341796875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880796",
+  "name": "医废处理",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 817.02001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880797",
+  "name": "虫害防治",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1013.5700073242188,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880798",
+  "name": "超级电容",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1826.4200439453125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880799",
+  "name": "数据中心",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1418.989990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880801",
+  "name": "基金重仓",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1958.280029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880802",
+  "name": "QFII重仓",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2535.159912109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880803",
+  "name": "券商重仓",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1687.949951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880804",
+  "name": "信托重仓",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2086.25,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880805",
+  "name": "保险重仓",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2513.419921875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880806",
+  "name": "社保重仓",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2722.050048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880807",
+  "name": "股东增持",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1554.22998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880808",
+  "name": "股东减持",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 8025.009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880809",
+  "name": "基金独门",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2070.5400390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880812",
+  "name": "昨日连板",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 9398.0703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880813",
+  "name": "并购重组",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1585.81005859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880814",
+  "name": "拟增持",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2247.1201171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880815",
+  "name": "拟减持",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1437.5999755859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880816",
+  "name": "密集调研",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1657.3299560546875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880817",
+  "name": "商誉减值",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 824.1799926757812,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880818",
+  "name": "通达信热",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 251.5399932861328,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880821",
+  "name": "大盘股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1944.010009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880822",
+  "name": "昨收活跃",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 654.4400024414062,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880823",
+  "name": "微盘股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5355.509765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880824",
+  "name": "高市盈率",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 358.25,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880825",
+  "name": "预计转亏",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 662.97998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880826",
+  "name": "低市盈率",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3025.340087890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880827",
+  "name": "高市净率",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1257.52001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880829",
+  "name": "低市净率",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3462.510009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880833",
+  "name": "亏损股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 403.54998779296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880834",
+  "name": "微利股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1052.7099609375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880835",
+  "name": "绩优股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1572.1800537109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880836",
+  "name": "配股股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 973.4000244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880837",
+  "name": "活跃股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 348.3699951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880842",
+  "name": "业绩预升",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 13340.7001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880843",
+  "name": "业绩预降",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 638.4099731445312,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880844",
+  "name": "预计扭亏",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 10433.919921875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880845",
+  "name": "高股息股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 5800.0498046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880846",
+  "name": "破净资产",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 10280.08984375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880847",
+  "name": "行业龙头",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2845.9599609375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880848",
+  "name": "被举牌",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2220.77001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880849",
+  "name": "回购计划",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2518.610107421875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880850",
+  "name": "定增预案",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2246.9599609375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880851",
+  "name": "已高送转",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 470.2200012207031,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880852",
+  "name": "参股新股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3072.7900390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880853",
+  "name": "中字头",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 921.0800170898438,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880854",
+  "name": "预高送转",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 685.3499755859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880856",
+  "name": "定增股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 511.510009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880857",
+  "name": "证金汇金",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1076.4300537109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880858",
+  "name": "国开持股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1310.47998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880859",
+  "name": "员工持股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1732.52001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880860",
+  "name": "扣非亏损",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 728.1799926757812,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880861",
+  "name": "连续亏损",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 215.1300048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880863",
+  "name": "昨日涨停",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 28259.619140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880864",
+  "name": "昨日振荡",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 76.13999938964844,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880865",
+  "name": "近期新高",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1532.550048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880866",
+  "name": "近期新低",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 100.36000061035156,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880867",
+  "name": "昨高换手",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 45.900001525878906,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880868",
+  "name": "高贝塔值",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1034.75,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880869",
+  "name": "股权转让",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1075.6300048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880870",
+  "name": "两年新股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1089.9200439453125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880871",
+  "name": "股权分散",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 967.5599975585938,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880872",
+  "name": "近期复牌",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1809.31005859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880873",
+  "name": "个人持股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 680.8300170898438,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880874",
+  "name": "昨曾涨停",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 271.9599914550781,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880875",
+  "name": "中小银行",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1657.43994140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880876",
+  "name": "户数增加",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 241.1300048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880877",
+  "name": "户数减少",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2052.7099609375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880878",
+  "name": "百元股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 727.75,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880879",
+  "name": "低价股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 992.5599975585938,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880880",
+  "name": "近期强势",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 293.7099914550781,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880881",
+  "name": "近期弱势",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 411.29998779296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880882",
+  "name": "久不分红",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 647.1300048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880883",
+  "name": "MSCI成份",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1645.3399658203125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880884",
+  "name": "最近异动",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 312.0,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880885",
+  "name": "近端次新",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 297.30999755859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880886",
+  "name": "昨日较强",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 168.0500030517578,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880887",
+  "name": "次新超跌",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 401.4200134277344,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880889",
+  "name": "不活跃股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4187.16015625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880890",
+  "name": "配股预案",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1014.6900024414062,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880891",
+  "name": "破发行价",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1841.6500244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880892",
+  "name": "高质押股",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 545.1900024414062,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880893",
+  "name": "送转超跌",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1023.77001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880894",
+  "name": "养老金持",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1484.68994140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880895",
+  "name": "持续增长",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1877.6300048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880896",
+  "name": "风险提示",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 128.4600067138672,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880897",
+  "name": "即将解禁",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 514.4600219726562,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880898",
+  "name": "近已解禁",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1882.5699462890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880899",
+  "name": "钴金属",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 894.239990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880901",
+  "name": "信息安全",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1696.6800537109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880902",
+  "name": "特斯拉概",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4124.93017578125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880903",
+  "name": "水产品",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 566.4500122070312,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880904",
+  "name": "机器人概",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3867.080078125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880905",
+  "name": "超导概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3158.22998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880906",
+  "name": "智能家居",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2711.330078125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880908",
+  "name": "职业教育",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 742.97998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880909",
+  "name": "燃料电池",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1707.8800048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880910",
+  "name": "草甘膦",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1381.760009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880911",
+  "name": "雄安新区",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1197.5999755859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880912",
+  "name": "外骨骼机",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 829.1500244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880913",
+  "name": "基因概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2263.72998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880914",
+  "name": "军贸概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 881.72998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880915",
+  "name": "昨日突涨",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 22380.26953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880916",
+  "name": "国产软件",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1697.010009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880919",
+  "name": "粤港澳",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1627.9300537109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880920",
+  "name": "免疫治疗",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 933.3099975585938,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880921",
+  "name": "阿里概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1308.6099853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880922",
+  "name": "钛金属",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1309.550048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880923",
+  "name": "赛马概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 824.1099853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880926",
+  "name": "垃圾分类",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1023.010009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880929",
+  "name": "维生素",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1340.8299560546875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880930",
+  "name": "汽车电子",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2201.31005859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880933",
+  "name": "智能医疗",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1468.530029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880936",
+  "name": "猪肉",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1656.0,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880939",
+  "name": "无人机",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 705.4099731445312,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880940",
+  "name": "PPP概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 417.5400085449219,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880941",
+  "name": "跨境电商",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1076.3299560546875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880942",
+  "name": "虚拟现实",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 904.3800048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880943",
+  "name": "量子科技",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1375.449951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880944",
+  "name": "无人驾驶",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2127.2900390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880945",
+  "name": "OLED概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1803.2900390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880946",
+  "name": "区块链",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 762.469970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880947",
+  "name": "化债AMC",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 781.3400268554688,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880948",
+  "name": "人工智能",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1380.260009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880949",
+  "name": "智慧城市",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 801.219970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880950",
+  "name": "军民融合",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1175.199951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880951",
+  "name": "新能源车",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1437.4599609375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880952",
+  "name": "芯片",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2172.10009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880953",
+  "name": "租购同权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 618.030029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880954",
+  "name": "大数据",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1216.449951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880955",
+  "name": "乡村振兴",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1254.1700439453125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880956",
+  "name": "腾讯概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 804.219970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880957",
+  "name": "工业互联",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1680.9300537109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880958",
+  "name": "AI营销",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 644.2899780273438,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880959",
+  "name": "知识产权",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 891.010009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880960",
+  "name": "仿制药",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 978.47998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880961",
+  "name": "小米概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1914.3499755859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880962",
+  "name": "百度概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1388.469970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880963",
+  "name": "昨日断板",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 57.4900016784668,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880964",
+  "name": "特高压",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2553.77001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880965",
+  "name": "超清视频",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1885.050048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880966",
+  "name": "消费电子",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1836.31005859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880967",
+  "name": "数字货币",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1306.9000244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880968",
+  "name": "胎压监测",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1640.300048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880969",
+  "name": "无线耳机",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2353.02001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880970",
+  "name": "分拆上市",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1373.6800537109375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880971",
+  "name": "降解塑料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 939.9400024414062,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880972",
+  "name": "雅江水电",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 881.1500244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880973",
+  "name": "医美概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 881.530029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880974",
+  "name": "烟草概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1613.52001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880975",
+  "name": "有机硅概",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1392.010009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880977",
+  "name": "BIPV概念",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1051.1600341796875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880978",
+  "name": "DeepSeek",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1214.3699951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880979",
+  "name": "科创成长",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 685.219970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880981",
+  "name": "TDX 能源",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2278.27001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880982",
+  "name": "TDX 材料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2142.669921875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880983",
+  "name": "TDX 消费",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3326.8798828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880984",
+  "name": "TDX 可选",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2429.360107421875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880985",
+  "name": "TDX 商贸",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1064.2900390625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880986",
+  "name": "TDX 服务",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1319.0799560546875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880987",
+  "name": "TDX 制造",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2286.219970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880988",
+  "name": "TDX 公用",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1266.719970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880989",
+  "name": "TDX 交运",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2110.27001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880990",
+  "name": "TDX 金融",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3169.010009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880991",
+  "name": "TDX 建设",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1142.760009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880992",
+  "name": "TDX 信息",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 4244.43017578125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "880993",
+  "name": "TDX 综企",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1636.050048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881001",
+  "name": "煤炭",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2289.969970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881002",
+  "name": "煤炭开采",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2605.5,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881003",
+  "name": "动力煤",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2965.510009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881004",
+  "name": "炼焦煤",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1323.9599609375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881005",
+  "name": "焦炭加工",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 378.239990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881006",
+  "name": "石油",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2340.739990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881007",
+  "name": "油气开采",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 3333.800048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881008",
+  "name": "油服工程",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1189.4000244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881009",
+  "name": "油田服务",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1192.280029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881010",
+  "name": "油气工程",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1203.8499755859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881011",
+  "name": "石油化工",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1376.5699462890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881012",
+  "name": "炼油化工",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1500.300048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881013",
+  "name": "石油贸易",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 984.489990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881014",
+  "name": "其他石化",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 656.0399780273438,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881015",
+  "name": "化工",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 756.719970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881016",
+  "name": "日用化工",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 470.70001220703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881017",
+  "name": "洗护用品",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 621.1599731445312,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881018",
+  "name": "化妆品",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 429.739990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881019",
+  "name": "化纤",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 717.6599731445312,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881020",
+  "name": "涤纶",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 767.22998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881021",
+  "name": "氨纶",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 823.6799926757812,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881022",
+  "name": "粘胶纤维",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 612.5499877929688,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881023",
+  "name": "锦纶",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 594.3699951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881024",
+  "name": "碳纤维",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 426.510009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881025",
+  "name": "其他化学",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 973.989990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881026",
+  "name": "化学原料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 734.760009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881027",
+  "name": "煤化工",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1075.3599853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881028",
+  "name": "钛白粉",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 517.1900024414062,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881029",
+  "name": "氯碱",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 505.0199890136719,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881030",
+  "name": "纯碱",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 687.1099853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881031",
+  "name": "无机盐",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 878.0,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881032",
+  "name": "有机化工",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 677.489990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881033",
+  "name": "其他化学",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 876.489990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881034",
+  "name": "化学制品",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 706.0,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881035",
+  "name": "聚氨酯",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 801.6599731445312,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881036",
+  "name": "涂料油墨",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 868.6199951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881037",
+  "name": "民爆制品",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1017.9000244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881038",
+  "name": "纺织化学",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 983.5900268554688,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881039",
+  "name": "氟化工",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 888.9199829101562,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881040",
+  "name": "食品助剂",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 568.8900146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881041",
+  "name": "有机硅",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 290.3299865722656,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881042",
+  "name": "胶黏剂及",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 636.4400024414062,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881043",
+  "name": "其他化学",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 602.989990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881044",
+  "name": "塑料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1039.4100341796875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881045",
+  "name": "合成树脂",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1552.050048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881046",
+  "name": "塑料薄膜",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 857.3200073242188,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881047",
+  "name": "改性塑料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 955.8200073242188,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881048",
+  "name": "合成革",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 765.030029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881049",
+  "name": "塑料助剂",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 725.72998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881050",
+  "name": "其他塑料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1329.489990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881051",
+  "name": "橡胶",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 596.2999877929688,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881052",
+  "name": "橡胶助剂",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 916.02001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881053",
+  "name": "炭黑",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 803.02001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881054",
+  "name": "橡胶制品",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 434.6199951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881055",
+  "name": "农用化工",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 860.6500244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881056",
+  "name": "农药",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 644.5800170898438,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881057",
+  "name": "氮肥",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 705.280029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881058",
+  "name": "磷肥及磷",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 785.719970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881059",
+  "name": "钾肥",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1191.550048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881060",
+  "name": "复合肥",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 781.780029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881061",
+  "name": "钢铁",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 716.4600219726562,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881062",
+  "name": "冶钢原料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 850.9500122070312,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881063",
+  "name": "铁矿石",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 906.27001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881064",
+  "name": "冶钢辅料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 896.3200073242188,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881065",
+  "name": "普钢",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 765.3400268554688,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881066",
+  "name": "长材",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 443.0400085449219,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881067",
+  "name": "板材",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 781.0,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881068",
+  "name": "其他钢材",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 857.0399780273438,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881069",
+  "name": "特钢",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 574.6799926757812,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881070",
+  "name": "有色",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1068.22998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881071",
+  "name": "工业金属",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1473.0699462890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881072",
+  "name": "铜",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1687.489990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881073",
+  "name": "铝",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1307.3800048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881074",
+  "name": "铅锌",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1089.469970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881075",
+  "name": "贵金属",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1879.7099609375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881076",
+  "name": "黄金",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1851.6199951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881077",
+  "name": "白银",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1911.699951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881078",
+  "name": "能源金属",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 327.510009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881079",
+  "name": "锂",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 300.5799865722656,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881081",
+  "name": "钴",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 363.6499938964844,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881082",
+  "name": "稀有金属",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1097.9200439453125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881083",
+  "name": "稀土",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 613.4400024414062,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881084",
+  "name": "钨钼",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 2063.110107421875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881085",
+  "name": "钛",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 613.489990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881086",
+  "name": "其他金属",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1166.1500244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881087",
+  "name": "金属新材",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 817.9199829101562,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881088",
+  "name": "磁性材料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 812.25,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881089",
+  "name": "其他金属",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 868.97998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881090",
+  "name": "建材",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 733.1099853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881091",
+  "name": "水泥",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 620.2999877929688,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881092",
+  "name": "水泥制造",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 640.7000122070312,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881093",
+  "name": "水泥制品",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 455.1000061035156,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881094",
+  "name": "玻璃玻纤",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1160.219970703125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881095",
+  "name": "玻璃制造",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 573.9099731445312,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881096",
+  "name": "玻纤制造",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1566.949951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881097",
+  "name": "装饰建材",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 512.4099731445312,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881098",
+  "name": "陶瓷",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 513.4299926757812,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881099",
+  "name": "管材",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 575.0599975585938,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881100",
+  "name": "耐火材料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 659.3099975585938,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881101",
+  "name": "防水材料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 310.3999938964844,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881102",
+  "name": "涂料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 368.4100036621094,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881103",
+  "name": "其他建材",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 687.27001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881104",
+  "name": "非金属材",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 734.8599853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881105",
+  "name": "农林牧渔",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 746.0900268554688,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881106",
+  "name": "种植业",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 785.489990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881107",
+  "name": "粮食种植",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 937.8699951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881108",
+  "name": "食用菌",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1681.72998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881109",
+  "name": "种子",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 507.2099914550781,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881110",
+  "name": "其他种植",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 908.3599853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881111",
+  "name": "养殖业",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 853.1099853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881112",
+  "name": "生猪养殖",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 872.8599853515625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881113",
+  "name": "肉鸡养殖",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 801.1400146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881114",
+  "name": "其他养殖",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 510.0799865722656,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881115",
+  "name": "林业",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1159.739990234375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881116",
+  "name": "渔业",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1103.22998046875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881117",
+  "name": "水产养殖",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1122.0,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881118",
+  "name": "水产捕捞",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1126.6400146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881119",
+  "name": "饲料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 628.1400146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881120",
+  "name": "畜禽饲料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 504.3699951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881121",
+  "name": "水产饲料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 828.6799926757812,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881122",
+  "name": "宠物食品",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 686.6300048828125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881123",
+  "name": "农产品加",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 540.760009765625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881124",
+  "name": "粮油加工",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 443.0899963378906,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881125",
+  "name": "果蔬加工",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1063.7099609375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881126",
+  "name": "其他农产",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 523.52001953125,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881127",
+  "name": "动物保健",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 623.030029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881129",
+  "name": "食品饮料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 655.3900146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881130",
+  "name": "酿酒",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 627.030029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881131",
+  "name": "啤酒",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 681.9199829101562,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881132",
+  "name": "葡萄酒",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 601.280029296875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881133",
+  "name": "黄酒",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 985.5499877929688,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881134",
+  "name": "其他酒类",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 365.0199890136719,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881135",
+  "name": "白酒",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 625.8499755859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881136",
+  "name": "饮料乳品",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 909.1199951171875,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881137",
+  "name": "软饮料",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 1108.0699462890625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881138",
+  "name": "乳制品",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 694.5499877929688,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881139",
+  "name": "调味品",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 557.6500244140625,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881140",
+  "name": "休闲食品",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 485.1700134277344,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881141",
+  "name": "零食",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 672.4600219726562,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881142",
+  "name": "烘焙食品",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 436.05999755859375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881143",
+  "name": "熟食",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 266.1400146484375,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881144",
+  "name": "食品加工",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 963.9099731445312,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881145",
+  "name": "肉制品",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 855.25,
+  "symbol": "",
+  "kind": ""
+ },
+ {
+  "market": 1,
+  "code": "881146",
+  "name": "制糖业",
+  "volunit": 100,
+  "decimal_point": 2,
+  "pre_close": 921.8099975585938,
+  "symbol": "",
+  "kind": ""
+ }
+]

@@ -1,0 +1,72 @@
+[
+ {
+  "time": "09:15:01",
+  "price": 10.600000381469727,
+  "matched": 346,
+  "unmatched": 337,
+  "symbol": ""
+ },
+ {
+  "time": "09:15:03",
+  "price": 10.65999984741211,
+  "matched": 370,
+  "unmatched": -13,
+  "symbol": ""
+ },
+ {
+  "time": "09:15:06",
+  "price": 10.649999618530273,
+  "matched": 404,
+  "unmatched": 1,
+  "symbol": ""
+ },
+ {
+  "time": "09:15:09",
+  "price": 10.640000343322754,
+  "matched": 406,
+  "unmatched": 0,
+  "symbol": ""
+ },
+ {
+  "time": "09:15:12",
+  "price": 10.789999961853027,
+  "matched": 3211,
+  "unmatched": -6,
+  "symbol": ""
+ },
+ {
+  "time": "09:15:15",
+  "price": 10.789999961853027,
+  "matched": 3211,
+  "unmatched": -7,
+  "symbol": ""
+ },
+ {
+  "time": "09:15:21",
+  "price": 10.789999961853027,
+  "matched": 3211,
+  "unmatched": -10,
+  "symbol": ""
+ },
+ {
+  "time": "09:16:00",
+  "price": 10.789999961853027,
+  "matched": 3211,
+  "unmatched": -13,
+  "symbol": ""
+ },
+ {
+  "time": "09:16:03",
+  "price": 10.789999961853027,
+  "matched": 3215,
+  "unmatched": -9,
+  "symbol": ""
+ },
+ {
+  "time": "09:16:06",
+  "price": 10.789999961853027,
+  "matched": 3215,
+  "unmatched": -92,
+  "symbol": ""
+ }
+]

@@ -1,0 +1,308 @@
+[
+ {
+  "market": 1,
+  "category": 1,
+  "name": "临时股",
+  "short_name": "TP"
+ },
+ {
+  "market": 4,
+  "category": 12,
+  "name": "郑州商品期权",
+  "short_name": "OZ"
+ },
+ {
+  "market": 5,
+  "category": 12,
+  "name": "大连商品期权",
+  "short_name": "OD"
+ },
+ {
+  "market": 6,
+  "category": 12,
+  "name": "上海商品期权",
+  "short_name": "OS"
+ },
+ {
+  "market": 7,
+  "category": 12,
+  "name": "中金所期权",
+  "short_name": "OJ"
+ },
+ {
+  "market": 8,
+  "category": 12,
+  "name": "上海股票期权",
+  "short_name": "QQ"
+ },
+ {
+  "market": 9,
+  "category": 12,
+  "name": "深圳股票期权",
+  "short_name": "SQ"
+ },
+ {
+  "market": 10,
+  "category": 4,
+  "name": "基本汇率",
+  "short_name": "FE"
+ },
+ {
+  "market": 11,
+  "category": 4,
+  "name": "交叉汇率",
+  "short_name": "FX"
+ },
+ {
+  "market": 12,
+  "category": 5,
+  "name": "国际指数",
+  "short_name": "WI"
+ },
+ {
+  "market": 16,
+  "category": 3,
+  "name": "纽约COMEX",
+  "short_name": "CO"
+ },
+ {
+  "market": 17,
+  "category": 3,
+  "name": "纽约NYMEX",
+  "short_name": "NY"
+ },
+ {
+  "market": 18,
+  "category": 3,
+  "name": "芝加哥CBOT",
+  "short_name": "CB"
+ },
+ {
+  "market": 23,
+  "category": 3,
+  "name": "香港金融期货",
+  "short_name": "PR"
+ },
+ {
+  "market": 24,
+  "category": 12,
+  "name": "香港金融期权",
+  "short_name": "PJ"
+ },
+ {
+  "market": 25,
+  "category": 3,
+  "name": "香港股票期货",
+  "short_name": "PH"
+ },
+ {
+  "market": 26,
+  "category": 12,
+  "name": "香港股票期权",
+  "short_name": "PQ"
+ },
+ {
+  "market": 27,
+  "category": 5,
+  "name": "香港指数",
+  "short_name": "FH"
+ },
+ {
+  "market": 28,
+  "category": 3,
+  "name": "郑州商品",
+  "short_name": "QZ"
+ },
+ {
+  "market": 29,
+  "category": 3,
+  "name": "大连商品",
+  "short_name": "QD"
+ },
+ {
+  "market": 30,
+  "category": 3,
+  "name": "上海期货",
+  "short_name": "QS"
+ },
+ {
+  "market": 31,
+  "category": 2,
+  "name": "香港主板",
+  "short_name": "KH"
+ },
+ {
+  "market": 33,
+  "category": 8,
+  "name": "开放式基金",
+  "short_name": "FU"
+ },
+ {
+  "market": 34,
+  "category": 9,
+  "name": "货币型基金",
+  "short_name": "FB"
+ },
+ {
+  "market": 38,
+  "category": 10,
+  "name": "宏观指标",
+  "short_name": "HG"
+ },
+ {
+  "market": 42,
+  "category": 3,
+  "name": "商品指数",
+  "short_name": "TI"
+ },
+ {
+  "market": 43,
+  "category": 1,
+  "name": "B股转H股",
+  "short_name": "HB"
+ },
+ {
+  "market": 44,
+  "category": 1,
+  "name": "股转系统",
+  "short_name": "SB"
+ },
+ {
+  "market": 46,
+  "category": 11,
+  "name": "上海黄金",
+  "short_name": "SG"
+ },
+ {
+  "market": 47,
+  "category": 3,
+  "name": "中金所期货",
+  "short_name": "CZ"
+ },
+ {
+  "market": 48,
+  "category": 2,
+  "name": "香港创业板",
+  "short_name": "KG"
+ },
+ {
+  "market": 49,
+  "category": 2,
+  "name": "香港基金",
+  "short_name": "KT"
+ },
+ {
+  "market": 54,
+  "category": 6,
+  "name": "国债预发行",
+  "short_name": "GY"
+ },
+ {
+  "market": 56,
+  "category": 8,
+  "name": "阳光私募基金",
+  "short_name": "TA"
+ },
+ {
+  "market": 57,
+  "category": 8,
+  "name": "券商集合理财",
+  "short_name": "TB"
+ },
+ {
+  "market": 58,
+  "category": 9,
+  "name": "券商货币理财",
+  "short_name": "TC"
+ },
+ {
+  "market": 60,
+  "category": 3,
+  "name": "主力期货合约",
+  "short_name": "MA"
+ },
+ {
+  "market": 62,
+  "category": 5,
+  "name": "中证指数",
+  "short_name": "ZZ"
+ },
+ {
+  "market": 65,
+  "category": 3,
+  "name": "广州套利期货",
+  "short_name": "EG"
+ },
+ {
+  "market": 66,
+  "category": 3,
+  "name": "广州期货",
+  "short_name": "QG"
+ },
+ {
+  "market": 67,
+  "category": 12,
+  "name": "广州期权",
+  "short_name": "OG"
+ },
+ {
+  "market": 68,
+  "category": 5,
+  "name": "风控指数",
+  "short_name": "TZ"
+ },
+ {
+  "market": 69,
+  "category": 5,
+  "name": "华证指数",
+  "short_name": "BZ"
+ },
+ {
+  "market": 70,
+  "category": 5,
+  "name": "扩展板块指数",
+  "short_name": "UZ"
+ },
+ {
+  "market": 73,
+  "category": 14,
+  "name": "德国股票",
+  "short_name": "DE"
+ },
+ {
+  "market": 74,
+  "category": 13,
+  "name": "美国股票",
+  "short_name": "US"
+ },
+ {
+  "market": 78,
+  "category": 15,
+  "name": "新加坡股票",
+  "short_name": "SE"
+ },
+ {
+  "market": 91,
+  "category": 7,
+  "name": "资金市场",
+  "short_name": "FD"
+ },
+ {
+  "market": 98,
+  "category": 2,
+  "name": "港股暗盘",
+  "short_name": "AP"
+ },
+ {
+  "market": 100,
+  "category": 11,
+  "name": "代码镜像",
+  "short_name": "CM"
+ },
+ {
+  "market": 102,
+  "category": 5,
+  "name": "国证指数",
+  "short_name": "GZ"
+ }
+]
