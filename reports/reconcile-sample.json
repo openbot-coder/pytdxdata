@@ -1,0 +1,71 @@
+{
+  "generated_at": "2026-11-27",
+  "sources": {
+    "pywestockdata": false,
+    "yfinance": false
+  },
+  "matrix": [
+    {
+      "domain": "A股/美股/港股日线 OHLCV、复权",
+      "pywestockdata": "strong",
+      "yfinance": "strong",
+      "strength": "强，可逐字段"
+    },
+    {
+      "domain": "财务/股本",
+      "pywestockdata": "strong",
+      "yfinance": "strong",
+      "strength": "强，可逐字段"
+    },
+    {
+      "domain": "分时/分钟K线",
+      "pywestockdata": "partial",
+      "yfinance": "partial",
+      "strength": "中，按窗口抽查"
+    },
+    {
+      "domain": "实时报价（盘后快照）",
+      "pywestockdata": "partial",
+      "yfinance": "delayed15m",
+      "strength": "中，只对盘后快照"
+    },
+    {
+      "domain": "五档盘口/逐笔/板块/期货持仓量",
+      "pywestockdata": "none",
+      "yfinance": "none",
+      "strength": "不可核对 → 黄金样本 + 人工抽检"
+    }
+  ],
+  "note": "外部源未安装/无数据时标 unverifiable，不视为通过；不进 PR CI。",
+  "symbols": {
+    "sh600000": {
+      "ours": {
+        "date": "20261127",
+        "open": 10.69,
+        "high": 10.72,
+        "low": 10.44,
+        "close": 10.57,
+        "vol": 65203872.0,
+        "amount": 689414080.0,
+        "pre_close": 10.72,
+        "prev_close": 10.72
+      },
+      "sources": {
+        "pywestockdata": {
+          "status": "unavailable",
+          "reason": "依赖未安装"
+        },
+        "yfinance": {
+          "status": "unavailable",
+          "reason": "依赖未安装"
+        }
+      }
+    }
+  },
+  "diffs": [],
+  "summary": {
+    "symbols": 1,
+    "unexplained_diffs": 0,
+    "unverifiable": 2
+  }
+}

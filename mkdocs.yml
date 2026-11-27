@@ -51,6 +51,7 @@ nav:
   - API 参考:
       - 接口总览: api/index.md
       - TdxData 方法: api/tdxdata.md
+      - 基础协议层 raw: api/raw.md
       - 枚举速查: api/enums.md
       - 数据模型: api/models.md
       - 技术指标: api/indicator.md
@@ -61,6 +62,7 @@ nav:
       - 协议与命令: internals/protocol.md
       - 通道与数据源: internals/routing.md
       - 连接池与缓存: internals/cache-pool.md
+      - 字段字典与对账: internals/fields-reconcile.md
   - AI 助手接入: ai.md
   - 其他:
       - 常见问题: faq.md

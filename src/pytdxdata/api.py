@@ -38,7 +38,7 @@ from .cache.manager import CacheManager
 from .cache.memory import MemoryCache
 from .codec.payload import pack_payload, unpack_payload
 from .config import EX_HANDSHAKES, get_ex_hosts, get_mac_hosts, get_standard_hosts
-from .frames import framed, get_backend
+from .frames import framed, get_backend, to_frame
 from .models import (
     Adjust,
     AuctionItem,
@@ -477,6 +477,37 @@ class TdxData:
         await self._ex_pool.close()
         await self._cache.close()
         self._started = False
+
+    async def to_arrow(self, data: object, *, model: str | None = None) -> object:
+        """把任意表格型返回值转成 Arrow Table（需要 ``pyarrow``，零依赖主包不含）。
+
+        字段口径与 :attr:`df` 的 DataFrame 转换完全一致（共用 ``frames`` 列计划），
+        字段单位/标度/语义见 :mod:`pytdxdata.fields`。1.0 起 parquet 缺省走 Rust
+        ``tdx-format``，本方法是 Python 侧的兼容出口。
+
+        :raises FrameBackendError: 未安装 ``pyarrow``。
+        """
+        try:
+            import pyarrow as pa  # type: ignore[import-not-found]
+        except ImportError as exc:
+            from .frames import FrameBackendError
+            raise FrameBackendError("pyarrow") from exc
+        frame = to_frame(data, backend="polars", model=model)
+        return pa.Table.from_pandas(frame.to_pandas()) if hasattr(frame, "to_pandas") else pa.Table.from_pylist(frame)
+
+    async def to_parquet(self, data: object, path: str | Path, *,
+                         model: str | None = None) -> object:
+        """把表格型返回值直接写成 parquet 文件，返回写出的路径。
+
+        ``path`` 支持 ``str`` / ``Path``；父目录不存在时自动创建。字段 metadata
+        由 :mod:`pytdxdata.fields` 的字典提供（与 Rust ``tdx-format`` 同源）。
+        """
+        table = await self.to_arrow(data, model=model)
+        dest = Path(path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        import pyarrow.parquet as pq  # type: ignore[import-not-found]
+        pq.write_table(table, dest)
+        return dest
 
     async def __aenter__(self) -> "TdxData":
         await self.start()

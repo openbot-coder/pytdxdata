@@ -38,6 +38,8 @@ from pytdxdata import (
 |------|------|
 | `async start()` | 启动（服务器探测 + 预建连接 + 缓存） |
 | `async close()` | 关闭全部池与缓存 |
+| `async to_arrow(data, *, model=None)` | 把表格型返回值转成 Arrow Table（需 `pyarrow`），字段口径与 `df=` 一致 |
+| `async to_parquet(data, path, *, model=None)` | 直接写 parquet 文件并返回 `Path`；字段 metadata 与 Rust `tdx-format` 同源 |
 | `async with TdxData() as td:` | 上下文管理器，自动 start/close |
 
 ### 2.1 统一接口（v0.6+ 推荐）{#unified}

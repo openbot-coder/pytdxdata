@@ -26,6 +26,7 @@ asyncio.run(main())
 
 ## 心智模型（AI 必读）
 
+0. **两个入口**：`TdxData` 聚合层（缓存/复权/批量/Arrow 导出）；`pytdxdata.raw.TdxSession` 基础协议层（41 Cmd 1:1 直通、无缓存无重试，传协议原生 `market:int, code:str`）。
 1. **入口只有一个类**：`TdxData`。所有数据获取都是它的公开异步方法（v0.6 起为 **28 个统一方法**，
    另有 33 个 deprecated 别名与 `start()` / `close()` 生命周期方法），必须在 `async with` 内使用。
 2. **标的用字符串**，形如 `sz000001` / `sh600000` / `hk00700` / `usAAPL` / `cffex:IFL0`。

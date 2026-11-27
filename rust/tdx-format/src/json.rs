@@ -124,28 +124,30 @@ fn kind_of(v: &Value) -> ScalarKind {
 
 /// 已知字段的语义字典：{unit, scale, semantics}。未列出的字段 unit="unknown"。
 /// M3 的字段字典会扩展成独立 JSON 文件；这里先把已验证的坑固化进 metadata。
+/// parquet schema metadata 的字段字典：直接读 Python 侧权威 JSON（编译期嵌入），
+/// 两侧共用一份真源，杜绝「Python 写了 unit、Rust 忘了改」的漂移。
 pub fn field_dictionary(cmd: &str) -> HashMap<String, serde_json::Value> {
+    const DICT: &str = include_str!("../../../src/pytdxdata/fields/dictionary.json");
+    let raw: serde_json::Value =
+        serde_json::from_str(DICT).expect("字段字典 dictionary.json 解析失败");
     let mut m = HashMap::new();
-    let mut put = |k: &str, unit: &str, scale: &str, semantics: &str| {
-        m.insert(
-            k.to_string(),
-            serde_json::json!({"unit": unit, "scale": scale, "semantics": semantics}),
-        );
-    };
-    put("price", "CNY", "1", "现价；已按 decimal_point 还原");
-    put("pre_close", "CNY", "1", "昨收；校验须比对上一交易日日线 close");
-    put("open", "CNY", "1", "今开");
-    put("high", "CNY", "1", "最高");
-    put("low", "CNY", "1", "最低");
-    put("amount", "CNY", "1", "成交额；可转债 amount/vol 需 ×10 才是均价");
-    put("vol", "share|lot", "depends", "股票日线=股、分时=手；可转债=手(10张)");
-    put("server_time", "HHMMSS.fff", "decimal", "十进制位拼接，SS=50~59 服务端写 90~99；指数无意义");
-    put("trading_date", "YYYYMMDD", "1", "美股一个交易日跨两个北京自然日，按此字段聚合");
-    put("trade_count", "count|price", "depends", "指数逐笔该字段是均价×1000，不是笔数");
-    put("settle", "CNY", "1", "EX 期货/期权结算价（0x23FF 无成交额字段）");
-    put("position", "lot", "1", "EX 持仓量；权益类槽位 5 是成交额不是持仓");
+    if let Some(fields) = raw.get("fields").and_then(|v| v.as_object()) {
+        for (name, info) in fields {
+            let entry = serde_json::json!({
+                "unit": info.get("unit").cloned().unwrap_or_else(|| serde_json::Value::Null),
+                "scale": info.get("scale").cloned().unwrap_or_else(|| serde_json::Value::Null),
+                "semantics": info.get("semantics").cloned().unwrap_or_else(|| serde_json::Value::Null),
+            });
+            m.insert(name.clone(), entry);
+        }
+    }
+    // K线命令补「时间戳=周期结束时刻」提示，与 Python parquet_metadata() 同口径。
     if cmd.contains("Kline") || cmd.contains("Bars") {
-        put("close", "CNY", "1", "K线时间戳是周期结束时刻，右端判定留容差");
+        m.insert("close".to_string(), serde_json::json!({
+            "unit": "CNY",
+            "scale": "decimal_point",
+            "semantics": "收盘；K线时间戳是周期结束时刻",
+        }));
     }
     m
 }

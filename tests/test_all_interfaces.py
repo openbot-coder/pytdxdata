@@ -700,6 +700,40 @@ async def test_aliases_goods(td):
         assert isinstance(await td.get_goods_transaction_all(31, "00700"), list)
 
 
+async def test_arrow_parquet_exports(td, tmp_path):
+    """1.0 新增的 Arrow/parquet 出口（pyarrow 未装则验证清晰报错）。"""
+    for name in ("to_arrow", "to_parquet"):
+        _use(name)
+    bars = await td.get_bars(["sz000001"], __import__("pytdxdata").KlinePeriod.DAY, count=3)
+    try:
+        import pyarrow  # noqa: F401
+    except ImportError:
+        with pytest.raises(ImportError, match="pyarrow"):
+            await td.to_arrow(bars)
+    else:
+        table = await td.to_arrow(bars)
+        assert table.num_rows == len(bars)
+        out = await td.to_parquet(bars, tmp_path / "bars.parquet")
+        assert out.exists() and out.stat().st_size > 0
+
+
+async def test_arrow_parquet_exports(td, tmp_path):
+    """1.0 新增的 Arrow/parquet 出口（pyarrow 未装则验证清晰报错）。"""
+    for name in ("to_arrow", "to_parquet"):
+        _use(name)
+    bars = await td.get_bars(["sz000001"], __import__("pytdxdata").KlinePeriod.DAY, count=3)
+    try:
+        import pyarrow  # noqa: F401
+    except ImportError:
+        with pytest.raises(ImportError, match="pyarrow"):
+            await td.to_arrow(bars)
+    else:
+        table = await td.to_arrow(bars)
+        assert table.num_rows == len(bars)
+        out = await td.to_parquet(bars, tmp_path / "bars.parquet")
+        assert out.exists() and out.stat().st_size > 0
+
+
 # --------------------------------------------------------------------------- #
 # 八、覆盖完整性（必须放最后）
 # --------------------------------------------------------------------------- #

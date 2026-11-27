@@ -48,6 +48,19 @@ import pandas as pd
 df = pd.DataFrame([asdict(b) for b in bars])
 ```
 
+## 两个入口：聚合层 / 基础协议层
+
+- `import pytdxdata` → `TdxData`：缓存 / 复权 / 批量 / 按日期倒推 / `to_arrow()` / `to_parquet()`。
+- `import pytdxdata.raw` → `TdxSession`：41 个 Cmd 1:1 直通，**无缓存、无重试、无聚合**，参数用协议原生 `(market: int, code: str)`，不认 `sz000001`。排障「服务器到底回了什么」时用它绕过上层逻辑：
+
+```python
+import pytdxdata.raw as raw
+from pytdxdata import KlinePeriod
+
+async with await raw.TdxSession.connect() as s:
+    bars = await s.get_security_bars(1, "600000", KlinePeriod.DAY, 0, 100)
+```
+
 ## 安装
 
 ```bash
