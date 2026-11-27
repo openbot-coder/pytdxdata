@@ -31,3 +31,6 @@ _git_backup_*.bundle
 
 # MkDocs 构建产物
 site/
+
+# Rust 构建产物
+rust/target/

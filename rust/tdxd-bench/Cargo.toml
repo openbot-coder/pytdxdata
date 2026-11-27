@@ -1,0 +1,16 @@
+[package]
+name = "tdxd-bench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "tdxd-bench"
+path = "src/main.rs"
+
+[dependencies]
+tdx-proto = { path = "../tdx-proto" }
+tdx-net = { path = "../tdx-net" }
+tdx-format = { path = "../tdx-format" }
+anyhow = { workspace = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net", "io-util"] }

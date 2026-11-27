@@ -1,0 +1,11 @@
+[package]
+name = "tdx-net"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tdx-proto = { path = "../tdx-proto" }
+anyhow = { workspace = true }
+tokio = { version = "1", features = ["net", "io-util", "rt", "time", "macros"] }
+flate2 = "1"

@@ -1,0 +1,11 @@
+[package]
+name = "tdx-format"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tdx-proto = { path = "../tdx-proto" }
+anyhow = { workspace = true }
+arrow = "*"
+parquet = { version = "*", features = ["arrow"] }
