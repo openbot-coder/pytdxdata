@@ -1,6 +1,11 @@
 //! 报价记录 → Arrow RecordBatch → parquet。
 //!
 //! 量纲写进 schema metadata（1.0 的「更准」承诺的载体）。
+//! M2 新增 `json` 模块：41 Cmd 的 replay JSON → parquet 通用路径。
+
+pub mod json;
+
+pub use json::{field_dictionary, json_to_arrow, json_to_parquet, SCHEMA_VERSION};
 
 use std::collections::HashMap;
 use std::fs::File;
@@ -48,6 +53,15 @@ pub fn schema() -> Schema {
     }
     let mut meta = HashMap::new();
     meta.insert("tdx.schema".to_string(), "security_quote/v1".to_string());
+    meta.insert(
+        "tdx.schema.version".to_string(),
+        SCHEMA_VERSION.to_string(),
+    );
+    meta.insert(
+        "tdx.fields".to_string(),
+        serde_json::to_string(&json::field_dictionary("GetSecurityQuotesCmd"))
+            .unwrap_or_default(),
+    );
     meta.insert(
         "tdx.price".to_string(),
         "已按 decimal_point 还原；单位：元".to_string(),

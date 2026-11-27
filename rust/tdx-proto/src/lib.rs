@@ -103,3 +103,59 @@ pub fn parse_quotes(body: &[u8]) -> Result<Vec<QuoteRow>, String> {
         .map(QuoteRow::from)
         .collect())
 }
+
+/// M1 replay 输出是 JSON Value（模型只实现 Serialize），把报价数组映射回 M0 QuoteRow。
+/// tdx-net 取数与 tdx-format 类型化 parquet 快路径共用，避免两处语义漂移。
+pub fn quote_rows_from_json(v: &serde_json::Value) -> Result<Vec<QuoteRow>, String> {
+    use serde_json::Value;
+    fn f(v: &Value, k: &str) -> Result<f64, String> {
+        v.get(k).and_then(Value::as_f64)
+            .ok_or_else(|| format!("报价字段 {k} 非法"))
+    }
+    fn s(v: &Value, k: &str) -> Result<String, String> {
+        Ok(v.get(k).and_then(Value::as_str)
+            .ok_or_else(|| format!("报价字段 {k} 非法"))?.to_string())
+    }
+    fn pair5(v: &Value, k: &str, idx: usize) -> Result<[f64; 5], String> {
+        let arr = v.get(k).and_then(Value::as_array)
+            .ok_or_else(|| format!("报价字段 {k} 非法"))?;
+        let mut out = [0.0; 5];
+        for (i, p) in arr.iter().take(5).enumerate() {
+            let p = p.as_array().ok_or_else(|| format!("{k}[{i}] 非法"))?;
+            out[i] = p.get(idx).and_then(Value::as_f64)
+                .ok_or_else(|| format!("{k}[{i}][{idx}] 非法"))?;
+        }
+        Ok(out)
+    }
+    let arr = v.as_array().ok_or_else(|| "报价响应应为数组".to_string())?;
+    let mut out = Vec::with_capacity(arr.len());
+    for item in arr {
+        out.push(QuoteRow {
+            market: item.get("market").and_then(Value::as_i64)
+                .ok_or("market 非法")? as u8,
+            code: s(item, "code")?,
+            price: f(item, "price")?,
+            pre_close: f(item, "pre_close")?,
+            open: f(item, "open")?,
+            high: f(item, "high")?,
+            low: f(item, "low")?,
+            vol: f(item, "vol")?,
+            amount: f(item, "amount")?,
+            cur_vol: f(item, "cur_vol")?,
+            s_vol: f(item, "s_vol")?,
+            b_vol: f(item, "b_vol")?,
+            open_amount: f(item, "open_amount")?,
+            rise_speed: f(item, "rise_speed")?,
+            trading_status: item.get("trading_status").and_then(Value::as_i64)
+                .ok_or("trading_status 非法")? as u16,
+            decimal_point: item.get("decimal_point").and_then(Value::as_i64)
+                .ok_or("decimal_point 非法")? as u8,
+            server_time: s(item, "server_time")?,
+            bid_price: pair5(item, "bid", 0)?,
+            bid_vol: pair5(item, "bid", 1)?,
+            ask_price: pair5(item, "ask", 0)?,
+            ask_vol: pair5(item, "ask", 1)?,
+        });
+    }
+    Ok(out)
+}

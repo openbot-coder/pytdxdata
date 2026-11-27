@@ -6,6 +6,9 @@
 //! ```
 //! codes.txt 每行 `market,code`（如 `1,600000`）。
 
+mod failover;
+mod pool_cmd;
+
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
@@ -52,8 +55,45 @@ fn main() -> Result<()> {
                 .build()?;
             rt.block_on(run_fetch(host, port, n_conns, depth, codes, out, t_start))?;
         }
+        Some("pool") => {
+            let codes = args.get(2).context("pool <codes.txt> <hosts.txt> [conns] [depth] [out.parquet]")?;
+            let hosts = args.get(3).context("pool <codes.txt> <hosts.txt> ...")?;
+            let conns: usize = args.get(4).and_then(|s| s.parse().ok()).unwrap_or(12);
+            let depth: usize = args.get(5).and_then(|s| s.parse().ok()).unwrap_or(3);
+            let out = args.get(6).map(PathBuf::from);
+            rt_block_on(pool_cmd::quotes(codes, hosts, conns, depth, out))?;
+        }
+        Some("kline") => {
+            let codes = args.get(2).context("kline <codes.txt> <hosts.txt> [count] [conns] [limit] [out.parquet]")?;
+            let hosts = args.get(3).context("kline <codes.txt> <hosts.txt> ...")?;
+            let count: u16 = args.get(4).and_then(|s| s.parse().ok()).unwrap_or(240);
+            let conns: usize = args.get(5).and_then(|s| s.parse().ok()).unwrap_or(12);
+            let limit: Option<usize> = args.get(6).and_then(|s| s.parse().ok());
+            let out = args.get(7).map(PathBuf::from);
+            rt_block_on(pool_cmd::klines(codes, hosts, count, conns, limit, out))?;
+        }
+        Some("failover") => {
+            let case = args.get(2).map(String::as_str).unwrap_or("f1");
+            let n_hosts: usize = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(16);
+            let n_req: usize = args.get(4).and_then(|s| s.parse().ok()).unwrap_or(3000);
+            let die_at_ms: u64 = args.get(5).and_then(|s| s.parse().ok()).unwrap_or(250);
+            let rt = tokio::runtime::Builder::new_multi_thread()
+                .worker_threads(8)
+                .enable_all()
+                .build()?;
+            match case {
+                "f1" => rt.block_on(failover::f1(
+                    n_hosts,
+                    n_req,
+                    n_hosts / 4,
+                    Duration::from_millis(die_at_ms),
+                ))?,
+                "f2" => rt.block_on(failover::f2(n_hosts))?,
+                _ => bail!("failover 只支持 f1 | f2"),
+            }
+        }
         _ => {
-            bail!("用法: tdxd-bench parse <body.bin> [iters] | tdxd-bench fetch <codes.txt> <host> [port] [conns] [out.parquet]")
+            bail!("用法: tdxd-bench parse <body.bin> [iters] | fetch <codes.txt> <host> [port] [conns] [out.parquet] [depth] | failover f1|f2 [hosts] [requests]")
         }
     }
     Ok(())
@@ -150,4 +190,13 @@ async fn run_fetch(
         total_ms
     );
     Ok(())
+}
+
+fn rt_block_on<F: std::future::Future>(f: F) -> F::Output {
+    tokio::runtime::Builder::new_multi_thread()
+        .worker_threads(12)
+        .enable_all()
+        .build()
+        .unwrap()
+        .block_on(f)
 }

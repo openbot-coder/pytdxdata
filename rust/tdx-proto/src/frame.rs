@@ -28,8 +28,9 @@ pub fn parse_header(buf: &[u8]) -> Result<FrameHeader, String> {
         magic: u32::from_le_bytes(buf[0..4].try_into().unwrap()),
         seq_id: u32::from_le_bytes(buf[4..8].try_into().unwrap()),
         method: u32::from_le_bytes(buf[8..12].try_into().unwrap()),
-        zipsize: u32::from_le_bytes(buf[12..14].try_into().unwrap()),
-        unzipsize: u32::from_le_bytes(buf[14..16].try_into().unwrap()),
+        // `<IIIHH`：zipsize/unzipsize 是 u16（M1 离线回放不走帧头，此处曾被误写成 u32 而 panic）。
+        zipsize: u16::from_le_bytes(buf[12..14].try_into().unwrap()) as u32,
+        unzipsize: u16::from_le_bytes(buf[14..16].try_into().unwrap()) as u32,
     })
 }
 
@@ -111,4 +112,26 @@ pub fn ex_rewrite(mut request: Vec<u8>) -> Vec<u8> {
         request[0] = EX_HEAD_FLAG;
     }
     request
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parse_header_zipsize_is_u16() {
+        // <IIIHH：magic/seq/method/zipsize/unzipsize，后两字段各 2 字节。
+        let mut buf = vec![0u8; HEADER_SIZE];
+        buf[0..4].copy_from_slice(&RESPONSE_MAGIC.to_le_bytes());
+        buf[4..8].copy_from_slice(&7u32.to_le_bytes());
+        buf[8..12].copy_from_slice(&0x053Eu32.to_le_bytes());
+        buf[12..14].copy_from_slice(&60000u16.to_le_bytes());
+        buf[14..16].copy_from_slice(&60001u16.to_le_bytes());
+        let h = parse_header(&buf).unwrap();
+        assert_eq!(h.magic, RESPONSE_MAGIC);
+        assert_eq!(h.seq_id, 7);
+        assert_eq!(h.method, 0x053E);
+        assert_eq!(h.zipsize, 60000); // 误写成 u32 会 panic 或读到越界内存
+        assert_eq!(h.unzipsize, 60001);
+    }
 }

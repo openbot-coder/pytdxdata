@@ -9,3 +9,4 @@ tdx-proto = { path = "../tdx-proto" }
 anyhow = { workspace = true }
 arrow = "*"
 parquet = { version = "*", features = ["arrow"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }

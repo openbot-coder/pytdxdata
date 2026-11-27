@@ -7,5 +7,6 @@ license.workspace = true
 [dependencies]
 tdx-proto = { path = "../tdx-proto" }
 anyhow = { workspace = true }
-tokio = { version = "1", features = ["net", "io-util", "rt", "time", "macros"] }
+tokio = { version = "1", features = ["net", "io-util", "rt", "rt-multi-thread", "time", "macros", "sync"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
 flate2 = "1"

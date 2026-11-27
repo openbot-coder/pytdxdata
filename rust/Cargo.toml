@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["tdx-proto", "tdx-net", "tdx-format", "tdxd-bench"]
+members = ["tdx-proto", "tdx-net", "tdx-cache", "tdx-format", "tdxd-bench"]
 
 [workspace.package]
 version = "0.1.0"
