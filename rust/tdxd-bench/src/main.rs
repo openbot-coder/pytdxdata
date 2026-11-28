@@ -21,17 +21,16 @@ fn main() -> Result<()> {
     match args.get(1).map(|s| s.as_str()) {
         Some("parse") => {
             let body_path = args.get(2).context("parse <body.bin> [iters]")?;
-            let iters: usize = args
-                .get(3)
-                .and_then(|s| s.parse().ok())
-                .unwrap_or(1000);
+            let iters: usize = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(1000);
             let body = std::fs::read(body_path).context("读 body 文件失败")?;
             let rows = tdx_proto::parse_quotes(&body).map_err(|e| anyhow::anyhow!(e))?;
             println!("rows_per_parse={}", rows.len());
             let t0 = Instant::now();
             let mut sink = 0usize;
             for _ in 0..iters {
-                sink += tdx_proto::parse_quotes(&body).map_err(|e| anyhow::anyhow!(e))?.len();
+                sink += tdx_proto::parse_quotes(&body)
+                    .map_err(|e| anyhow::anyhow!(e))?
+                    .len();
             }
             let el = t0.elapsed();
             println!(
@@ -42,7 +41,9 @@ fn main() -> Result<()> {
             );
         }
         Some("fetch") => {
-            let codes_path = args.get(2).context("fetch <codes.txt> <host> [port] [conns] [out]")?;
+            let codes_path = args
+                .get(2)
+                .context("fetch <codes.txt> <host> [port] [conns] [out]")?;
             let host = args.get(3).context("fetch <codes.txt> <host> ...")?;
             let port: u16 = args.get(4).and_then(|s| s.parse().ok()).unwrap_or(7709);
             let n_conns: usize = args.get(5).and_then(|s| s.parse().ok()).unwrap_or(12);
@@ -56,7 +57,9 @@ fn main() -> Result<()> {
             rt.block_on(run_fetch(host, port, n_conns, depth, codes, out, t_start))?;
         }
         Some("pool") => {
-            let codes = args.get(2).context("pool <codes.txt> <hosts.txt> [conns] [depth] [out.parquet]")?;
+            let codes = args
+                .get(2)
+                .context("pool <codes.txt> <hosts.txt> [conns] [depth] [out.parquet]")?;
             let hosts = args.get(3).context("pool <codes.txt> <hosts.txt> ...")?;
             let conns: usize = args.get(4).and_then(|s| s.parse().ok()).unwrap_or(12);
             let depth: usize = args.get(5).and_then(|s| s.parse().ok()).unwrap_or(3);
@@ -64,7 +67,9 @@ fn main() -> Result<()> {
             rt_block_on(pool_cmd::quotes(codes, hosts, conns, depth, out))?;
         }
         Some("kline") => {
-            let codes = args.get(2).context("kline <codes.txt> <hosts.txt> [count] [conns] [limit] [out.parquet]")?;
+            let codes = args
+                .get(2)
+                .context("kline <codes.txt> <hosts.txt> [count] [conns] [limit] [out.parquet]")?;
             let hosts = args.get(3).context("kline <codes.txt> <hosts.txt> ...")?;
             let count: u16 = args.get(4).and_then(|s| s.parse().ok()).unwrap_or(240);
             let conns: usize = args.get(5).and_then(|s| s.parse().ok()).unwrap_or(12);
@@ -107,7 +112,9 @@ fn read_codes(path: &str) -> Result<Vec<(u8, String)>> {
         if line.is_empty() || line.starts_with('#') {
             continue;
         }
-        let (m, c) = line.split_once(',').context("codes 行格式应为 market,code")?;
+        let (m, c) = line
+            .split_once(',')
+            .context("codes 行格式应为 market,code")?;
         out.push((m.trim().parse()?, c.trim().to_string()));
     }
     Ok(out)
@@ -130,9 +137,7 @@ async fn run_fetch(
     let mut set = JoinSet::new();
     for _ in 0..n_conns {
         let host = host.to_string();
-        set.spawn(async move {
-            tdx_net::Conn::connect(&host, port, Duration::from_secs(5)).await
-        });
+        set.spawn(async move { tdx_net::Conn::connect(&host, port, Duration::from_secs(5)).await });
     }
     let mut conns = Vec::new();
     while let Some(r) = set.join_next().await {

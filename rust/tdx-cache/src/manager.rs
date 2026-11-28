@@ -170,7 +170,7 @@ impl CacheManager {
         let mut n = 0;
         let keys = self.memory.keys();
         for k in keys {
-            let ck = CacheKey::from_str(&k);
+            let ck = CacheKey::parse_key(&k);
             if ck.category != category {
                 continue;
             }

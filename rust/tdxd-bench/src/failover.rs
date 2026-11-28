@@ -67,7 +67,11 @@ async fn fake_server() -> FakeServer {
     }
 }
 
-async fn serve(stream: &mut TcpStream, state: FakeState, hits: Arc<std::sync::atomic::AtomicUsize>) -> Result<()> {
+async fn serve(
+    stream: &mut TcpStream,
+    state: FakeState,
+    hits: Arc<std::sync::atomic::AtomicUsize>,
+) -> Result<()> {
     tokio::time::sleep(Duration::from_millis(CONNECT_MS)).await;
     if state.dead.load(Ordering::Relaxed) {
         // 全灭节点：TCP 连上但握手永不回（最常见宕机形态）。
@@ -142,11 +146,7 @@ pub async fn f1(n_hosts: usize, n_req: usize, n_dead: usize, die_at: Duration) -
     }
     let pool = Arc::new(Pool::new(pool_cfg(servers)));
     pool.warm(n_hosts).await;
-    let kill: Vec<FakeState> = fakes
-        .iter()
-        .take(n_dead)
-        .map(|s| s.state.clone())
-        .collect();
+    let kill: Vec<FakeState> = fakes.iter().take(n_dead).map(|s| s.state.clone()).collect();
     tokio::spawn(async move {
         tokio::time::sleep(die_at).await;
         for s in kill {
@@ -166,9 +166,18 @@ pub async fn f1(n_hosts: usize, n_req: usize, n_dead: usize, die_at: Duration) -
         .iter()
         .filter_map(|r| r.as_ref().err())
         .collect();
-    let network = errs.iter().filter(|e| e.kind == tdx_net::ErrorKind::Network).count();
-    let data = errs.iter().filter(|e| e.kind == tdx_net::ErrorKind::Data).count();
-    let schedule = errs.iter().filter(|e| e.kind == tdx_net::ErrorKind::Schedule).count();
+    let network = errs
+        .iter()
+        .filter(|e| e.kind == tdx_net::ErrorKind::Network)
+        .count();
+    let data = errs
+        .iter()
+        .filter(|e| e.kind == tdx_net::ErrorKind::Data)
+        .count();
+    let schedule = errs
+        .iter()
+        .filter(|e| e.kind == tdx_net::ErrorKind::Schedule)
+        .count();
     let sample = errs.first().map(|e| e.msg.clone()).unwrap_or_default();
     println!(
         "{}",
@@ -211,7 +220,9 @@ pub async fn f2(n_hosts: usize) -> Result<()> {
         fakes.push(s);
     }
     let pool = Arc::new(Pool::new(pool_cfg(servers)));
-    let first = pool.acquire(Some(Instant::now() + Duration::from_secs(3))).await;
+    let first = pool
+        .acquire(Some(Instant::now() + Duration::from_secs(3)))
+        .await;
     assert!(first.is_err(), "全灭场景必须明确失败");
     drop(first);
 

@@ -46,9 +46,16 @@ const SETUP_HEX: [&str; 3] = [
 
 /// EX login 0x2454 的 80B body（Python `pool/ex_connection.py` 实测样板）。
 const EX_LOGIN_BODY: &str = concat!(
-    "e5bb1c2fafe52594", "1f32c6e5d53dfb41", "5b734cc9cdbf0ac9", "2021bfdd1eb06d22",
-    "d008884c1611cb13", "78f6abd824d899d2", "1f32c6e5d53dfb41", "1f32c6e5d53dfb41",
-    "a9325ac935dc0837", "335a16e4ce17c1bb",
+    "e5bb1c2fafe52594",
+    "1f32c6e5d53dfb41",
+    "5b734cc9cdbf0ac9",
+    "2021bfdd1eb06d22",
+    "d008884c1611cb13",
+    "78f6abd824d899d2",
+    "1f32c6e5d53dfb41",
+    "1f32c6e5d53dfb41",
+    "a9325ac935dc0837",
+    "335a16e4ce17c1bb",
 );
 
 fn hex_decode(s: &str) -> Vec<u8> {
@@ -156,15 +163,13 @@ impl Conn {
             .read_exact(&mut hdr)
             .await
             .map_err(|e| DataError::network(&self.host, format!("读帧头失败: {e}")))?;
-        let h = frame::parse_header(&hdr)
-            .map_err(|e| DataError::protocol(&self.host, e))?;
+        let h = frame::parse_header(&hdr).map_err(|e| DataError::protocol(&self.host, e))?;
         let mut body = vec![0u8; h.zipsize as usize];
         self.stream
             .read_exact(&mut body)
             .await
             .map_err(|e| DataError::network(&self.host, format!("读帧体失败: {e}")))?;
-        frame::decompress_body(&h, &body)
-            .map_err(|e| DataError::protocol(&self.host, e))
+        frame::decompress_body(&h, &body).map_err(|e| DataError::protocol(&self.host, e))
     }
 
     async fn read_frame(&mut self) -> Result<Vec<u8>, DataError> {
@@ -275,7 +280,10 @@ impl Conn {
             .iter()
             .map(|(m, c)| serde_json::json!([m, c]))
             .collect();
-        let req = Request::new("GetSecurityQuotesCmd", serde_json::json!({"stocks": stocks}));
+        let req = Request::new(
+            "GetSecurityQuotesCmd",
+            serde_json::json!({"stocks": stocks}),
+        );
         let v = self
             .execute(&req)
             .await
@@ -294,11 +302,12 @@ impl Conn {
             let reqs: Vec<Request> = group
                 .iter()
                 .map(|b| {
-                    let stocks: Vec<Value> = b
-                        .iter()
-                        .map(|(m, c)| serde_json::json!([m, c]))
-                        .collect();
-                    Request::new("GetSecurityQuotesCmd", serde_json::json!({"stocks": stocks}))
+                    let stocks: Vec<Value> =
+                        b.iter().map(|(m, c)| serde_json::json!([m, c])).collect();
+                    Request::new(
+                        "GetSecurityQuotesCmd",
+                        serde_json::json!({"stocks": stocks}),
+                    )
                 })
                 .collect();
             for r in self.execute_pipeline(&reqs, None).await {

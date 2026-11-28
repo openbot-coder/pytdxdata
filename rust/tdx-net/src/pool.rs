@@ -107,9 +107,10 @@ impl Borrowed {
         let t0 = Instant::now();
         let mut slot = {
             let mut guard = self.pool.inner.lock().await;
-            guard.conns.remove(&self.id).ok_or_else(|| {
-                DataError::schedule("连接槽位已被回收")
-            })?
+            guard
+                .conns
+                .remove(&self.id)
+                .ok_or_else(|| DataError::schedule("连接槽位已被回收"))?
         };
         let result = slot.conn.execute(req).await;
         let empty = matches!(&result, Ok(v) if is_empty_result(v));
@@ -139,7 +140,9 @@ impl Borrowed {
             }
         };
         let out = slot.conn.execute_pipeline(reqs, deadline).await;
-        let broken = out.iter().any(|r| matches!(r, Err(e) if e.is_dead_connection()));
+        let broken = out
+            .iter()
+            .any(|r| matches!(r, Err(e) if e.is_dead_connection()));
         let empty = out.iter().any(|r| matches!(r, Ok(v) if is_empty_result(v)));
         self.pool
             .restore(self.id, slot, broken, empty, t0.elapsed())
@@ -277,7 +280,10 @@ impl Pool {
     }
 
     /// 借一条连接。锁内只做槽位预留，TCP 握手在锁外。
-    pub async fn acquire(self: &Arc<Self>, deadline: Option<Instant>) -> Result<Borrowed, DataError> {
+    pub async fn acquire(
+        self: &Arc<Self>,
+        deadline: Option<Instant>,
+    ) -> Result<Borrowed, DataError> {
         let mut avoid: Vec<String> = Vec::new();
         loop {
             let mut host = String::new();
@@ -290,7 +296,9 @@ impl Pool {
                 }
                 let now = Instant::now();
                 while let Some(id) = g.idle.pop_front() {
-                    let Some(slot) = g.conns.get(&id) else { continue };
+                    let Some(slot) = g.conns.get(&id) else {
+                        continue;
+                    };
                     let fresh = now.duration_since(slot.last_used) < g.cfg.idle_ttl;
                     if fresh && !g.health.in_cooldown(&slot.conn.host) {
                         let borrowed_host = slot.conn.host.clone();
@@ -314,9 +322,7 @@ impl Pool {
                     } else if let Some(h) = g.next_host(&avoid, true) {
                         host = h;
                         g.reserve_locked(&host);
-                    } else if !avoid.is_empty()
-                        && avoid.iter().all(|h| g.cfg.servers.contains(h))
-                    {
+                    } else if !avoid.is_empty() && avoid.iter().all(|h| g.cfg.servers.contains(h)) {
                         g.blackout_until = Some(Instant::now() + g.cfg.blackout_cooldown);
                         return Err(DataError::schedule(format!(
                             "所有服务器均不可用（{} 台均握手失败）",
@@ -347,7 +353,7 @@ impl Pool {
             match Conn::connect_channel(&h, port, channel, timeout).await {
                 Ok(mut conn) => {
                     conn.host = host.clone(); // 健康键用配置里的完整主机串
-                    // 数据校验探针：握手成功但无数据一样判失败（M0 实测：24 台里只有 1 台发报价）。
+                                              // 数据校验探针：握手成功但无数据一样判失败（M0 实测：24 台里只有 1 台发报价）。
                     let probe = self.inner.lock().await.cfg.probe.clone();
                     if let Some(probe) = probe {
                         let ok = match conn.execute(&probe).await {
@@ -402,14 +408,7 @@ impl Pool {
         }
     }
 
-    async fn restore(
-        &self,
-        id: u64,
-        slot: Slot,
-        broken: bool,
-        empty: bool,
-        latency: Duration,
-    ) {
+    async fn restore(&self, id: u64, slot: Slot, broken: bool, empty: bool, latency: Duration) {
         {
             let mut g = self.inner.lock().await;
             g.restore(id, slot, broken, empty, latency);
@@ -432,12 +431,10 @@ impl Pool {
         let hedge_after = self.inner.lock().await.cfg.hedge_after;
         let primary = self.acquire(Some(deadline)).await?;
         let primary_host = primary.host().to_string();
-        let hedge_enabled = hedge_after.is_some()
-            && {
-                let g = self.inner.lock().await;
-                g.cfg.servers.len() > 1
-                    && g.cfg.servers.iter().any(|h| h != &primary_host)
-            };
+        let hedge_enabled = hedge_after.is_some() && {
+            let g = self.inner.lock().await;
+            g.cfg.servers.len() > 1 && g.cfg.servers.iter().any(|h| h != &primary_host)
+        };
         if !hedge_enabled {
             let out = primary.execute(req).await;
             primary.release(out.is_err()).await;
@@ -469,18 +466,20 @@ impl Pool {
                 r = primary_set.join_next(), if !primary_set.is_empty() => {
                     match r {
                         Some(Ok(Ok(v))) => return Ok(v),
-                        Some(Ok(Err(e))) => {
-                            if hedge_set.is_empty() && primary_set.is_empty() { return Err(e); }
+                        Some(Ok(Err(e))) if hedge_set.is_empty() && primary_set.is_empty() => {
+                            return Err(e);
                         }
+                        Some(Ok(Err(_))) => {}
                         _ => {}
                     }
                 }
                 r = hedge_set.join_next(), if !hedge_set.is_empty() => {
                     match r {
                         Some(Ok(Ok(v))) => return Ok(v),
-                        Some(Ok(Err(e))) => {
-                            if hedge_set.is_empty() && primary_set.is_empty() { return Err(e); }
+                        Some(Ok(Err(e))) if hedge_set.is_empty() && primary_set.is_empty() => {
+                            return Err(e);
                         }
+                        Some(Ok(Err(_))) => {}
                         _ => {}
                     }
                 }
@@ -511,13 +510,7 @@ impl Pool {
             results: (0..n).map(|_| None).collect(),
             retries: 0,
         }));
-        let lanes = self
-            .inner
-            .lock()
-            .await
-            .cfg
-            .max_size
-            .clamp(1, 64);
+        let lanes = self.inner.lock().await.cfg.max_size.clamp(1, 64);
         let mut tasks = JoinSet::new();
         for _ in 0..lanes {
             let pool = self.clone();
@@ -533,7 +526,9 @@ impl Pool {
                     let depth = pool.depth().await.max(1);
                     let (_idx, tried, group) = {
                         let mut s = shared.lock().await;
-                        let Some((idx, tried)) = s.pending.pop_front() else { break };
+                        let Some((idx, tried)) = s.pending.pop_front() else {
+                            break;
+                        };
                         let take = depth.min(s.pending.len() + 1).max(1);
                         let mut group = vec![idx];
                         while group.len() < take {
@@ -595,9 +590,9 @@ impl Pool {
                     }
                     let broken = {
                         let s = shared.lock().await;
-                        group.iter().any(|&i| {
-                            matches!(&s.results[i], Some(Err(e)) if e.is_dead_connection())
-                        })
+                        group.iter().any(
+                            |&i| matches!(&s.results[i], Some(Err(e)) if e.is_dead_connection()),
+                        )
                     };
                     conn.release(broken).await;
                 }
@@ -605,7 +600,9 @@ impl Pool {
         }
         while tasks.join_next().await.is_some() {}
 
-        let shared = Arc::try_unwrap(shared).expect("所有 lane 已退出").into_inner();
+        let shared = Arc::try_unwrap(shared)
+            .expect("所有 lane 已退出")
+            .into_inner();
         let mut flat = Vec::with_capacity(n);
         let mut missing = Vec::new();
         for (i, r) in shared.results.into_iter().enumerate() {
@@ -613,7 +610,9 @@ impl Pool {
                 Some(v) => flat.push(v),
                 None => {
                     missing.push(i);
-                    flat.push(Err(DataError::schedule("批次未完成（deadline 或池不可用）")));
+                    flat.push(Err(DataError::schedule(
+                        "批次未完成（deadline 或池不可用）",
+                    )));
                 }
             }
         }
@@ -643,7 +642,10 @@ impl Pool {
             size: g.conns.len(),
             idle: g.idle.len(),
             depth: g.depth,
-            blackout: g.blackout_until.map(|t| t > Instant::now()).unwrap_or(false),
+            blackout: g
+                .blackout_until
+                .map(|t| t > Instant::now())
+                .unwrap_or(false),
         }
     }
 
@@ -714,8 +716,10 @@ impl Inner {
     }
 
     fn reserve_locked(&mut self, host: &str) {
-        self.server_count
-            .insert(host.to_string(), self.server_count.get(host).copied().unwrap_or(0) + 1);
+        self.server_count.insert(
+            host.to_string(),
+            self.server_count.get(host).copied().unwrap_or(0) + 1,
+        );
     }
 
     fn unreserve_locked(&mut self, host: &str) {
@@ -737,14 +741,7 @@ impl Inner {
         id
     }
 
-    fn restore(
-        &mut self,
-        id: u64,
-        mut slot: Slot,
-        broken: bool,
-        empty: bool,
-        latency: Duration,
-    ) {
+    fn restore(&mut self, id: u64, mut slot: Slot, broken: bool, empty: bool, latency: Duration) {
         if broken {
             self.health.record_failure(&slot.conn.host);
             return; // 连接丢弃，槽位随之释放
@@ -773,7 +770,9 @@ impl Inner {
         if self.idle.contains(&id) {
             return;
         }
-        let Some(mut slot) = self.conns.remove(&id) else { return };
+        let Some(mut slot) = self.conns.remove(&id) else {
+            return;
+        };
         if broken {
             self.health.record_failure(&host);
             return;

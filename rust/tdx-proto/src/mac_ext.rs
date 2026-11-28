@@ -22,7 +22,10 @@ fn decode_gbk_ignore(bytes: &[u8]) -> String {
 }
 
 fn field_is_uint(bit: usize) -> bool {
-    matches!(bit, 0x05 | 0x08 | 0x09 | 0x0A | 0x0B | 0x13 | 0x14 | 0x15 | 0x18 | 0x19 | 0x1A)
+    matches!(
+        bit,
+        0x05 | 0x08 | 0x09 | 0x0A | 0x0B | 0x13 | 0x14 | 0x15 | 0x18 | 0x19 | 0x1A
+    )
 }
 
 fn field_is_int(bit: usize) -> bool {
@@ -216,7 +219,10 @@ fn json_tail(body: &[u8]) -> Result<Value, String> {
 
 fn json_to_i64(v: &Value) -> i64 {
     match v {
-        Value::Number(n) => n.as_i64().or_else(|| n.as_f64().map(|f| f as i64)).unwrap_or(0),
+        Value::Number(n) => n
+            .as_i64()
+            .or_else(|| n.as_f64().map(|f| f as i64))
+            .unwrap_or(0),
         Value::String(s) => s.trim().parse::<i64>().unwrap_or(0),
         _ => 0,
     }
@@ -234,13 +240,8 @@ fn json_to_f64(v: &Value) -> f64 {
             }
         }
         Value::Null => 0.0,
-        Value::Bool(b) => {
-            if *b {
-                1.0
-            } else {
-                0.0
-            }
-        }
+        Value::Bool(true) => 1.0,
+        Value::Bool(false) => 0.0,
         _ => 0.0,
     }
 }
@@ -282,7 +283,11 @@ pub fn build_capital_flow_request(market: u16, code: &str) -> Vec<u8> {
     build_1218_request(market, code, "Stock_ZJLX", 2)
 }
 
-pub fn parse_capital_flow(body: &[u8], market: i64, code: &str) -> Result<Option<CapitalFlow>, String> {
+pub fn parse_capital_flow(
+    body: &[u8],
+    market: i64,
+    code: &str,
+) -> Result<Option<CapitalFlow>, String> {
     let rows = match json_tail(body) {
         Ok(Value::Array(a)) => a,
         _ => return Ok(None),
@@ -420,8 +425,7 @@ pub fn parse_unusual(body: &[u8]) -> Result<Vec<UnusualItem>, String> {
         let _z = c.u16()?;
         let (desc, value) = unusual_desc(utype, body.get(off + 15..off + 28).unwrap_or_default());
         let hour = *body.get(off + 29).ok_or("unusual time 截断")? as i64;
-        let minute_sec =
-            u16::from_le_bytes([body[off + 30], body[off + 31]]) as i64;
+        let minute_sec = u16::from_le_bytes([body[off + 30], body[off + 31]]) as i64;
         out.push(UnusualItem {
             market,
             code,
@@ -661,7 +665,9 @@ pub fn parse_chart_sampling(body: &[u8]) -> Result<Vec<f64>, String> {
         if off + 4 > body.len() {
             break;
         }
-        out.push(f32::from_le_bytes([body[off], body[off + 1], body[off + 2], body[off + 3]]) as f64);
+        out.push(
+            f32::from_le_bytes([body[off], body[off + 1], body[off + 2], body[off + 3]]) as f64,
+        );
     }
     Ok(out)
 }

@@ -48,19 +48,19 @@ pub fn schema() -> Schema {
                 DataType::Float64,
                 false,
             ));
-            fields.push(Field::new(format!("{side}{i}_vol"), DataType::Float64, false));
+            fields.push(Field::new(
+                format!("{side}{i}_vol"),
+                DataType::Float64,
+                false,
+            ));
         }
     }
     let mut meta = HashMap::new();
     meta.insert("tdx.schema".to_string(), "security_quote/v1".to_string());
-    meta.insert(
-        "tdx.schema.version".to_string(),
-        SCHEMA_VERSION.to_string(),
-    );
+    meta.insert("tdx.schema.version".to_string(), SCHEMA_VERSION.to_string());
     meta.insert(
         "tdx.fields".to_string(),
-        serde_json::to_string(&json::field_dictionary("GetSecurityQuotesCmd"))
-            .unwrap_or_default(),
+        serde_json::to_string(&json::field_dictionary("GetSecurityQuotesCmd")).unwrap_or_default(),
     );
     meta.insert(
         "tdx.price".to_string(),
@@ -84,19 +84,43 @@ pub fn schema() -> Schema {
 pub fn to_record_batch(rows: &[QuoteRow]) -> Result<RecordBatch> {
     let mut cols: Vec<ArrayRef> = vec![
         Arc::new(rows.iter().map(|r| Some(r.market)).collect::<UInt8Array>()),
-        Arc::new(rows.iter().map(|r| Some(r.code.clone())).collect::<StringArray>()),
+        Arc::new(
+            rows.iter()
+                .map(|r| Some(r.code.clone()))
+                .collect::<StringArray>(),
+        ),
         Arc::new(rows.iter().map(|r| Some(r.price)).collect::<Float64Array>()),
-        Arc::new(rows.iter().map(|r| Some(r.pre_close)).collect::<Float64Array>()),
+        Arc::new(
+            rows.iter()
+                .map(|r| Some(r.pre_close))
+                .collect::<Float64Array>(),
+        ),
         Arc::new(rows.iter().map(|r| Some(r.open)).collect::<Float64Array>()),
         Arc::new(rows.iter().map(|r| Some(r.high)).collect::<Float64Array>()),
         Arc::new(rows.iter().map(|r| Some(r.low)).collect::<Float64Array>()),
         Arc::new(rows.iter().map(|r| Some(r.vol)).collect::<Float64Array>()),
-        Arc::new(rows.iter().map(|r| Some(r.amount)).collect::<Float64Array>()),
-        Arc::new(rows.iter().map(|r| Some(r.cur_vol)).collect::<Float64Array>()),
+        Arc::new(
+            rows.iter()
+                .map(|r| Some(r.amount))
+                .collect::<Float64Array>(),
+        ),
+        Arc::new(
+            rows.iter()
+                .map(|r| Some(r.cur_vol))
+                .collect::<Float64Array>(),
+        ),
         Arc::new(rows.iter().map(|r| Some(r.s_vol)).collect::<Float64Array>()),
         Arc::new(rows.iter().map(|r| Some(r.b_vol)).collect::<Float64Array>()),
-        Arc::new(rows.iter().map(|r| Some(r.open_amount)).collect::<Float64Array>()),
-        Arc::new(rows.iter().map(|r| Some(r.rise_speed)).collect::<Float64Array>()),
+        Arc::new(
+            rows.iter()
+                .map(|r| Some(r.open_amount))
+                .collect::<Float64Array>(),
+        ),
+        Arc::new(
+            rows.iter()
+                .map(|r| Some(r.rise_speed))
+                .collect::<Float64Array>(),
+        ),
         Arc::new(
             rows.iter()
                 .map(|r| Some(r.trading_status))
@@ -114,10 +138,14 @@ pub fn to_record_batch(rows: &[QuoteRow]) -> Result<RecordBatch> {
         ),
     ];
     for (prices, vols) in [
-        (&rows.iter().map(|r| r.bid_price).collect::<Vec<_>>(),
-         &rows.iter().map(|r| r.bid_vol).collect::<Vec<_>>()),
-        (&rows.iter().map(|r| r.ask_price).collect::<Vec<_>>(),
-         &rows.iter().map(|r| r.ask_vol).collect::<Vec<_>>()),
+        (
+            &rows.iter().map(|r| r.bid_price).collect::<Vec<_>>(),
+            &rows.iter().map(|r| r.bid_vol).collect::<Vec<_>>(),
+        ),
+        (
+            &rows.iter().map(|r| r.ask_price).collect::<Vec<_>>(),
+            &rows.iter().map(|r| r.ask_vol).collect::<Vec<_>>(),
+        ),
     ] {
         for i in 0..5 {
             cols.push(Arc::new(

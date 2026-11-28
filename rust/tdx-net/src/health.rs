@@ -51,10 +51,12 @@ impl Health {
     }
 
     fn state_mut(&mut self, host: &str) -> &mut HostState {
-        self.states.entry(host.to_string()).or_insert_with(|| HostState {
-            score: 1.0,
-            ..Default::default()
-        })
+        self.states
+            .entry(host.to_string())
+            .or_insert_with(|| HostState {
+                score: 1.0,
+                ..Default::default()
+            })
     }
 
     pub fn record_success(&mut self, host: &str, latency: Option<Duration>) {

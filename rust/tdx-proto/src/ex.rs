@@ -70,7 +70,13 @@ pub fn parse_markets(body: &[u8]) -> Result<Vec<ExMarketInfo>, String> {
 /// 0x23FF 槽位 5 是「成交额」的市场集合（其余市场该槽位是持仓量、槽位 7 是结算价）。
 const EX_AMOUNT_MARKETS: [i64; 5] = [31, 44, 48, 49, 74];
 
-pub fn build_bars_request(market: u8, code: &str, category: u16, start: u32, count: u16) -> Vec<u8> {
+pub fn build_bars_request(
+    market: u8,
+    code: &str,
+    category: u16,
+    start: u32,
+    count: u16,
+) -> Vec<u8> {
     let mut body = Vec::with_capacity(20);
     body.push(market);
     let mut c = [0u8; 9];

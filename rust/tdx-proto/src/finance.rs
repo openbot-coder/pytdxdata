@@ -27,7 +27,11 @@ pub fn build_finance_request(market: u8, code: &str) -> Vec<u8> {
     )
 }
 
-pub fn parse_finance(body: &[u8], market: i64, code: &str) -> Result<Option<FinanceRecord>, String> {
+pub fn parse_finance(
+    body: &[u8],
+    market: i64,
+    code: &str,
+) -> Result<Option<FinanceRecord>, String> {
     let mut cur = Cursor::new(body);
     cur.pos = 2;
     let market_b = cur.u8()? as i64;

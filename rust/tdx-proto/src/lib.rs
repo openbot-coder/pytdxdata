@@ -20,8 +20,8 @@ pub mod transaction;
 pub mod types;
 
 pub use primitives::{
-    decode_volume, decimal_digits_static, format_server_time, get_price, has_order_count,
-    install_decimal_map, is_cn_index, price_decimal_digits, put_price, clear_decimal_map,
+    clear_decimal_map, decimal_digits_static, decode_volume, format_server_time, get_price,
+    has_order_count, install_decimal_map, is_cn_index, price_decimal_digits, put_price,
 };
 pub use quotes::build_quotes_request;
 pub use replay::{json_diff, json_eq, replay_build, replay_parse};
@@ -109,20 +109,27 @@ pub fn parse_quotes(body: &[u8]) -> Result<Vec<QuoteRow>, String> {
 pub fn quote_rows_from_json(v: &serde_json::Value) -> Result<Vec<QuoteRow>, String> {
     use serde_json::Value;
     fn f(v: &Value, k: &str) -> Result<f64, String> {
-        v.get(k).and_then(Value::as_f64)
+        v.get(k)
+            .and_then(Value::as_f64)
             .ok_or_else(|| format!("报价字段 {k} 非法"))
     }
     fn s(v: &Value, k: &str) -> Result<String, String> {
-        Ok(v.get(k).and_then(Value::as_str)
-            .ok_or_else(|| format!("报价字段 {k} 非法"))?.to_string())
+        Ok(v.get(k)
+            .and_then(Value::as_str)
+            .ok_or_else(|| format!("报价字段 {k} 非法"))?
+            .to_string())
     }
     fn pair5(v: &Value, k: &str, idx: usize) -> Result<[f64; 5], String> {
-        let arr = v.get(k).and_then(Value::as_array)
+        let arr = v
+            .get(k)
+            .and_then(Value::as_array)
             .ok_or_else(|| format!("报价字段 {k} 非法"))?;
         let mut out = [0.0; 5];
         for (i, p) in arr.iter().take(5).enumerate() {
             let p = p.as_array().ok_or_else(|| format!("{k}[{i}] 非法"))?;
-            out[i] = p.get(idx).and_then(Value::as_f64)
+            out[i] = p
+                .get(idx)
+                .and_then(Value::as_f64)
                 .ok_or_else(|| format!("{k}[{i}][{idx}] 非法"))?;
         }
         Ok(out)
@@ -131,7 +138,9 @@ pub fn quote_rows_from_json(v: &serde_json::Value) -> Result<Vec<QuoteRow>, Stri
     let mut out = Vec::with_capacity(arr.len());
     for item in arr {
         out.push(QuoteRow {
-            market: item.get("market").and_then(Value::as_i64)
+            market: item
+                .get("market")
+                .and_then(Value::as_i64)
                 .ok_or("market 非法")? as u8,
             code: s(item, "code")?,
             price: f(item, "price")?,
@@ -146,9 +155,13 @@ pub fn quote_rows_from_json(v: &serde_json::Value) -> Result<Vec<QuoteRow>, Stri
             b_vol: f(item, "b_vol")?,
             open_amount: f(item, "open_amount")?,
             rise_speed: f(item, "rise_speed")?,
-            trading_status: item.get("trading_status").and_then(Value::as_i64)
+            trading_status: item
+                .get("trading_status")
+                .and_then(Value::as_i64)
                 .ok_or("trading_status 非法")? as u16,
-            decimal_point: item.get("decimal_point").and_then(Value::as_i64)
+            decimal_point: item
+                .get("decimal_point")
+                .and_then(Value::as_i64)
                 .ok_or("decimal_point 非法")? as u8,
             server_time: s(item, "server_time")?,
             bid_price: pair5(item, "bid", 0)?,

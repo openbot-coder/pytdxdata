@@ -70,7 +70,9 @@ fn flatten(value: &Value, prefix: &str, out: &mut Flat) {
                 && arr.iter().all(|v| {
                     v.as_array().is_some_and(|inner| {
                         !inner.is_empty()
-                            && inner.iter().all(|x| !matches!(x, Value::Array(_) | Value::Object(_)))
+                            && inner
+                                .iter()
+                                .all(|x| !matches!(x, Value::Array(_) | Value::Object(_)))
                     })
                 }) =>
         {
@@ -80,7 +82,12 @@ fn flatten(value: &Value, prefix: &str, out: &mut Flat) {
                 }
             }
         }
-        Value::Array(arr) if !arr.is_empty() && arr.iter().all(|v| matches!(v, Value::Array(_) | Value::Object(_))) => {
+        Value::Array(arr)
+            if !arr.is_empty()
+                && arr
+                    .iter()
+                    .all(|v| matches!(v, Value::Array(_) | Value::Object(_))) =>
+        {
             for (i, v) in arr.iter().enumerate() {
                 flatten(v, &format!("{prefix}_{i}"), out);
             }
@@ -134,20 +141,23 @@ pub fn field_dictionary(cmd: &str) -> HashMap<String, serde_json::Value> {
     if let Some(fields) = raw.get("fields").and_then(|v| v.as_object()) {
         for (name, info) in fields {
             let entry = serde_json::json!({
-                "unit": info.get("unit").cloned().unwrap_or_else(|| serde_json::Value::Null),
-                "scale": info.get("scale").cloned().unwrap_or_else(|| serde_json::Value::Null),
-                "semantics": info.get("semantics").cloned().unwrap_or_else(|| serde_json::Value::Null),
+                "unit": info.get("unit").cloned().unwrap_or(serde_json::Value::Null),
+                "scale": info.get("scale").cloned().unwrap_or(serde_json::Value::Null),
+                "semantics": info.get("semantics").cloned().unwrap_or(serde_json::Value::Null),
             });
             m.insert(name.clone(), entry);
         }
     }
     // K线命令补「时间戳=周期结束时刻」提示，与 Python parquet_metadata() 同口径。
     if cmd.contains("Kline") || cmd.contains("Bars") {
-        m.insert("close".to_string(), serde_json::json!({
-            "unit": "CNY",
-            "scale": "decimal_point",
-            "semantics": "收盘；K线时间戳是周期结束时刻",
-        }));
+        m.insert(
+            "close".to_string(),
+            serde_json::json!({
+                "unit": "CNY",
+                "scale": "decimal_point",
+                "semantics": "收盘；K线时间戳是周期结束时刻",
+            }),
+        );
     }
     m
 }
@@ -271,7 +281,9 @@ mod tests {
     use serde_json::json;
 
     fn golden(name: &str) -> Vec<u8> {
-        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/golden").join(name);
+        let path = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../tests/golden")
+            .join(name);
         std::fs::read(path).unwrap()
     }
 
@@ -283,7 +295,10 @@ mod tests {
         ];
         let batch = json_to_arrow("GetSecurityQuotesCmd", &rows).unwrap();
         let s = batch.schema();
-        assert_eq!(s.metadata().get("tdx.schema.version").unwrap(), SCHEMA_VERSION);
+        assert_eq!(
+            s.metadata().get("tdx.schema.version").unwrap(),
+            SCHEMA_VERSION
+        );
         let names: Vec<&str> = s.fields().iter().map(|f| f.name().as_str()).collect();
         assert!(names.contains(&"bid_0_0"));
         assert!(names.contains(&"price"));

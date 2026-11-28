@@ -44,7 +44,10 @@ fn restore(e: anyhow::Error) -> PyErr {
 async fn await_fetcher(locals: &TaskLocals, fetcher: Py<PyAny>) -> Result<Py<PyAny>> {
     let fut = Python::with_gil(|py| {
         let awaitable = fetcher.call0(py)?;
-        pyo3_async_runtimes::into_future_with_locals(&locals.clone_ref(py), awaitable.into_bound(py))
+        pyo3_async_runtimes::into_future_with_locals(
+            &locals.clone_ref(py),
+            awaitable.into_bound(py),
+        )
     })?;
     fut.await.map_err(anyhow::Error::from)
 }
@@ -104,9 +107,10 @@ impl NativeCacheKey {
     }
 
     #[staticmethod]
-    fn from_str(s: &str) -> Self {
+    #[pyo3(name = "from_str")]
+    fn parse_key(s: &str) -> Self {
         Self {
-            inner: CacheKey::from_str(s),
+            inner: CacheKey::parse_key(s),
         }
     }
 
@@ -138,7 +142,9 @@ impl NativeCache {
     ) -> PyResult<Self> {
         let disk = match cache_path {
             // 同步打开（rusqlite open+PRAGMA 毫秒级）；sweep 走异步。
-            Some(p) => Some(Arc::new(DiskCache::open(std::path::Path::new(p), max_bytes).map_err(err)?)),
+            Some(p) => Some(Arc::new(
+                DiskCache::open(std::path::Path::new(p), max_bytes).map_err(err)?,
+            )),
             None => None,
         };
         Ok(Self {
@@ -259,8 +265,9 @@ impl NativeCache {
                         Some(obj) => Ok(Some(obj)),
                         None => {
                             // 本调用方不是回源者：从缓存反序列化。
-                            let obj =
-                                Python::with_gil(|py| loads.call1(py, (PyBytes::new(py, &bytes),)))?;
+                            let obj = Python::with_gil(|py| {
+                                loads.call1(py, (PyBytes::new(py, &bytes),))
+                            })?;
                             Ok(Some(obj))
                         }
                     }

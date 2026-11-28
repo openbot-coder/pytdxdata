@@ -34,10 +34,7 @@ fn read_hosts(path: &str) -> Result<Vec<String>> {
 }
 
 fn quote_request(stocks: &[(u8, String)]) -> Request {
-    let arr: Vec<Value> = stocks
-        .iter()
-        .map(|(m, c)| json!([m, c]))
-        .collect();
+    let arr: Vec<Value> = stocks.iter().map(|(m, c)| json!([m, c])).collect();
     Request::new("GetSecurityQuotesCmd", json!({"stocks": arr}))
 }
 
@@ -90,7 +87,9 @@ pub async fn quotes(
     let batches: Vec<Vec<(u8, String)>> = codes.chunks(80).map(|c| c.to_vec()).collect();
     let reqs: Vec<Request> = batches.iter().map(|b| quote_request(b)).collect();
     let t_fetch = Instant::now();
-    let outcome = pool.pipeline(&reqs, Some(t_fetch + Duration::from_secs(300))).await;
+    let outcome = pool
+        .pipeline(&reqs, Some(t_fetch + Duration::from_secs(300)))
+        .await;
     let fetch_ms = t_fetch.elapsed();
 
     let mut rows = Vec::new();
@@ -166,7 +165,9 @@ pub async fn klines(
         .map(|(m, c)| kline_request(*m, c, count))
         .collect();
     let t_fetch = Instant::now();
-    let outcome = pool.pipeline(&reqs, Some(t_fetch + Duration::from_secs(600))).await;
+    let outcome = pool
+        .pipeline(&reqs, Some(t_fetch + Duration::from_secs(600)))
+        .await;
     let fetch_ms = t_fetch.elapsed();
     let mut rows = Vec::new();
     for r in &outcome.results {

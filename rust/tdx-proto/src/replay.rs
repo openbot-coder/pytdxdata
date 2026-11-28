@@ -78,11 +78,13 @@ pub fn replay_parse(cmd: &str, args: &Value, body: &[u8]) -> Result<Value, Strin
             a_i64(args, "market")?,
             &a_str(args, "code")?,
         )?),
-        "GetHistoryTransactionDataCmd" => serde_json::to_value(crate::transaction::parse_hist_ticks(
-            body,
-            a_i64(args, "market")?,
-            &a_str(args, "code")?,
-        )?),
+        "GetHistoryTransactionDataCmd" => {
+            serde_json::to_value(crate::transaction::parse_hist_ticks(
+                body,
+                a_i64(args, "market")?,
+                &a_str(args, "code")?,
+            )?)
+        }
         "GetHistoryMinuteTimeDataCmd" => {
             serde_json::to_value(crate::minute::parse_minute_body(body, 6)?)
         }
@@ -143,16 +145,10 @@ pub fn replay_parse(cmd: &str, args: &Value, body: &[u8]) -> Result<Value, Strin
             a_i64(args, "market")?,
             &a_str(args, "code")?,
         )?),
-        "MacSymbolQuotesCmd" => {
-            serde_json::to_value(crate::mac_ext::parse_symbol_quotes(body)?)
-        }
+        "MacSymbolQuotesCmd" => serde_json::to_value(crate::mac_ext::parse_symbol_quotes(body)?),
         "MacFileListCmd" => serde_json::to_value(crate::mac_ext::parse_file_list(body)?),
-        "MacFileDownloadCmd" => {
-            Ok(bytes_to_json(&crate::mac_ext::parse_file_download(body)?))
-        }
-        "MacChartSamplingCmd" => {
-            serde_json::to_value(crate::mac_ext::parse_chart_sampling(body)?)
-        }
+        "MacFileDownloadCmd" => Ok(bytes_to_json(&crate::mac_ext::parse_file_download(body)?)),
+        "MacChartSamplingCmd" => serde_json::to_value(crate::mac_ext::parse_chart_sampling(body)?),
         "ExSetupCmd" => serde_json::to_value(crate::ex::parse_setup(body)?),
         "GetMarketsCmd" => serde_json::to_value(crate::ex::parse_markets(body)?),
         "GetExInstrumentBarsCmd" => serde_json::to_value(crate::ex::parse_bars(
@@ -165,12 +161,8 @@ pub fn replay_parse(cmd: &str, args: &Value, body: &[u8]) -> Result<Value, Strin
             a_i64(args, "market")?,
             &a_str(args, "code")?,
         )?),
-        "GetExInstrumentInfoCmd" => {
-            serde_json::to_value(crate::ex::parse_instruments(body)?)
-        }
-        "GetExInstrumentCountCmd" => {
-            serde_json::to_value(crate::ex::parse_instrument_count(body)?)
-        }
+        "GetExInstrumentInfoCmd" => serde_json::to_value(crate::ex::parse_instruments(body)?),
+        "GetExInstrumentCountCmd" => serde_json::to_value(crate::ex::parse_instrument_count(body)?),
         "GetExTransactionDataCmd" => serde_json::to_value(crate::ex::parse_ticks_today(body)?),
         "GetExHistoryTransactionDataCmd" => {
             serde_json::to_value(crate::ex::parse_ticks_hist(body)?)
@@ -214,18 +206,15 @@ pub fn replay_build(cmd: &str, args: &Value, channel: &str) -> Result<Vec<u8>, S
             &a_str(args, "code")?,
         ),
         "GetSecurityCountCmd" => crate::seclist::build_count_request(a_u16(args, "market")?),
-        "GetSecurityListCmd" => crate::seclist::build_list_request(
-            a_u16(args, "market")?,
-            a_u16(args, "start")?,
-        ),
-        "GetFinanceInfoCmd" => crate::finance::build_finance_request(
-            a_u8(args, "market")?,
-            &a_str(args, "code")?,
-        ),
-        "GetXdxrInfoCmd" => crate::finance::build_xdxr_request(
-            a_u8(args, "market")?,
-            &a_str(args, "code")?,
-        ),
+        "GetSecurityListCmd" => {
+            crate::seclist::build_list_request(a_u16(args, "market")?, a_u16(args, "start")?)
+        }
+        "GetFinanceInfoCmd" => {
+            crate::finance::build_finance_request(a_u8(args, "market")?, &a_str(args, "code")?)
+        }
+        "GetXdxrInfoCmd" => {
+            crate::finance::build_xdxr_request(a_u8(args, "market")?, &a_str(args, "code")?)
+        }
         "GetCompanyInfoCategoryCmd" => crate::std_ext::build_f10_category_request(
             a_u16(args, "market")?,
             &a_str(args, "code")?,
@@ -278,10 +267,9 @@ pub fn replay_build(cmd: &str, args: &Value, channel: &str) -> Result<Vec<u8>, S
             a_u16(args, "page_size")?,
             &default_bits(),
         ),
-        "MacBelongBoardCmd" => crate::mac_ext::build_belong_request(
-            a_u16(args, "market")?,
-            &a_str(args, "code")?,
-        ),
+        "MacBelongBoardCmd" => {
+            crate::mac_ext::build_belong_request(a_u16(args, "market")?, &a_str(args, "code")?)
+        }
         "MacAuctionCmd" => crate::mac_ext::build_auction_request(
             a_u16(args, "market")?,
             &a_str(args, "code")?,
@@ -293,10 +281,9 @@ pub fn replay_build(cmd: &str, args: &Value, channel: &str) -> Result<Vec<u8>, S
             a_u16(args, "start")?,
             a_u16(args, "count")?,
         ),
-        "MacSymbolInfoCmd" => crate::mac_ext::build_symbol_info_request(
-            a_u16(args, "market")?,
-            &a_str(args, "code")?,
-        ),
+        "MacSymbolInfoCmd" => {
+            crate::mac_ext::build_symbol_info_request(a_u16(args, "market")?, &a_str(args, "code")?)
+        }
         "MacGoodsListCmd" => crate::mac_ext::build_goods_list_request(
             a_u16(args, "market")?,
             a_u32(args, "start")?,
@@ -382,7 +369,7 @@ pub fn json_eq(a: &Value, b: &Value) -> bool {
         (Value::Object(x), Value::Object(y)) => {
             x.len() == y.len()
                 && x.iter()
-                    .all(|(k, v)| y.get(k).map_or(false, |w| json_eq(v, w)))
+                    .all(|(k, v)| y.get(k).is_some_and(|w| json_eq(v, w)))
         }
         _ => false,
     }

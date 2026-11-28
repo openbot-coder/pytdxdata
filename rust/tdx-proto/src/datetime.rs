@@ -4,7 +4,11 @@
 ///
 /// 分钟级（category<4 或 ==7/8）：2字节压缩日期+2字节分钟数，year=(>>11)+2004；
 /// 日线及以上：4字节 YYYYMMDD，hour=15, minute=0（收盘时间）。
-pub fn get_datetime(category: i64, data: &[u8], pos: usize) -> Result<(i64, i64, i64, i64, i64, usize), String> {
+pub fn get_datetime(
+    category: i64,
+    data: &[u8],
+    pos: usize,
+) -> Result<(i64, i64, i64, i64, i64, usize), String> {
     let take4 = |p: usize| -> Result<[u8; 4], String> {
         data.get(p..p + 4)
             .map(|s| s.try_into().unwrap())

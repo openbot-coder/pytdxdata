@@ -15,7 +15,9 @@ default = []
 extension-module = ["pyo3/extension-module"]
 
 [dependencies]
-pyo3 = { version = "0.24", features = ["abi3-py311", "py-clone"] }
+# generate-import-lib: 交叉编译 aarch64-pc-windows-msvc 时由 PyO3 生成 python3 lib，
+# 不依赖目标架构的 Python 解释器（CI wheel 矩阵必需）
+pyo3 = { version = "0.24", features = ["abi3-py311", "py-clone", "generate-import-lib"] }
 pyo3-async-runtimes = { version = "0.24", features = ["tokio-runtime"] }
 anyhow = { workspace = true }
 serde_json = { version = "1", features = ["float_roundtrip"] }

@@ -21,7 +21,10 @@ mod tests {
         let (disk, path) = disk::open_temp("roundtrip")?;
         assert_eq!(disk.version()?, 3);
         disk.set("kline|1|600000|DAY|0|240|", b"abc", 0.0, "kline")?;
-        assert_eq!(disk.get("kline|1|600000|DAY|0|240|")?, Some(b"abc".to_vec()));
+        assert_eq!(
+            disk.get("kline|1|600000|DAY|0|240|")?,
+            Some(b"abc".to_vec())
+        );
         assert_eq!(disk.delete_prefix("kline|1|")?, 1);
         assert_eq!(disk.get("kline|1|600000|DAY|0|240|")?, None);
         let _ = std::fs::remove_file(path);

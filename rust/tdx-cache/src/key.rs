@@ -43,7 +43,7 @@ impl CacheKey {
         )
     }
 
-    pub fn from_str(s: &str) -> Self {
+    pub fn parse_key(s: &str) -> Self {
         let mut parts: Vec<&str> = s.split('|').collect();
         while parts.len() < 7 {
             parts.push("");
@@ -70,10 +70,7 @@ impl CacheKey {
 
     /// 报价键：股票集排序后拼接，顺序无关可命中；tag 区分取数口径。
     pub fn quote_key(stocks: &[(u8, String)], tag: &str) -> Self {
-        let mut norm: Vec<String> = stocks
-            .iter()
-            .map(|(m, c)| format!("{m}:{c}"))
-            .collect();
+        let mut norm: Vec<String> = stocks.iter().map(|(m, c)| format!("{m}:{c}")).collect();
         norm.sort();
         let list = norm.join(",");
         Self {
@@ -102,7 +99,7 @@ mod tests {
         k.count = Some(240);
         k.extra = "QFQ".into();
         assert_eq!(k.to_str(), "kline|1|600000|MIN_1|0|240|QFQ");
-        assert_eq!(CacheKey::from_str(&k.to_str()), k);
+        assert_eq!(CacheKey::parse_key(&k.to_str()), k);
         // Python 侧 `CacheKey().to_str()` 同形：空字段保留分隔符。
         assert_eq!(CacheKey::new("list").to_str(), "list||||||");
     }

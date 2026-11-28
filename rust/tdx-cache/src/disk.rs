@@ -127,11 +127,8 @@ impl DiskCache {
             "DELETE FROM cache WHERE expires_at > 0 AND expires_at < ?1",
             params![now],
         )?;
-        let total: i64 = tx.query_row(
-            "SELECT COALESCE(SUM(size),0) FROM cache",
-            [],
-            |r| r.get(0),
-        )?;
+        let total: i64 =
+            tx.query_row("SELECT COALESCE(SUM(size),0) FROM cache", [], |r| r.get(0))?;
         if total > self.max_bytes {
             let mut overflow = total - self.max_bytes;
             let rows: Vec<(String, i64)> = {
@@ -163,7 +160,10 @@ impl DiskCache {
 
 /// 仅用于测试的便利构造：临时文件路径。
 pub fn open_temp(name: &str) -> Result<(DiskCache, std::path::PathBuf)> {
-    let path = std::env::temp_dir().join(format!("tdx-cache-test-{name}-{}.sqlite", std::process::id()));
+    let path = std::env::temp_dir().join(format!(
+        "tdx-cache-test-{name}-{}.sqlite",
+        std::process::id()
+    ));
     let _ = std::fs::remove_file(&path);
     let cache = DiskCache::open(&path, 10 * 1024 * 1024).context("打开临时缓存失败")?;
     Ok((cache, path))

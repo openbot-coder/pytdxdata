@@ -85,7 +85,11 @@ fn golden_replay_all() {
         .collect();
     assert_eq!(unique_cmds.len(), 41, "Cmd 覆盖不足: {:?}", unique_cmds);
     if !failures.is_empty() {
-        panic!("黄金样本回放 {checked} 项中 {} 项失败:\n{}", failures.len(), failures.join("\n"));
+        panic!(
+            "黄金样本回放 {checked} 项中 {} 项失败:\n{}",
+            failures.len(),
+            failures.join("\n")
+        );
     }
     println!("黄金样本回放通过: {checked} 项 / 41 个 Cmd（解析+请求帧）");
 }

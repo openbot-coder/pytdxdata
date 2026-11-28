@@ -146,10 +146,7 @@ fn config(host: &str, port: u16) -> PoolConfig {
 }
 
 fn count_request() -> Request {
-    Request::new(
-        "GetSecurityCountCmd",
-        serde_json::json!({"market": 1}),
-    )
+    Request::new("GetSecurityCountCmd", serde_json::json!({"market": 1}))
 }
 
 fn list_request() -> Request {
@@ -172,9 +169,15 @@ async fn pipeline_ok_and_adaptive_depth() {
     pool.warm(2).await;
 
     let reqs: Vec<Request> = (0..8).map(|_| count_request()).collect();
-    let out = pool.pipeline(&reqs, Some(Instant::now() + Duration::from_secs(5))).await;
+    let out = pool
+        .pipeline(&reqs, Some(Instant::now() + Duration::from_secs(5)))
+        .await;
     assert_eq!(out.results.len(), 8);
-    assert!(out.missing.is_empty(), "缺片必须显式且为空: {:?}", out.missing);
+    assert!(
+        out.missing.is_empty(),
+        "缺片必须显式且为空: {:?}",
+        out.missing
+    );
     assert!(out.results.iter().all(|r| r.is_ok()), "全部应成功: {out:?}");
     assert!(pool.depth().await > 2, "连续成功后流水深度应自适应增大");
     assert!(srv.hits.load(Ordering::Relaxed) >= 8);
@@ -198,7 +201,10 @@ async fn all_dead_triggers_blackout() {
     assert_eq!(err1.kind, tdx_net::ErrorKind::Schedule);
     let t0 = Instant::now();
     let err2 = pool.acquire(None).await.unwrap_err();
-    assert!(err2.msg.contains("熔断"), "第二次应在熔断期快速失败: {err2}");
+    assert!(
+        err2.msg.contains("熔断"),
+        "第二次应在熔断期快速失败: {err2}"
+    );
     assert!(t0.elapsed() < Duration::from_millis(200));
 }
 
@@ -254,7 +260,9 @@ async fn dead_connection_reduces_pipeline_depth() {
     let cfg = config("127.0.0.1", srv.addr.port());
     let pool = Arc::new(Pool::new(cfg));
     let reqs: Vec<Request> = (0..4).map(|_| count_request()).collect();
-    let out = pool.pipeline(&reqs, Some(Instant::now() + Duration::from_secs(3))).await;
+    let out = pool
+        .pipeline(&reqs, Some(Instant::now() + Duration::from_secs(3)))
+        .await;
     assert_eq!(out.results.len(), 4);
     assert!(out.results.iter().all(|r| r.is_err()));
     assert_eq!(pool.depth().await, 1, "early eof 后流水深度必须降级到 1");

@@ -2,7 +2,7 @@
 
 use crate::cursor::Cursor;
 use crate::frame::{mac_request, MAC_HEAD_FLAG};
-use crate::transaction::{pad6, pad22};
+use crate::transaction::{pad22, pad6};
 use crate::types::MinuteBar;
 
 /// 标准通道分时请求（0x013000，12B 头 + `<IB6s`）。

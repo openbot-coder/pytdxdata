@@ -37,7 +37,12 @@ fn until_next_midnight() -> f64 {
 }
 
 /// 0=不过期；负数=立即失效。
-pub fn ttl_for(category: &str, period: Option<&str>, adjust: Option<&str>, date: Option<i64>) -> f64 {
+pub fn ttl_for(
+    category: &str,
+    period: Option<&str>,
+    adjust: Option<&str>,
+    date: Option<i64>,
+) -> f64 {
     match category {
         "quote" => 5.0,
         "kline" => {
@@ -61,7 +66,7 @@ pub fn ttl_for(category: &str, period: Option<&str>, adjust: Option<&str>, date:
         // ---- 聚合接口（1.0.0 M5；与 Python cache/ttl.py 逐条同步） ----
         "file" => 86_400.0, // block/industry/financial 文件下载，1 天
         "board_members" | "index_members" => 5.0, // 成员列表=分页报价
-        "f10" => 86_400.0,                        // F10 公司资料，静态，1 天
+        "f10" => 86_400.0,  // F10 公司资料，静态，1 天
         // server_info 含「当日/上一交易日」，跨日必须失效——不能进 1 天组。
         "boards" | "auction" | "flow" | "board_of" | "unusual" | "server_info" => 60.0,
         _ => 60.0,
@@ -92,7 +97,7 @@ mod tests {
     #[test]
     fn shanghai_date_is_plausible() {
         let ymd = shanghai_today_ymd();
-        assert!((2020_01_01..=2100_12_31).contains(&ymd), "ymd={ymd}");
+        assert!((20200101..=21001231).contains(&ymd), "ymd={ymd}");
     }
 
     /// 聚合接口类目 TTL：与 Python `cache/ttl.py` 逐条对齐（交叉断言表）。

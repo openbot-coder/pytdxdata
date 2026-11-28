@@ -73,9 +73,9 @@ pub fn decode_volume(ivol: u32) -> f64 {
         return 0.0;
     }
     let logpoint = ((ivol >> 24) & 0xFF) as i32;
-    let hleax = ((ivol >> 16) & 0xFF) as u32;
-    let lheax = ((ivol >> 8) & 0xFF) as u32;
-    let lleax = (ivol & 0xFF) as u32;
+    let hleax = (ivol >> 16) & 0xFF;
+    let lheax = (ivol >> 8) & 0xFF;
+    let lleax = ivol & 0xFF;
 
     let base = pow2(logpoint * 2 - 0x7F);
     let exp_h = logpoint * 2 - 0x86;
@@ -132,7 +132,8 @@ pub fn install_decimal_map(items: &[(u8, String, u32)]) -> (usize, usize, usize)
     let mut mixed: HashSet<(u8, String)> = HashSet::new();
     for (key, bucket) in &votes {
         if bucket.len() == 1 {
-            st.prefix.insert(key.clone(), *bucket.keys().next().unwrap());
+            st.prefix
+                .insert(key.clone(), *bucket.keys().next().unwrap());
         } else {
             mixed.insert(key.clone());
         }

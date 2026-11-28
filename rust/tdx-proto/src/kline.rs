@@ -5,6 +5,9 @@ use crate::datetime::get_datetime;
 use crate::frame::{mac_request, MAC_HEAD_FLAG};
 use crate::types::SecurityBar;
 
+/// 标准通道单根 K 线的中间解析结果（时间 + 4 个差分价 + 量额）。
+type BarStep = (i64, i64, i64, i64, i64, i64, i64, i64, i64, f64, f64);
+
 /// 标准通道 K线请求（GetSecurityBarsCmd / GetIndexBarsCmd 同帧）。
 pub fn build_std_bars_request(
     cmd_id: u16,
@@ -69,7 +72,7 @@ fn parse_std_bars_inner(
     let mut pre_diff_base: i64 = 0;
 
     for i in 0..ret_count {
-        let step = (|| -> Result<(i64, i64, i64, i64, i64, i64, i64, i64, i64, f64, f64), String> {
+        let step = (|| -> Result<BarStep, String> {
             let (year, month, day, hour, minute, npos) = get_datetime(category, body, cur.pos)?;
             cur.pos = npos;
             let open_diff = cur.varint()?;
@@ -81,20 +84,34 @@ fn parse_std_bars_inner(
             if is_index {
                 cur.skip(4)?;
             }
-            Ok((year, month, day, hour, minute, open_diff, close_diff, high_diff, low_diff, vol, amount))
+            Ok((
+                year, month, day, hour, minute, open_diff, close_diff, high_diff, low_diff, vol,
+                amount,
+            ))
         })();
-        let (year, month, day, hour, minute, open_diff, close_diff, high_diff, low_diff, vol, amount) =
-            match step {
-                Ok(v) => v,
-                Err(e) => {
-                    if i == 0 && bars.is_empty() {
-                        return Err(format!(
-                            "K线响应为空（声称{ret_count}条但首条解析失败:{e}）"
-                        ));
-                    }
-                    break;
+        let (
+            year,
+            month,
+            day,
+            hour,
+            minute,
+            open_diff,
+            close_diff,
+            high_diff,
+            low_diff,
+            vol,
+            amount,
+        ) = match step {
+            Ok(v) => v,
+            Err(e) => {
+                if i == 0 && bars.is_empty() {
+                    return Err(format!(
+                        "K线响应为空（声称{ret_count}条但首条解析失败:{e}）"
+                    ));
                 }
-            };
+                break;
+            }
+        };
 
         let open_abs = open_diff + pre_diff_base;
         let close_abs = open_abs + close_diff;
@@ -129,15 +146,15 @@ fn parse_std_bars_inner(
 /// MAC 周期编码（与标准 KlineCategory 同值）。
 pub fn mac_period(period: i64) -> u16 {
     match period {
-        0 => 0,  // MIN_5
-        1 => 1,  // MIN_15
-        2 => 2,  // MIN_30
-        3 => 3,  // MIN_60
-        4 => 4,  // DAY
-        5 => 5,  // WEEK
-        6 => 6,  // MONTH
-        7 => 7,  // MIN_1
-        8 => 8,  // MIN_3
+        0 => 0,   // MIN_5
+        1 => 1,   // MIN_15
+        2 => 2,   // MIN_30
+        3 => 3,   // MIN_60
+        4 => 4,   // DAY
+        5 => 5,   // WEEK
+        6 => 6,   // MONTH
+        7 => 7,   // MIN_1
+        8 => 8,   // MIN_3
         10 => 10, // SEASON
         11 => 11, // YEAR_ALT
         _ => 4,
@@ -215,7 +232,7 @@ pub fn parse_mac_kline(
         let amount = c.f32()? as f64;
         let vol = c.f32()? as f64;
         let _fs = c.f32()?;
-        if ymd < 19900101 || ymd > 20991231 {
+        if !(19900101..=20991231).contains(&ymd) {
             continue;
         }
         let (year, month, day) = (ymd / 10000, (ymd % 10000) / 100, ymd % 100);
