@@ -48,7 +48,8 @@ jobs:
           - os: windows-latest
             target: aarch64-pc-windows-msvc
             manylinux: off
-          - os: macos-13
+          # macos-13 (Intel) runner 已退役，改用当前受支持的 macos-15-intel
+          - os: macos-15-intel
             target: x86_64-apple-darwin
             manylinux: off
           # macos-14 (arm64) runner 已退役，改用当前受支持的 macos-15
