@@ -34,6 +34,17 @@ def ttl_for(
         return 60.0
     if category in ("list", "count", "xdxr", "finance"):
         return 86400.0
+    # ---- 聚合接口（1.0.0 M5；与 rust/tdx-cache/src/ttl.rs 逐条同步） ----
+    if category == "file":
+        return 86400.0                      # block/industry/financial 文件下载，1 天
+    if category in ("board_members", "index_members"):
+        return 5.0                          # 成员列表=分页报价，报价语义
+    if category in ("f10",):
+        return 86400.0                      # F10 公司资料，静态，1 天
+    if category in ("boards", "auction", "flow", "board_of", "unusual",
+                    "server_info"):
+        return 60.0                         # 盘中快照/交易日信息，60s
+        # server_info 含「当日/上一交易日」，跨日必须失效——不能进 1 天组。
     return 60.0
 
 

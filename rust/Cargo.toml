@@ -1,9 +1,9 @@
 [workspace]
 resolver = "2"
-members = ["tdx-proto", "tdx-net", "tdx-cache", "tdx-format", "tdxd-bench"]
+members = ["tdx-proto", "tdx-net", "tdx-cache", "tdx-format", "tdx-core", "tdxd-bench"]
 
 [workspace.package]
-version = "0.1.0"
+version = "1.0.0"
 edition = "2021"
 license = "MIT"
 

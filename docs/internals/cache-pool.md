@@ -4,6 +4,12 @@
 
 ## 缓存
 
+> **实现后端**：装有官方 wheel（含 Rust `_core` 扩展）时，「查 → single-flight →
+> 回源 → 写」的编排由 Rust `NativeCache` 执行，Python 侧只提供 fetcher 与 pickle
+> 回调（`cache/native_adapter.py`）；源码安装无扩展时回退 `cache/manager.py`
+> 纯 Python 实现。两套后端行为同形，共享同一组双后端测试。
+> 磁盘文件 schema v3 双向互认——切换后端不重建、不丢缓存。
+
 ### 两级结构
 
 ```

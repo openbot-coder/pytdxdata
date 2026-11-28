@@ -531,7 +531,7 @@ impl Pool {
                         }
                     }
                     let depth = pool.depth().await.max(1);
-                    let (idx, tried, group) = {
+                    let (_idx, tried, group) = {
                         let mut s = shared.lock().await;
                         let Some((idx, tried)) = s.pending.pop_front() else { break };
                         let take = depth.min(s.pending.len() + 1).max(1);
@@ -708,7 +708,7 @@ impl Inner {
             .iter()
             .filter(|h| self.server_count.get(**h).copied().unwrap_or(0) == min_load)
             .collect();
-        let pick = least[(self.rr as usize) % least.len()].clone();
+        let pick = *least[(self.rr as usize) % least.len()];
         self.rr = self.rr.wrapping_add(1);
         Some(pick.clone())
     }

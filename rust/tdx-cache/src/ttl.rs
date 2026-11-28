@@ -58,6 +58,12 @@ pub fn ttl_for(category: &str, period: Option<&str>, adjust: Option<&str>, date:
         }
         "minute" => 60.0,
         "list" | "count" | "xdxr" | "finance" => 86_400.0,
+        // ---- 聚合接口（1.0.0 M5；与 Python cache/ttl.py 逐条同步） ----
+        "file" => 86_400.0, // block/industry/financial 文件下载，1 天
+        "board_members" | "index_members" => 5.0, // 成员列表=分页报价
+        "f10" => 86_400.0,                        // F10 公司资料，静态，1 天
+        // server_info 含「当日/上一交易日」，跨日必须失效——不能进 1 天组。
+        "boards" | "auction" | "flow" | "board_of" | "unusual" | "server_info" => 60.0,
         _ => 60.0,
     }
 }
@@ -87,5 +93,29 @@ mod tests {
     fn shanghai_date_is_plausible() {
         let ymd = shanghai_today_ymd();
         assert!((2020_01_01..=2100_12_31).contains(&ymd), "ymd={ymd}");
+    }
+
+    /// 聚合接口类目 TTL：与 Python `cache/ttl.py` 逐条对齐（交叉断言表）。
+    #[test]
+    fn aggregation_categories_match_python() {
+        let cases: &[(&str, f64)] = &[
+            ("file", 86_400.0),
+            ("board_members", 5.0),
+            ("index_members", 5.0),
+            ("f10", 86_400.0),
+            ("server_info", 60.0), // 含「当日/上一交易日」，跨日必须失效
+            ("boards", 60.0),
+            ("auction", 60.0),
+            ("flow", 60.0),
+            ("board_of", 60.0),
+            ("unusual", 60.0),
+        ];
+        for (cat, want) in cases {
+            assert_eq!(
+                ttl_for(cat, None, None, None),
+                *want,
+                "TTL 分级与 Python 不一致: {cat}"
+            );
+        }
     }
 }

@@ -32,10 +32,7 @@ from pathlib import Path
 from typing import Sequence
 
 from . import decimal_sync
-from .cache.disk import DiskCache
 from .cache.key import CacheKey
-from .cache.manager import CacheManager
-from .cache.memory import MemoryCache
 from .codec.payload import pack_payload, unpack_payload
 from .config import EX_HANDSHAKES, get_ex_hosts, get_mac_hosts, get_standard_hosts
 from .frames import framed, get_backend, to_frame
@@ -448,12 +445,10 @@ class TdxData:
                                 min_size=min(pool_min, 2), max_size=min(pool_max, 6),
                                 per_server_cap=ex_pool_cap,
                                 handshake_map=EX_HANDSHAKES)
-        disk = None
-        if self._cache_dir is not None:
-            disk = DiskCache(self._cache_dir / "tdx_cache.db")
-        self._cache = CacheManager(
-            MemoryCache(), disk=disk, max_inflight=max_inflight,
-        )
+        # 缓存后端：有 Rust _core 扩展 → NativeCache（编排在 Rust），
+        # 否则回退纯 Python CacheManager；12 个 get_or_fetch 调用点签名不变。
+        from .cache.native_adapter import make_cache
+        self._cache = make_cache(self._cache_dir, max_inflight=max_inflight)
         self._paginator_std = Paginator(self._std_pool)
         self._paginator_mac = Paginator(self._mac_pool)
         self._started = False
@@ -482,8 +477,8 @@ class TdxData:
         """把任意表格型返回值转成 Arrow Table（需要 ``pyarrow``，零依赖主包不含）。
 
         字段口径与 :attr:`df` 的 DataFrame 转换完全一致（共用 ``frames`` 列计划），
-        字段单位/标度/语义见 :mod:`pytdxdata.fields`。1.0 起 parquet 缺省走 Rust
-        ``tdx-format``，本方法是 Python 侧的兼容出口。
+        字段单位/标度/语义见 :mod:`pytdxdata.fields`。写 parquet 请优先用
+        :meth:`to_parquet`：报价走 Rust 类型化路径，不需要 ``pyarrow``。
 
         :raises FrameBackendError: 未安装 ``pyarrow``。
         """
@@ -501,10 +496,23 @@ class TdxData:
 
         ``path`` 支持 ``str`` / ``Path``；父目录不存在时自动创建。字段 metadata
         由 :mod:`pytdxdata.fields` 的字典提供（与 Rust ``tdx-format`` 同源）。
+
+        报价列表（``SecurityQuote``）走 Rust 类型化路径，**不需要 pyarrow**；
+        其余模型暂走 ``frames`` 列计划 + pyarrow（Rust 通用展开的列名与之不同，
+        迁移前必须 bump ``tdx.schema.version``）。
         """
-        table = await self.to_arrow(data, model=model)
+        from . import _native
+        from .models import SecurityQuote
+
         dest = Path(path)
         dest.parent.mkdir(parents=True, exist_ok=True)
+
+        rows = data if isinstance(data, list) else [data]
+        if _native.HAS_NATIVE and rows and isinstance(rows[0], SecurityQuote):
+            _native.to_parquet(rows, dest, cmd="GetSecurityQuotesCmd")
+            return dest
+
+        table = await self.to_arrow(data, model=model)
         import pyarrow.parquet as pq  # type: ignore[import-not-found]
         pq.write_table(table, dest)
         return dest
@@ -872,26 +880,43 @@ class TdxData:
         """集合竞价（仅 A股）。"""
         syms = parse_symbols(symbols)
         _reject_ex(syms, "集合竞价")
-        out: list[AuctionItem] = []
-        for sym in syms:
-            items = await self._execute_mac(MacAuctionCmd(sym.market, sym.code))
-            for it in items:
-                it.symbol = sym.text
-            out.extend(items)
-        return out
+
+        async def one(sym) -> list[AuctionItem]:
+            async def fetch() -> list[AuctionItem]:
+                items = await self._execute_mac(
+                    MacAuctionCmd(sym.market, sym.code))
+                for it in items:
+                    it.symbol = sym.text
+                return items
+            return await self._cache.get_or_fetch_obj(
+                CacheKey("auction", market=sym.market, code=sym.code),
+                fetch, pack=pack_payload, unpack=unpack_payload)
+
+        # 按 symbol 缓存（60s）：不同调用的标的子集可互相命中；
+        # 多标的并发回源（连接池 acquire 自然背压）。
+        parts = await asyncio.gather(*(one(s) for s in syms))
+        return [it for items in parts for it in items]
 
     @framed
     async def get_capital_flow(self, symbols: str | Sequence[str]) -> list[CapitalFlow]:
         """个股资金流向（仅 A股）。"""
         syms = parse_symbols(symbols)
         _reject_ex(syms, "资金流向")
-        out: list[CapitalFlow] = []
-        for sym in syms:
-            flow = await self._execute_mac(MacCapitalFlowCmd(sym.market, sym.code))
-            if flow is not None:
-                flow.symbol = sym.text
-                out.append(flow)
-        return out
+
+        async def one(sym) -> CapitalFlow | None:
+            async def fetch():
+                flow = await self._execute_mac(
+                    MacCapitalFlowCmd(sym.market, sym.code))
+                if flow is not None:
+                    flow.symbol = sym.text
+                return flow
+            return await self._cache.get_or_fetch_obj(
+                CacheKey("flow", market=sym.market, code=sym.code),
+                fetch, pack=pack_payload, unpack=unpack_payload)
+
+        # 按 symbol 缓存（60s）+ 并发回源。
+        parts = await asyncio.gather(*(one(s) for s in syms))
+        return [f for f in parts if f is not None]
 
     # ================================================================== #
     # 三、K线
@@ -1777,11 +1802,21 @@ class TdxData:
         """
         sym = parse_symbol(symbol)
         _reject_ex([sym], "F10")
+        # 静态资料缓存 1 天；offset/length 进键（分块读取互不串）。
+        key = CacheKey("f10", market=sym.market, code=sym.code,
+                       start=offset, count=length, extra=section or "")
         if section is None:
-            return await self._execute_standard(
-                GetCompanyInfoCategoryCmd(sym.market, sym.code))
-        return await self._execute_standard(
-            GetCompanyInfoContentCmd(sym.market, sym.code, section, offset, length))
+            return await self._cache.get_or_fetch_obj(
+                key,
+                lambda: self._execute_standard(
+                    GetCompanyInfoCategoryCmd(sym.market, sym.code)),
+                pack=pack_payload, unpack=unpack_payload)
+        return await self._cache.get_or_fetch_obj(
+            key,
+            lambda: self._execute_standard(
+                GetCompanyInfoContentCmd(sym.market, sym.code,
+                                         section, offset, length)),
+            pack=pack_payload, unpack=unpack_payload)
 
     # ================================================================== #
     # 六、市场
@@ -1794,19 +1829,24 @@ class TdxData:
         qmap = {x.code: x for x in q}
         q5 = qmap.get("880005")
         if q5:
-            stat.up_count = int(q5.price * 10)
-            stat.down_count = int(q5.open * 10)
-            stat.flat_count = int(q5.low * 10)
-            stat.total_count = int(q5.high * 10)
+            # 880005「涨跌家数」的四个报价字段本身就是家数，不是价格：
+            #   price=上涨 / open=下跌 / low=平盘 / high=总数（不含当日无成交）。
+            # 协议原值直接取整，不能再乘 10；历史上多乘 10 是标度误判。
+            stat.up_count = int(q5.price)
+            stat.down_count = int(q5.open)
+            stat.flat_count = int(q5.low)
+            stat.total_count = int(q5.high)
             stat.total_amount = q5.amount
             stat.total_vol = q5.vol
         q1 = qmap.get("880001")
         if q1:
+            # 880001「总市值」单位百亿（1e10 元）。
             stat.total_market_cap = q1.price * 1e10
         q6 = qmap.get("880006")
         if q6:
-            stat.limit_up_count = int(q6.price * 10)
-            stat.limit_down_count = int(q6.open * 10)
+            # 880006「停板家数」：price=涨停 / open=跌停，同样是家数。
+            stat.limit_up_count = int(q6.price)
+            stat.limit_down_count = int(q6.open)
         return stat
 
     @framed
@@ -1814,17 +1854,29 @@ class TdxData:
                           count: int = 600) -> list[UnusualItem]:
         """市场异动（仅 A股；``market="all"`` = 深市 + 沪市）。"""
         markets = [mkt for mkt, ch in market_targets(market) if ch == "cn"]
-        out: list[UnusualItem] = []
-        for mkt in markets:
-            items = await self._execute_mac(MacUnusualCmd(mkt, start, count))
-            for it in items:
-                it.symbol = format_symbol(it.market, it.code)
-            out.extend(items)
-        return out
+
+        async def fetch() -> list[UnusualItem]:
+            out: list[UnusualItem] = []
+            for mkt in markets:
+                items = await self._execute_mac(MacUnusualCmd(mkt, start, count))
+                for it in items:
+                    it.symbol = format_symbol(it.market, it.code)
+                out.extend(items)
+            return out
+
+        return await self._cache.get_or_fetch_obj(
+            CacheKey("unusual", start=start, count=count, extra=market),
+            fetch, pack=pack_payload, unpack=unpack_payload)
 
     async def get_server_info(self) -> ServerInfo:
-        """服务器交易时段信息（当日/上一交易日/交易时段）。"""
-        return await self._execute_mac(MacServerInfoCmd())
+        """服务器交易时段信息（当日/上一交易日/交易时段）。
+
+        缓存 60s —— 含「当日/上一交易日」，跨日必须失效，不能进 1 天组。
+        """
+        return await self._cache.get_or_fetch_obj(
+            CacheKey("server_info"),
+            lambda: self._execute_mac(MacServerInfoCmd()),
+            pack=pack_payload, unpack=unpack_payload)
 
     async def get_kline_offset(self, offset: int = 0, count: int = 1) -> tuple[int, int]:
         """K线偏移信息（MAC 0x124A，返回 (总根数, 本次返回数)）。"""
@@ -1852,20 +1904,28 @@ class TdxData:
         每条除板块本身外还带领涨股信息（``symbol_*`` 字段）。
         """
         board_type = self._board_type(kind)
-        items: list[BoardInfo] = []
-        start = 0
-        while start < count:
-            # 沿用既有分页步进（实盘未校验，改动风险大于收益）
-            batch = await self._execute_mac(MacBoardListCmd(board_type, start, 150))
-            if not batch:
-                break
-            items.extend(batch)
-            start += len(batch) // 2
-            if len(batch) < 150:
-                break
-        for b in items:
-            b.symbol = format_symbol(b.market, b.code)
-        return items
+
+        async def fetch() -> list[BoardInfo]:
+            items: list[BoardInfo] = []
+            start = 0
+            while start < count:
+                # 沿用既有分页步进（实盘未校验，改动风险大于收益）
+                batch = await self._execute_mac(
+                    MacBoardListCmd(board_type, start, 150))
+                if not batch:
+                    break
+                items.extend(batch)
+                start += len(batch) // 2
+                if len(batch) < 150:
+                    break
+            for b in items:
+                b.symbol = format_symbol(b.market, b.code)
+            return items
+
+        # count 进键：分页深度不同结果不同（排行用 200，全量用 10000）。
+        return await self._cache.get_or_fetch_obj(
+            CacheKey("boards", count=count, extra=str(board_type)),
+            fetch, pack=pack_payload, unpack=unpack_payload)
 
     @framed
     async def get_board_members(self, board: str, count: int = 100000,
@@ -1879,32 +1939,48 @@ class TdxData:
         """
         board_code = self._convert_board_code(parse_symbol(board).code)
         bits = [int(b) for b in fields] if fields else list(_QUOTE_BITS)
-        items: list[SecurityQuote] = []
-        start = 0
-        while start < count:
-            batch = await self._execute_mac(MacBoardMembersQuotesCmd(
-                board_code, sort_type=sort_type, start=start,
-                page_size=_QUOTE_PAGE, bits=bits))
-            if not batch:
-                break
-            items.extend(_quote_from_member(m) for m in batch)
-            start += len(batch)
-            if len(batch) < _QUOTE_PAGE:
-                break
-        return items
+
+        async def fetch() -> list[SecurityQuote]:
+            items: list[SecurityQuote] = []
+            start = 0
+            while start < count:
+                batch = await self._execute_mac(MacBoardMembersQuotesCmd(
+                    board_code, sort_type=sort_type, start=start,
+                    page_size=_QUOTE_PAGE, bits=bits))
+                if not batch:
+                    break
+                items.extend(_quote_from_member(m) for m in batch)
+                start += len(batch)
+                if len(batch) < _QUOTE_PAGE:
+                    break
+            return items
+
+        # 成员列表=分页报价，TTL 5s；sort_type/fields/count 全进键。
+        return await self._cache.get_or_fetch_obj(
+            CacheKey("board_members", code=str(board_code), count=count,
+                     extra=f"{sort_type}:{','.join(map(str, bits))}"),
+            fetch, pack=pack_payload, unpack=unpack_payload)
 
     @framed
     async def get_board_of(self, symbols: str | Sequence[str]) -> list[BelongBoard]:
         """个股所属板块（仅 A股；``symbol`` 记录被查询的个股）。"""
         syms = parse_symbols(symbols)
         _reject_ex(syms, "个股所属板块")
-        out: list[BelongBoard] = []
-        for sym in syms:
-            items = await self._execute_mac(MacBelongBoardCmd(sym.market, sym.code))
-            for it in items:
-                it.symbol = sym.text
-            out.extend(items)
-        return out
+
+        async def one(sym) -> list[BelongBoard]:
+            async def fetch() -> list[BelongBoard]:
+                items = await self._execute_mac(
+                    MacBelongBoardCmd(sym.market, sym.code))
+                for it in items:
+                    it.symbol = sym.text
+                return items
+            return await self._cache.get_or_fetch_obj(
+                CacheKey("board_of", market=sym.market, code=sym.code),
+                fetch, pack=pack_payload, unpack=unpack_payload)
+
+        # 按 symbol 缓存（60s）+ 并发回源。
+        parts = await asyncio.gather(*(one(s) for s in syms))
+        return [it for items in parts for it in items]
 
     async def get_board_summary(self, board: str) -> dict:
         """板块汇总：成分数/总成交额/主力净流入/涨跌家数。"""
@@ -2048,19 +2124,27 @@ class TdxData:
         _market, code = self._index_pair(index)
         board_code = self._convert_board_code(code)
         bits = [int(b) for b in fields] if fields else list(_QUOTE_BITS)
-        items: list[SecurityQuote] = []
-        start = 0
-        while start < count:
-            batch = await self._execute_mac(MacBoardMembersQuotesCmd(
-                board_code, sort_type=0, start=start,
-                page_size=_QUOTE_PAGE, bits=bits))
-            if not batch:
-                break
-            items.extend(_quote_from_member(m) for m in batch)
-            start += len(batch)
-            if len(batch) < _QUOTE_PAGE:
-                break
-        return items[:count]
+
+        async def fetch() -> list[SecurityQuote]:
+            items: list[SecurityQuote] = []
+            start = 0
+            while start < count:
+                batch = await self._execute_mac(MacBoardMembersQuotesCmd(
+                    board_code, sort_type=0, start=start,
+                    page_size=_QUOTE_PAGE, bits=bits))
+                if not batch:
+                    break
+                items.extend(_quote_from_member(m) for m in batch)
+                start += len(batch)
+                if len(batch) < _QUOTE_PAGE:
+                    break
+            return items[:count]
+
+        # 成员列表=分页报价，TTL 5s；fields/count 进键。
+        return await self._cache.get_or_fetch_obj(
+            CacheKey("index_members", market=_market, code=code, count=count,
+                     extra=",".join(map(str, bits))),
+            fetch, pack=pack_payload, unpack=unpack_payload)
 
     @framed
     async def get_index_trade_stats(
@@ -2231,8 +2315,15 @@ class TdxData:
         - 其他 —— MAC 远程文件（0x1215 查元数据 + 0x1217 分块）
 
         通常不用直接调它：板块/行业/财报都有解析好的 ``get_*_parsed``。
+        文件内容缓存 1 天（block/tdxhy/财报文件基本静态）。
         """
         base = str(name).strip()
+        return await self._cache.get_or_fetch(
+            CacheKey("file", extra=base),
+            lambda: self._fetch_file(base))
+
+    async def _fetch_file(self, base: str) -> bytes:
+        """get_file 的回源实现（按文件名选通道分块下载）。"""
         low = base.lower()
         if low.startswith("block_"):
             meta = await self._execute_standard(GetBlockInfoMetaCmd(base))

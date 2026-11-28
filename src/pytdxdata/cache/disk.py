@@ -1,4 +1,9 @@
-"""磁盘持久缓存：SQLite WAL + asyncio.to_thread（事件循环零阻塞）"""
+"""磁盘持久缓存：SQLite WAL + asyncio.to_thread（事件循环零阻塞）
+
+schema 与 Rust ``tdx-cache::DiskCache`` **双向互认**（v3）：
+- 本模块建库时写 ``tdx_cache_meta(version)``，Rust 打开时不判版本重建；
+- Rust 建的库表结构一致，本模块 ``CREATE TABLE IF NOT EXISTS`` 直接复用。
+"""
 from __future__ import annotations
 
 import asyncio
@@ -7,7 +12,11 @@ import threading
 import time
 from pathlib import Path
 
+# 与 rust/tdx-cache/src/disk.rs 的 SCHEMA_VERSION 保持同步（改一处必须改另一处）。
+_SCHEMA_VERSION = 3
+
 _SCHEMA = """
+CREATE TABLE IF NOT EXISTS tdx_cache_meta (version INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS cache (
     key        TEXT PRIMARY KEY,
     ttl_name   TEXT NOT NULL,
@@ -35,6 +44,28 @@ class DiskCache:
             self._write_conn.execute("PRAGMA journal_mode=WAL")
             self._write_conn.execute("PRAGMA synchronous=NORMAL")
             self._write_conn.executescript(_SCHEMA)
+            # 版本互认：与 Rust 侧同策略——版本不符直接重建（宁丢缓存不读错字段）。
+            row = self._write_conn.execute(
+                "SELECT version FROM tdx_cache_meta"
+            ).fetchone()
+            if row is None:
+                self._write_conn.execute(
+                    "INSERT INTO tdx_cache_meta(version) VALUES (?)",
+                    (_SCHEMA_VERSION,),
+                )
+            elif row[0] != _SCHEMA_VERSION:
+                self._write_conn.executescript(
+                    "DROP TABLE IF EXISTS cache;"
+                    "CREATE TABLE cache ("
+                    "    key TEXT PRIMARY KEY, ttl_name TEXT NOT NULL,"
+                    "    expires_at REAL NOT NULL, size INTEGER NOT NULL,"
+                    "    payload BLOB NOT NULL, created_at REAL NOT NULL);"
+                    "CREATE INDEX idx_cache_expires ON cache(expires_at);"
+                )
+                self._write_conn.execute(
+                    "UPDATE tdx_cache_meta SET version=?",
+                    (_SCHEMA_VERSION,),
+                )
             self._write_conn.commit()
             # 读连接
             self._read_conn = sqlite3.connect(str(self.path), check_same_thread=False)

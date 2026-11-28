@@ -205,7 +205,7 @@ pub async fn f2(n_hosts: usize) -> Result<()> {
     let mut servers = Vec::with_capacity(n_hosts);
     let mut fakes = Vec::with_capacity(n_hosts);
     for _ in 0..n_hosts {
-        let mut s = fake_server().await;
+        let s = fake_server().await;
         s.state.dead.store(true, Ordering::Relaxed);
         servers.push(s.host.clone());
         fakes.push(s);

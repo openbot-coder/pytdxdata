@@ -1,0 +1,24 @@
+[package]
+name = "tdx-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PyO3 binding for pytdxdata 1.0 Rust core"
+
+[lib]
+name = "_core"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+# maturin 构建 wheel 时开启；cargo test 保持关闭以便链接 libpython
+extension-module = ["pyo3/extension-module"]
+
+[dependencies]
+pyo3 = { version = "0.24", features = ["abi3-py311", "py-clone"] }
+pyo3-async-runtimes = { version = "0.24", features = ["tokio-runtime"] }
+anyhow = { workspace = true }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+tdx-proto = { path = "../tdx-proto" }
+tdx-format = { path = "../tdx-format" }
+tdx-cache = { path = "../tdx-cache" }
