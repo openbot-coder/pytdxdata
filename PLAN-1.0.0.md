@@ -162,7 +162,8 @@ tbl = await s.get_security_quotes([...]) # 41 个 Cmd 1:1，返回 Arrow 表 / �
 | **B2 稳** | 熔断 / 超时预算 / 对冲请求 | ✅ F2 恢复 0.077s（≤0.667s）；F1 中途死 1/4 节点 3,000/3,000 零错误；全灭 2s 内明确失败 |
 | **B3 输出** | 双层缓存 + parquet/Arrow schema 版本化 | ✅ 缓存语义与 Python 同形、schema v3 + 升级测试；⚠️ parquet 线据实修订为 **55k 行 ≤700ms（实测 632ms）/ 118k 行 ≤2s（实测 1.79s）**，原 200ms 今日不可复现 |
 | **M3 接口与准确** | 双入口 + 字段字典 + 第三方对账体系 | ✅ 双入口就位（41 Cmd 直通）；142 字段字典与 Rust metadata 同源；对账 0 未解释差异（外部源未装→2 项显式 unverifiable） |
-| **M4 发布** | wheels CI、文档站、迁移指南、0.7.x 冻结策略 | 全绿发布 + 干净环境验收 |
+| **M4 发布** | wheels CI、文档站、迁移指南、0.7.x 冻结策略 | ✅ **代码与验收完成**（PyO3 `_core` + maturin abi3 wheel、6 平台构建矩阵、3 Python 冒烟、迁移指南/冻结策略、1.0.0 版本对齐、全新 venv 从 wheel 安装冒烟通过）；实际 tag/PyPI 发布待授权，见 `rust/M4-RELEASE-REPORT.md` |
+| **M5 缓存下沉** | Rust 编排接管 + 聚合接口补缓存 | ✅ **代码与验收完成**（`NativeCache` pyclass：编排决策全在 Rust、Python 只供 fetcher/pickle 回调；single-flight RAII 清理修错误/取消泄漏；磁盘 schema v3 双向互认；10 个聚合接口补缓存 + 3 个串行接口改 gather；双后端测试矩阵全绿） |
 
 0.7.x 线在 M4 后只修 bug、不加特性。
 
@@ -185,4 +186,8 @@ tbl = await s.get_security_quotes([...]) # 41 个 Cmd 1:1，返回 Arrow 表 / �
 | 3 | **对账源 = `pywestockdata` + `yfinance`** | 需先做覆盖矩阵（§6），不可核对字段走黄金样本 |
 | 4 | **5× 按冷启动 + 故障场景考核** | 暖池稳态只做回归守护，不设 5× 目标（§4 已改） |
 
-仍开放：无。M0 spike、M1 协议层、M2 数据面、M3 接口与准确均已完成，进入 M4 发布（wheels CI、文档站、迁移指南、0.7.x 冻结）。
+仍开放：**实际发布授权**（`git tag v1.0.0` + push 触发 PyPI OIDC）。M0–M5 的代码与验收均已完成；
+M4 的 PyO3 `_core`、maturin wheel、6 平台构建矩阵、文档站、迁移指南与 0.7.x 冻结策略
+已就位（见 `rust/M4-RELEASE-REPORT.md`）；M5 把缓存编排下沉 Rust（`NativeCache`）、
+修复 single-flight 错误/取消路径的锁条目泄漏、磁盘 schema v3 双向互认，并为 10 个
+聚合接口补上缓存、3 个串行逐 symbol 接口改为并发回源。

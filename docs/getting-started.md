@@ -4,9 +4,10 @@
 
 | 项 | 要求 |
 |---|---|
-| Python | **≥ 3.11**（开发与 CI 覆盖 3.11 / 3.13） |
-| 运行时依赖 | **无**（纯 stdlib：`socket` / `ssl` / `zlib` / `struct` / `sqlite3` / `asyncio`） |
-| 操作系统 | 任意（Windows / Linux / macOS） |
+| Python | **≥ 3.11**（官方 wheel 为 abi3，一份覆盖 3.11+；CI 覆盖 3.11 / 3.13） |
+| 运行时依赖 | **零 Python 三方依赖**（纯 stdlib：`socket` / `ssl` / `zlib` / `struct` / `sqlite3` / `asyncio`；wheel 内置 Rust `_core` 扩展） |
+| 操作系统 | 官方 wheel：Windows x86_64/arm64、Linux x86_64/arm64、macOS x86_64/arm64 |
+| 源码构建 | 需 Rust stable + MSVC（Windows）/ clang（macOS/Linux）；官方 wheel 用户无需安装 |
 | 网络 | 需能直连通达信行情服务器（标准/MAC 端口 **7709**，EX 端口 **7727**） |
 
 ## 安装
@@ -28,16 +29,18 @@
     ```bash
     git clone git@github.com:openbot-coder/pytdxdata.git
     cd pytdxdata
-    uv sync                      # 建虚拟环境 + 装 CLI + 装测试依赖
-    .venv/Scripts/python.exe -c "import pytdxdata"   # Windows
-    # .venv/bin/python -c "import pytdxdata"         # Linux / macOS
+    uv sync                      # 建虚拟环境 + 装 CLI + 装测试依赖（会经 maturin 编译 _core）
+    .venv/Scripts/python.exe -c "import pytdxdata; from pytdxdata._native import HAS_NATIVE; print(HAS_NATIVE)"
+    # .venv/bin/python -c "..."                        # Linux / macOS
     ```
+    若 `HAS_NATIVE` 为 `False`，说明未编译扩展；补编译：`uv tool run maturin develop --release`。
+    重新出 wheel：`uv tool run maturin build --release`。
 
 安装后即可使用 `tdx` 命令行工具（见 [CLI 手册](cli.md)）。
 
 ### 可选：DataFrame 后端（0.7.0+）
 
-想让表格型接口**直接返回 DataFrame**，需要额外装一个后端。核心包依旧零依赖，不装就完全不受影响：
+想让表格型接口**直接返回 DataFrame**，需要额外装一个后端。核心包依旧零 Python 三方依赖，不装就完全不受影响：
 
 ```bash
 pip install "pytdxdata[polars]"     # 只要 polars

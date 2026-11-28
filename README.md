@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/pypi/l/pytdxdata)](https://github.com/openbot-coder/pytdxdata/blob/main/LICENSE)
 [![PyPI downloads](https://img.shields.io/pypi/dm/pytdxdata)](https://pypi.org/project/pytdxdata/)
 
-通达信(TongDaXin)行情数据客户端：**动态连接池 + 双层 TTL 缓存 + 多连接并发分页**，纯 asyncio、**零运行时依赖**。
+通达信(TongDaXin)行情数据客户端：**动态连接池 + 双层 TTL 缓存 + 多连接并发分页**，纯 asyncio、**零 Python 三方依赖**（Rust 核心随 wheel 提供）。
 
 **A股(沪/深/北) + 港股 + 美股 + 期货 + 期权**，一套接口全市场。
 
@@ -17,6 +17,12 @@
 ```bash
 pip install pytdxdata          # 或 uv add pytdxdata
 ```
+
+> **从 0.7.x 升级？** 1.0.0 带 Rust 核心（abi3 wheel，一份覆盖 Python 3.11+），
+> 全部公开方法保持兼容；唯一语义变化是 `get_market_stat()` 的家数不再多乘 10。
+> 见 [迁移指南](https://openbot-coder.github.io/pytdxdata/migration-1.0/) 与
+> [版本支持策略](https://openbot-coder.github.io/pytdxdata/support-policy/)（0.7.x 已冻结）。
+
 
 可选异步加速：
 
@@ -66,8 +72,9 @@ async with TdxData(df="polars") as td:       # 或 df="pandas"；需 pip install
 | 🗄️ 双层 TTL 缓存 | 内存 LRU + 磁盘 SQLite（WAL），TTL 分级；single-flight 并发同键去重；缓存**已解析记录**（重复请求 0 网络 0 解析） |
 | ⚡ 并发分页 | 单请求拆 N 页（显式 start 偏移 → 无状态可并行）并行拉取、按序拼接、失败换连接重试 |
 | 🔀 双通道整合 | 标准通道（经典行情）+ MAC 通道（逐笔 / 复权 / 1 分钟 K 线），按命令自动选路 |
-| 📦 零重型依赖 | 纯 asyncio + stdlib（socket / zlib / struct / sqlite3），`dependencies` 为空 |
-| 🐼 DataFrame 直出 | `TdxData(df="polars")` / `df="pandas"` 让 42 个表格型接口直接返回 DataFrame；时间列自动合并成 `datetime`，五档报价自动展开。后端是可选 extras，核心包仍零依赖 |
+| 🦀 Rust 核心 | wheel 内置 `pytdxdata._core`（PyO3，abi3-py311）：41 Cmd 协议编解码与 parquet 写出可走 Rust；与纯 Python 实现经 45 个黄金样本交叉验证 |
+| 📦 零 Python 三方依赖 | 核心包 `dependencies` 为空；DataFrame 走 extras，**报价 parquet 由 Rust 完成（无需 pyarrow）** |
+| 🐼 DataFrame 直出 | `TdxData(df="polars")` / `df="pandas"` 让 42 个表格型接口直接返回 DataFrame；时间列自动合并成 `datetime`，五档报价自动展开。后端是可选 extras，核心包仍零 Python 三方依赖 |
 | 📊 全市场覆盖 | A股、港股、美股、期货、期权（46 个扩展市场） |
 | 📄 服务器文件解析 | 板块 `block_*.dat` / 行业 `tdxhy.cfg` / 财报 `gpcw*` **下载即解析**成 dataclass（索引名与服务器实际文件名不一致时自动纠正） |
 | 🤖 AI 助手友好 | 内置 [`SKILL.md`](https://github.com/openbot-coder/pytdxdata/blob/main/SKILL.md) 与 [`llms.txt`](https://openbot-coder.github.io/pytdxdata/llms.txt) |
@@ -82,7 +89,10 @@ async with TdxData(df="polars") as td:       # 或 df="pandas"；需 pip install
 | 搞清枚举该填几 | [枚举速查](https://openbot-coder.github.io/pytdxdata/api/enums/) |
 | 看协议二进制格式、三池路由、缓存策略 | [深入原理](https://openbot-coder.github.io/pytdxdata/internals/architecture/) |
 | 用命令行 | [命令行工具](https://openbot-coder.github.io/pytdxdata/cli/) |
-| 完整接口清单（28 个统一方法 + 33 个废弃别名） | [`docs/API_REFERENCE.md`](https://openbot-coder.github.io/pytdxdata/API_REFERENCE/) |
+| 完整接口清单（70 个公开方法 + raw 层 41 Cmd） | [`docs/API_REFERENCE.md`](https://openbot-coder.github.io/pytdxdata/API_REFERENCE/) |
+| 从 0.7.x 升级 / 回退 | [迁移指南](https://openbot-coder.github.io/pytdxdata/migration-1.0/) · [版本支持策略](https://openbot-coder.github.io/pytdxdata/support-policy/) |
+| 绕过上层直连协议（排障） | [基础协议层 raw](https://openbot-coder.github.io/pytdxdata/api/raw/) |
+| 逐字段核对清单 / 结果 | [核对清单](https://openbot-coder.github.io/pytdxdata/internals/FIELD-CHECKLIST/) · [核对结果](https://openbot-coder.github.io/pytdxdata/internals/FIELD-CHECK-RESULTS/) |
 | 重构审查（数据一致性 / 遗漏对账） | [接口重构审查](https://openbot-coder.github.io/pytdxdata/refactor-audit/) |
 | 版本变更 | [`CHANGELOG.md`](https://github.com/openbot-coder/pytdxdata/blob/main/CHANGELOG.md) |
 
@@ -91,7 +101,7 @@ async with TdxData(df="polars") as td:       # 或 df="pandas"；需 pip install
 ## 给 AI 助手用
 
 仓库根的 [`SKILL.md`](https://github.com/openbot-coder/pytdxdata/blob/main/SKILL.md) 是一份可直接加载的技能：三条必守约定、`KlinePeriod` 等枚举取值表、
-「想做什么 → 用哪个方法」决策表、以及 11 条真实陷阱。AI 编程助手读完就能一次写对，不必翻源码。
+「想做什么 → 用哪个方法」决策表、以及 21 条真实陷阱。AI 编程助手读完就能一次写对，不必翻源码。
 
 ```bash
 # 丢进你所用 AI 助手的 skills 目录即可
@@ -107,8 +117,8 @@ curl -o ~/.workbuddy/skills/pytdxdata/SKILL.md --create-dirs \
 ## 开发
 
 ```bash
-uv sync                        # 建虚拟环境 + 注册 tdx 命令
-uv run pytest tests/           # 191 个测试用例（协议 / 池 / 缓存 / 分页 / 全接口回归 / 文件解析 / CLI / 文档漂移 / 当日测速缓存）
+uv sync                        # 建虚拟环境 + 注册 tdx 命令（1.0 起会经 maturin 编译 _core，需 Rust stable）
+uv run pytest tests/           # 576+ 测试用例（协议 / 池 / 缓存 / 分页 / 全接口回归 / 黄金回放 / Rust 绑定 / 文档漂移）
 uv sync --group docs           # 文档站依赖（mkdocs-material + mkdocstrings）
 uv run mkdocs serve            # 本地预览文档站
 ```

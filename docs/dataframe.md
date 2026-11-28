@@ -2,6 +2,9 @@
 
 0.7.0 起，`TdxData` 可以**直接把表格型接口的返回值变成 DataFrame**，不用再自己 `[asdict(x) for x in rows]`。
 
+> **不想装 pandas/polars？** 直接写文件用 `await td.to_parquet(rows, "out.parquet")`：
+> 报价走 Rust（**无需 pyarrow**），其余模型需 `pip install pyarrow`。要 Arrow Table 用 `to_arrow()`。
+
 设计上只有一条开关，就是构造参数 `df`：
 
 ```python

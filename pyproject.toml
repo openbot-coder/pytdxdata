@@ -1,7 +1,7 @@
 [project]
 name = "pytdxdata"
-version = "0.7.4"
-description = "通达信(TongDaXin)行情数据客户端：动态连接池 + 双层TTL缓存 + 3连接并发分页，纯asyncio零运行时依赖，支持A股/港股/美股/期货/期权"
+version = "1.0.0"
+description = "通达信(TongDaXin)行情数据客户端：动态连接池 + 双层TTL缓存 + 3连接并发分页，纯asyncio零Python三方依赖，支持A股/港股/美股/期货/期权"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
@@ -40,8 +40,18 @@ dev = ["pytest>=8.0", "pytest-asyncio>=0.24", "ruff>=0.6"]
 tdx = "pytdxdata.cli:main"
 
 [build-system]
-requires = ["uv_build>=0.11.1,<0.12.0"]
-build-backend = "uv_build"
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[tool.maturin]
+# Rust 代码在 workspace 子目录，不是仓库根
+manifest-path = "rust/tdx-core/Cargo.toml"
+python-source = "src"
+module-name = "pytdxdata._core"
+features = ["extension-module"]
+bindings = "pyo3"
+# abi3-py311: 一个 wheel 覆盖 3.11+，避免每个 Python 版本重复发 wheel
+strip = true
 
 [tool.ruff]
 line-length = 100

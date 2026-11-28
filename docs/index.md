@@ -5,9 +5,9 @@
 [![Python](https://img.shields.io/pypi/pyversions/pytdxdata)](https://pypi.org/project/pytdxdata/)
 [![License](https://img.shields.io/pypi/l/pytdxdata)](https://github.com/openbot-coder/pytdxdata/blob/main/LICENSE)
 
-通达信(TongDaXin)行情数据客户端：**动态连接池 + 双层 TTL 缓存 + 3 连接并发分页**。
+通达信(TongDaXin)行情数据客户端：**动态连接池 + 双层 TTL 缓存 + 多连接并发分页**。
 
-纯 `asyncio` 实现，**零运行时依赖**（只用 stdlib）；**A股(沪/深/北) + 港股 + 美股 + 期货 + 期权**，一套接口全市场。
+纯 `asyncio` 实现，**零 Python 三方依赖**（Rust 核心随 wheel 提供）；**A股(沪/深/北) + 港股 + 美股 + 期货 + 期权**，一套接口全市场。
 
 ```bash
 pip install pytdxdata
@@ -36,8 +36,11 @@ asyncio.run(main())
 | 🔀 **双通道整合** | 标准通道（经典行情）+ MAC 通道（逐笔 / 复权 / 1分钟K线），按命令自动选路 |
 | 📄 **服务器文件解析** | 板块 `block_*.dat` / 行业 `tdxhy.cfg` / 历史财报 `gpcw*` **下载即解析**成 dataclass（纯 stdlib），无需自己拆二进制；文件名与索引不一致时自动纠正 |
 | 🚀 **批量下载** | `get_bars` / `get_minutes` 传标的列表即多股票并发，连接池自动分配到不同服务器；K 线走「多连接 × 单连接流水线」，全市场 5,225 只 1 分钟线取当天 **5~8 秒**（盘中增量 1~2 秒） |
-| 🐼 **DataFrame 直出** | `TdxData(df="polars")` / `df="pandas"` 让 42 个表格型接口直接返回 DataFrame；时间列自动合并成 `datetime`，五档报价自动展开。后端是可选 extras，**核心包仍零依赖** |
-| 📦 **零重型依赖** | 默认返回 `list[dataclass]`，行为与 0.6.x 完全一致，转不转 DataFrame 由你决定 |
+| 🐼 **DataFrame 直出** | `TdxData(df="polars")` / `df="pandas"` 让 42 个表格型接口直接返回 DataFrame；时间列自动合并成 `datetime`，五档报价自动展开。后端是可选 extras，**核心包仍零 Python 三方依赖** |
+| 🦀 **Rust 核心** | wheel 内置 `pytdxdata._core`（PyO3）：41 Cmd 协议编解码与 parquet 写出可走 Rust；与纯 Python 实现经 45 个黄金样本交叉验证 |
+| 📄 **parquet 导出** | `to_parquet()` 报价走 Rust 类型化路径（**无需 pyarrow**），字段单位/标度写进 schema metadata（`tdx.schema.version`） |
+| 🔍 **逐字段核对** | 111 接口 / 934 项核对清单 + 执行器，黄金回放 / 外部源 / 内部自洽三类证据 |
+| 📦 **零 Python 三方依赖** | 默认返回 `list[dataclass]`，行为与 0.6.x 完全一致；DataFrame 走 extras |
 
 ## 从这里开始
 
@@ -79,7 +82,7 @@ asyncio.run(main())
 
     ---
 
-    35 个统一方法（+ 33 个 deprecated 别名），从 docstring 实时生成，不会过期。
+    70 个公开方法（含 33 个 deprecated 别名），从 docstring 实时生成，不会过期。
 
     [:octicons-arrow-right-24: API 参考](api/index.md)
 
@@ -100,13 +103,13 @@ asyncio.run(main())
 
 | 维度 | easy-tdx | pytdxdata |
 |------|----------|-----------|
-| 并发分页 | ❌ 串行 while 循环 | ✅ 3 连接并行 |
+| 并发分页 | ❌ 串行 while 循环 | ✅ 多连接并行 |
 | 连接池 | ❌ 单连接单锁 | ✅ 动态池 + 故障转移 |
 | 缓存 | 仅证券列表（1天） | ✅ 双层 TTL + single-flight |
 | 数据正确性 | 基准 | ✅ K线 6 字段 / 报价 7 字段逐字段一致（实测） |
 | 2400 根日K耗时 | 0.31s | **0.16s（1.97x）** |
 | 缓存命中重取 | — | 0.016s（0 网络） |
-| 依赖 | pandas 等 | 零运行时依赖 |
+| 依赖 | pandas 等 | 零 Python 三方依赖 |
 
 > 实测环境：Windows 11 / Python 3.13 / 同一批通达信服务器（2026-08）。
 
@@ -129,11 +132,14 @@ asyncio.run(main())
 
 - **快速开始**
     - [安装与配置](getting-started.md)
+    - [从 0.7.x 迁移](migration-1.0.md)
+    - [版本支持策略](support-policy.md)
     - [场景示例](cookbook.md)
     - [命令行工具](cli.md)
     - [DataFrame 输出](dataframe.md)
 
 - **参考**
+    - [基础协议层 raw](api/raw.md)
     - [接口总览](api/index.md)
     - [枚举速查](api/enums.md)
     - [数据模型](api/models.md)
@@ -144,6 +150,8 @@ asyncio.run(main())
     - [协议与命令](internals/protocol.md)
     - [通道与数据源](internals/routing.md)
     - [连接池与缓存](internals/cache-pool.md)
+    - [字段字典与对账](internals/fields-reconcile.md)
+    - [逐字段核对清单](internals/FIELD-CHECKLIST.md)
 
 - **其他**
     - [AI 助手接入](ai.md)
