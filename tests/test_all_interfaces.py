@@ -445,7 +445,7 @@ async def test_market(td):
                  "get_kline_offset"):
         _use(name)
     stat = await td.get_market_stat()
-    assert stat.up_count == 100  # price 10.0 * 10
+    assert stat.up_count == 10  # 880005.price=10.0，家数不做标度换算
     un = await td.get_unusual("sh")
     assert isinstance(un, list) and un
     info = await td.get_server_info()

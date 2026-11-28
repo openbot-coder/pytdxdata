@@ -46,3 +46,10 @@ python scripts/reconcile.py --symbols sh600000,sz000001 \
 退出码：`0` = 无未解释差异（含显式不可核对），`2` = 有差异，`1` = 运行错误。
 外部源未安装或无返回时标 `unavailable` / `unverifiable`，**不视为通过**，也绝不伪造数值。
 量纲自检用「我方 `pre_close` ÷ 上一交易日 close ≈ 1.0」。
+
+## 全接口逐字段清单
+
+[逐字段核对清单](FIELD-CHECKLIST.md) 覆盖 41 个 raw Cmd + 70 个 `TdxData` 公开方法，
+逐字段给出输入参数、输出字段、核对方法（G 黄金样本 / X 外部源 / I 自洽 / M 人工）、
+对方对应字段与判据，并列出 18 格市场×品种覆盖矩阵和当前阻塞项。
+机器可读版在 `reports/field-checklist.csv`，可筛选版在 `reports/field-checklist.html`。

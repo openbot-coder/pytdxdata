@@ -6,6 +6,7 @@
 五档/逐笔/板块/期货持仓量**核不了**，报告里显式标 ``unverifiable``，不假装核过。
 
 量纲核对用「比值 = 1.0」验收法（``pre_close ÷ 上一交易日日线 close``）。
+成交量按品种换算：A 股日线我方为「股」，腾讯日线为「手」（×100）；报价两侧同为「手」。
 
 用法::
 
@@ -20,20 +21,22 @@ import argparse
 import asyncio
 import importlib.util
 import json
-import statistics
 import sys
-from datetime import date, timedelta
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from pytdxdata import fields  # noqa: E402
-from pytdxdata import TdxData  # noqa: E402
-from pytdxdata.models import KlinePeriod  # noqa: E402
+from pytdxdata import (
+    TdxData,
+    fields,
+)
+from pytdxdata.models import KlinePeriod
 
 TOLERANCE = 0.005  # 0.5%：复权口径差异容差
+QUOTE_TOL = 0.02   # 2%：报价是瞬时快照，允许微小时间差
 
 
 def _available(module: str) -> bool:
@@ -44,16 +47,20 @@ def _ratio(a: float, b: float) -> float | None:
     return a / b if b else None
 
 
-def _compare(field: str, ours: Any, theirs: Any, *, tol: float = TOLERANCE) -> dict:
+def _compare(field: str, ours: Any, theirs: Any, *, tol: float = TOLERANCE,
+             scale: float = 1.0, note: str = "") -> dict:
+    """逐字段比对。scale 是对方→我方的换算系数。"""
     if ours is None or theirs is None:
         return {"field": field, "status": "unverifiable", "reason": "缺值"}
     if isinstance(ours, (int, float)) and isinstance(theirs, (int, float)):
-        r = _ratio(float(ours), float(theirs))
+        theirs_scaled = float(theirs) * scale
+        r = _ratio(float(ours), theirs_scaled)
         if r is None:
             return {"field": field, "status": "unverifiable", "reason": "除数为零"}
         ok = abs(r - 1.0) <= tol
-        return {"field": field, "ours": ours, "theirs": theirs, "ratio": round(r, 6),
-                "status": "match" if ok else "diff"}
+        return {"field": field, "ours": ours, "theirs": theirs_scaled,
+                "theirs_raw": theirs, "scale": scale, "ratio": round(r, 6),
+                "note": note, "status": "match" if ok else "diff"}
     return {"field": field, "ours": str(ours), "theirs": str(theirs),
             "status": "match" if str(ours) == str(theirs) else "diff"}
 
@@ -63,70 +70,132 @@ async def _ours(symbols: list[str]) -> dict[str, dict[str, Any]]:
     out: dict[str, dict[str, Any]] = {}
     async with TdxData() as td:
         for sym in symbols:
-            bars = await td.get_bars(sym, KlinePeriod.DAY, count=5)
-            quotes = await td.get_quotes(sym)
+            try:
+                bars = await td.get_bars(sym, KlinePeriod.DAY, count=6)
+                quotes = await td.get_quotes(sym)
+            except Exception as exc:  # noqa: BLE001 - 单标的失败不影响整批
+                out[sym] = {"error": f"{type(exc).__name__}: {exc}"}
+                continue
             if not bars or not quotes:
                 out[sym] = {"error": "无数据"}
                 continue
             last = bars[-1]
+            q = quotes[0]
             out[sym] = {
                 "date": f"{last.year:04d}{last.month:02d}{last.day:02d}",
                 "open": last.open, "high": last.high, "low": last.low,
                 "close": last.close, "vol": last.vol, "amount": last.amount,
-                "pre_close": quotes[0].pre_close,
+                "pre_close": q.pre_close,
                 "prev_close": bars[-2].close if len(bars) >= 2 else None,
+                "quote": {"price": q.price, "pre_close": q.pre_close,
+                          "open": q.open, "high": q.high, "low": q.low,
+                          "vol": q.vol, "amount": q.amount},
             }
     return out
 
 
-def _theirs_pywestsock(symbol: str) -> dict[str, Any]:
-    """pywestockdata 日线。模块未装时返回空（上层标 unverifiable）。"""
+async def _theirs_pywestsock(symbol: str) -> dict[str, Any]:
+    """pywestockdata 0.2.1 异步接口：fetch_kline / fetch_quotes_batch。
+
+    不猜接口名：模块缺函数或缺依赖就返回空，上层显式标 ``unverifiable``。
+    ``fetch_kline`` 返回 ``[date, open, close, high, low, volume]``（腾讯口径，
+    close 在第 2 位），volume 单位是「手」。
+    """
     try:
         import pywestockdata as pw  # type: ignore[import-not-found]
     except ImportError:
         return {}
-    # 接口形态随版本变化，按可用函数择一；不猜、不伪造。
-    fn = getattr(pw, "get_daily", None) or getattr(pw, "get_history", None)
-    if fn is None:
+    kline_fn = getattr(pw, "fetch_kline", None)
+    quote_fn = getattr(pw, "fetch_quotes_batch", None)
+    if kline_fn is None or quote_fn is None:
         return {}
+    out: dict[str, Any] = {}
     try:
-        rows = fn(symbol)
-    except Exception:
-        return {}
-    if not rows:
-        return {}
-    row = rows[-1]
-    return {k: row.get(k) for k in ("open", "high", "low", "close", "vol", "amount") if k in row}
+        rows = await kline_fn(symbol, period="day", count=6, adjust="none")
+    except Exception:  # noqa: BLE001 - 外部源失败按不可核处理
+        rows = []
+    if rows:
+        row = rows[-1]
+        out["kline"] = {"date": str(row[0]), "open": float(row[1]),
+                        "close": float(row[2]), "high": float(row[3]),
+                        "low": float(row[4]), "vol": float(row[5])}
+    try:
+        quotes = await quote_fn([symbol])
+    except Exception:  # noqa: BLE001
+        quotes = []
+    if quotes:
+        q = quotes[0]
+        out["quote"] = {k: q.get(k) for k in
+                        ("price", "prev_close", "open", "high", "low", "volume", "amount")
+                        if q.get(k) is not None}
+    return out
 
 
-def _theirs_yfinance(symbol: str) -> dict[str, Any]:
-    """yfinance 日线（需 A 股后缀）。延迟数据只做日线对账。"""
+async def _theirs_yfinance(symbol: str) -> dict[str, Any]:
+    """yfinance 日线（需 A 股后缀）。同步 SDK 放到线程里跑，避免阻塞事件循环。"""
     try:
         import yfinance as yf  # type: ignore[import-not-found]
     except ImportError:
         return {}
-    suffix = ""
-    if symbol.startswith("sh"):
-        suffix = ".SS"
-    elif symbol.startswith("sz"):
-        suffix = ".SZ"
-    ticker = symbol[2:] + suffix
-    try:
-        hist = yf.Ticker(ticker).history(period="1mo")
-    except Exception:
-        return {}
-    if hist.empty:
-        return {}
-    last = hist.iloc[-1]
-    return {"open": float(last["Open"]), "high": float(last["High"]),
-            "low": float(last["Low"]), "close": float(last["Close"]),
-            "vol": float(last["Volume"])}
+
+    def _fetch() -> dict[str, Any]:
+        suffix = ""
+        if symbol.startswith("sh"):
+            suffix = ".SS"
+        elif symbol.startswith("sz"):
+            suffix = ".SZ"
+        ticker = symbol[2:] + suffix
+        try:
+            hist = yf.Ticker(ticker).history(period="1mo")
+        except Exception:  # noqa: BLE001
+            return {}
+        if hist.empty:
+            return {}
+        last = hist.iloc[-1]
+        return {"open": float(last["Open"]), "high": float(last["High"]),
+                "low": float(last["Low"]), "close": float(last["Close"]),
+                "vol": float(last["Volume"])}
+
+    return await asyncio.to_thread(_fetch)
+
+
+def _checks_for(sym: str, mine: dict[str, Any], source: str,
+                theirs: dict[str, Any]) -> list[dict]:
+    checks: list[dict] = []
+    if source == "pywestockdata":
+        k = theirs.get("kline", {})
+        for f in ("open", "high", "low", "close"):
+            if f in k:
+                checks.append(_compare(f"day.{f}", mine.get(f), k[f]))
+        if "vol" in k:
+            checks.append(_compare("day.vol", mine.get("vol"), k["vol"],
+                                   scale=100.0, note="腾讯日线手→我方股"))
+        q = theirs.get("quote", {})
+        qmap = {"price": "price", "prev_close": "pre_close", "open": "open",
+                "high": "high", "low": "low", "volume": "vol", "amount": "amount"}
+        for tf, of in qmap.items():
+            if tf in q:
+                checks.append(_compare(f"quote.{of}",
+                                       mine.get("quote", {}).get(of), q[tf],
+                                       tol=QUOTE_TOL))
+    else:  # yfinance
+        for f in ("open", "high", "low", "close"):
+            if f in theirs:
+                checks.append(_compare(f"day.{f}", mine.get(f), theirs[f]))
+        if "vol" in theirs:
+            checks.append(_compare("day.vol", mine.get("vol"), theirs["vol"],
+                                   scale=100.0, note="yfinance 手→我方股"))
+    # 量纲自检：我方 pre_close ÷ 上一交易日日线 close 应≈1（不依赖外部源）。
+    if mine.get("pre_close") and mine.get("prev_close"):
+        checks.append(_compare("pre_close_vs_prev_close",
+                               mine["pre_close"], mine["prev_close"], tol=0.02))
+    return checks
 
 
 async def run(symbols: list[str]) -> dict[str, Any]:
     sources = {"pywestockdata": _available("pywestockdata"), "yfinance": _available("yfinance")}
     report: dict[str, Any] = {
-        "generated_at": date.today().isoformat(),
+        "generated_at": datetime.now().astimezone().date().isoformat(),
         "sources": sources,
         "matrix": fields.reconciliation_matrix(),
         "note": "外部源未安装/无数据时标 unverifiable，不视为通过；不进 PR CI。",
@@ -141,26 +210,29 @@ async def run(symbols: list[str]) -> dict[str, Any]:
             if not available:
                 entry["sources"][name] = {"status": "unavailable", "reason": "依赖未安装"}
                 continue
-            theirs = _theirs_pywestsock(sym) if name == "pywestockdata" else _theirs_yfinance(sym)
+            theirs = (await _theirs_pywestsock(sym) if name == "pywestockdata"
+                      else await _theirs_yfinance(sym))
             if not theirs:
                 entry["sources"][name] = {"status": "unverifiable", "reason": "外部源无返回"}
                 continue
-            checks = [_compare(k, mine.get(k), v) for k, v in theirs.items()]
-            # 量纲自检：我方 pre_close ÷ 上一交易日日线 close 应≈1（不依赖外部源，
-            # 外部 close 若与本方同日则不该参与，故这里只看本方两日序列）。
-            if mine.get("pre_close") and mine.get("prev_close"):
-                checks.append(_compare("pre_close_vs_prev_close",
-                                       mine["pre_close"], mine["prev_close"], tol=0.02))
-            entry["sources"][name] = {"status": "ok" if all(c["status"] != "diff" for c in checks)
-                                      else "diff", "checks": checks}
-            diffs.extend({**c, "symbol": sym, "source": name} for c in checks if c["status"] == "diff")
+            checks = _checks_for(sym, mine, name, theirs)
+            if not checks:
+                entry["sources"][name] = {"status": "unverifiable", "reason": "无可比字段"}
+                continue
+            entry["sources"][name] = {
+                "status": "ok" if all(c["status"] != "diff" for c in checks) else "diff",
+                "checks": checks,
+            }
+            diffs.extend({**c, "symbol": sym, "source": name}
+                         for c in checks if c["status"] == "diff")
         report["symbols"][sym] = entry
     report["diffs"] = diffs
     report["summary"] = {
         "symbols": len(symbols),
         "unexplained_diffs": len(diffs),
         "unverifiable": sum(1 for s in report["symbols"].values()
-                            for v in s["sources"].values() if v["status"] in ("unavailable", "unverifiable")),
+                            for v in s["sources"].values()
+                            if v["status"] in ("unavailable", "unverifiable")),
     }
     return report
 

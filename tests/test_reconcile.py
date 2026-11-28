@@ -10,8 +10,6 @@ import sys
 from pathlib import Path
 from unittest import mock
 
-import pytest
-
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "scripts" / "reconcile.py"
 
@@ -19,7 +17,7 @@ SCRIPT = ROOT / "scripts" / "reconcile.py"
 def test_dry_run_reports_dependencies_and_matrix():
     out = subprocess.run(
         [sys.executable, str(SCRIPT), "--dry-run"],
-        capture_output=True, text=True, cwd=ROOT,
+        capture_output=True, text=True, cwd=ROOT, check=False,
     )
     assert out.returncode == 0
     data = json.loads(out.stdout)
@@ -58,4 +56,6 @@ async def test_run_detects_external_diff():
          mock.patch.object(reconcile, "_theirs_yfinance", return_value={"close": 11.0}):
         report = await reconcile.run(["sh600000"])
     assert report["summary"]["unexplained_diffs"] >= 1
-    assert any(d["field"] == "close" and d["status"] == "diff" for d in report["diffs"])
+    # 0.2.1 适配器把 yfinance 日线字段带上下文命名（day.close），不是裸 close。
+    assert any(d["field"] == "day.close" and d["status"] == "diff"
+               for d in report["diffs"])
