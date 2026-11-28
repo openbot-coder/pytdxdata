@@ -1,0 +1,374 @@
+{
+  "generated_at": "2026-11-27",
+  "sources": {
+    "pywestockdata": true,
+    "yfinance": true
+  },
+  "matrix": [
+    {
+      "domain": "A股/美股/港股日线 OHLCV、复权",
+      "pywestockdata": "strong",
+      "yfinance": "strong",
+      "strength": "强，可逐字段"
+    },
+    {
+      "domain": "财务/股本",
+      "pywestockdata": "strong",
+      "yfinance": "strong",
+      "strength": "强，可逐字段"
+    },
+    {
+      "domain": "分时/分钟K线",
+      "pywestockdata": "partial",
+      "yfinance": "partial",
+      "strength": "中，按窗口抽查"
+    },
+    {
+      "domain": "实时报价（盘后快照）",
+      "pywestockdata": "partial",
+      "yfinance": "delayed15m",
+      "strength": "中，只对盘后快照"
+    },
+    {
+      "domain": "五档盘口/逐笔/板块/期货持仓量",
+      "pywestockdata": "none",
+      "yfinance": "none",
+      "strength": "不可核对 → 黄金样本 + 人工抽检"
+    }
+  ],
+  "note": "外部源未安装/无数据时标 unverifiable，不视为通过；不进 PR CI。",
+  "symbols": {
+    "sh600000": {
+      "ours": {
+        "date": "20261127",
+        "open": 10.69,
+        "high": 10.72,
+        "low": 10.44,
+        "close": 10.55,
+        "vol": 79873024.0,
+        "amount": 844421824.0,
+        "pre_close": 10.72,
+        "prev_close": 10.72,
+        "quote": {
+          "price": 10.55,
+          "pre_close": 10.72,
+          "open": 10.69,
+          "high": 10.72,
+          "low": 10.44,
+          "vol": 798730.0,
+          "amount": 844421824.0
+        }
+      },
+      "sources": {
+        "pywestockdata": {
+          "status": "ok",
+          "checks": [
+            {
+              "field": "day.open",
+              "ours": 10.69,
+              "theirs": 10.69,
+              "theirs_raw": 10.69,
+              "scale": 1.0,
+              "ratio": 1.0,
+              "note": "",
+              "status": "match"
+            },
+            {
+              "field": "day.high",
+              "ours": 10.72,
+              "theirs": 10.72,
+              "theirs_raw": 10.72,
+              "scale": 1.0,
+              "ratio": 1.0,
+              "note": "",
+              "status": "match"
+            },
+            {
+              "field": "day.low",
+              "ours": 10.44,
+              "theirs": 10.44,
+              "theirs_raw": 10.44,
+              "scale": 1.0,
+              "ratio": 1.0,
+              "note": "",
+              "status": "match"
+            },
+            {
+              "field": "day.close",
+              "ours": 10.55,
+              "theirs": 10.55,
+              "theirs_raw": 10.55,
+              "scale": 1.0,
+              "ratio": 1.0,
+              "note": "",
+              "status": "match"
+            },
+            {
+              "field": "day.vol",
+              "ours": 79873024.0,
+              "theirs": 79873000.0,
+              "theirs_raw": 798730.0,
+              "scale": 100.0,
+              "ratio": 1.0,
+              "note": "腾讯日线手→我方股",
+              "status": "match"
+            },
+            {
+              "field": "quote.price",
+              "ours": 10.55,
+              "theirs": 10.55,
+              "theirs_raw": 10.55,
+              "scale": 1.0,
+              "ratio": 1.0,
+              "note": "",
+              "status": "match"
+            },
+            {
+              "field": "quote.pre_close",
+              "ours": 10.72,
+              "theirs": 10.72,
+              "theirs_raw": 10.72,
+              "scale": 1.0,
+              "ratio": 1.0,
+              "note": "",
+              "status": "match"
+            },
+            {
+              "field": "quote.open",
+              "ours": 10.69,
+              "theirs": 10.69,
+              "theirs_raw": 10.69,
+              "scale": 1.0,
+              "ratio": 1.0,
+              "note": "",
+              "status": "match"
+            },
+            {
+              "field": "quote.high",
+              "ours": 10.72,
+              "theirs": 10.72,
+              "theirs_raw": 10.72,
+              "scale": 1.0,
+              "ratio": 1.0,
+              "note": "",
+              "status": "match"
+            },
+            {
+              "field": "quote.low",
+              "ours": 10.44,
+              "theirs": 10.44,
+              "theirs_raw": 10.44,
+              "scale": 1.0,
+              "ratio": 1.0,
+              "note": "",
+              "status": "match"
+            },
+            {
+              "field": "quote.vol",
+              "ours": 798730.0,
+              "theirs": 798730.0,
+              "theirs_raw": 798730,
+              "scale": 1.0,
+              "ratio": 1.0,
+              "note": "",
+              "status": "match"
+            },
+            {
+              "field": "quote.amount",
+              "ours": 844421824.0,
+              "theirs": 844420000.0,
+              "theirs_raw": 844420000.0,
+              "scale": 1.0,
+              "ratio": 1.000002,
+              "note": "",
+              "status": "match"
+            },
+            {
+              "field": "pre_close_vs_prev_close",
+              "ours": 10.72,
+              "theirs": 10.72,
+              "theirs_raw": 10.72,
+              "scale": 1.0,
+              "ratio": 1.0,
+              "note": "",
+              "status": "match"
+            }
+          ]
+        },
+        "yfinance": {
+          "status": "unverifiable",
+          "reason": "外部源无返回"
+        }
+      }
+    },
+    "sz000001": {
+      "ours": {
+        "date": "20261127",
+        "open": 12.45,
+        "high": 12.47,
+        "low": 12.13,
+        "close": 12.23,
+        "vol": 212240768.0,
+        "amount": 2605535232.0,
+        "pre_close": 12.45,
+        "prev_close": 12.45,
+        "quote": {
+          "price": 12.23,
+          "pre_close": 12.45,
+          "open": 12.45,
+          "high": 12.47,
+          "low": 12.13,
+          "vol": 2122407.0,
+          "amount": 2605535232.0
+        }
+      },
+      "sources": {
+        "pywestockdata": {
+          "status": "ok",
+          "checks": [
+            {
+              "field": "day.open",
+              "ours": 12.45,
+              "theirs": 12.45,
+              "theirs_raw": 12.45,
+              "scale": 1.0,
+              "ratio": 1.0,
+              "note": "",
+              "status": "match"
+            },
+            {
+              "field": "day.high",
+              "ours": 12.47,
+              "theirs": 12.47,
+              "theirs_raw": 12.47,
+              "scale": 1.0,
+              "ratio": 1.0,
+              "note": "",
+              "status": "match"
+            },
+            {
+              "field": "day.low",
+              "ours": 12.13,
+              "theirs": 12.13,
+              "theirs_raw": 12.13,
+              "scale": 1.0,
+              "ratio": 1.0,
+              "note": "",
+              "status": "match"
+            },
+            {
+              "field": "day.close",
+              "ours": 12.23,
+              "theirs": 12.23,
+              "theirs_raw": 12.23,
+              "scale": 1.0,
+              "ratio": 1.0,
+              "note": "",
+              "status": "match"
+            },
+            {
+              "field": "day.vol",
+              "ours": 212240768.0,
+              "theirs": 212240800.0,
+              "theirs_raw": 2122408.0,
+              "scale": 100.0,
+              "ratio": 1.0,
+              "note": "腾讯日线手→我方股",
+              "status": "match"
+            },
+            {
+              "field": "quote.price",
+              "ours": 12.23,
+              "theirs": 12.23,
+              "theirs_raw": 12.23,
+              "scale": 1.0,
+              "ratio": 1.0,
+              "note": "",
+              "status": "match"
+            },
+            {
+              "field": "quote.pre_close",
+              "ours": 12.45,
+              "theirs": 12.45,
+              "theirs_raw": 12.45,
+              "scale": 1.0,
+              "ratio": 1.0,
+              "note": "",
+              "status": "match"
+            },
+            {
+              "field": "quote.open",
+              "ours": 12.45,
+              "theirs": 12.45,
+              "theirs_raw": 12.45,
+              "scale": 1.0,
+              "ratio": 1.0,
+              "note": "",
+              "status": "match"
+            },
+            {
+              "field": "quote.high",
+              "ours": 12.47,
+              "theirs": 12.47,
+              "theirs_raw": 12.47,
+              "scale": 1.0,
+              "ratio": 1.0,
+              "note": "",
+              "status": "match"
+            },
+            {
+              "field": "quote.low",
+              "ours": 12.13,
+              "theirs": 12.13,
+              "theirs_raw": 12.13,
+              "scale": 1.0,
+              "ratio": 1.0,
+              "note": "",
+              "status": "match"
+            },
+            {
+              "field": "quote.vol",
+              "ours": 2122407.0,
+              "theirs": 2122408.0,
+              "theirs_raw": 2122408,
+              "scale": 1.0,
+              "ratio": 1.0,
+              "note": "",
+              "status": "match"
+            },
+            {
+              "field": "quote.amount",
+              "ours": 2605535232.0,
+              "theirs": 2605540000.0,
+              "theirs_raw": 2605540000.0,
+              "scale": 1.0,
+              "ratio": 0.999998,
+              "note": "",
+              "status": "match"
+            },
+            {
+              "field": "pre_close_vs_prev_close",
+              "ours": 12.45,
+              "theirs": 12.45,
+              "theirs_raw": 12.45,
+              "scale": 1.0,
+              "ratio": 1.0,
+              "note": "",
+              "status": "match"
+            }
+          ]
+        },
+        "yfinance": {
+          "status": "unverifiable",
+          "reason": "外部源无返回"
+        }
+      }
+    }
+  },
+  "diffs": [],
+  "summary": {
+    "symbols": 2,
+    "unexplained_diffs": 0,
+    "unverifiable": 2
+  }
+}

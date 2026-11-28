@@ -1,6 +1,8 @@
 # 接口总览
 
-对外唯一入口是 **`TdxData`** 类，所有方法都可直接 `await`，返回标准库 `dataclass` 组成的 `list`。
+两个入口：**`TdxData`** 聚合层（所有方法都可直接 `await`，返回标准库 `dataclass` 组成的 `list`；
+或 DataFrame / Arrow）与 **`pytdxdata.raw.TdxSession`** 基础协议层（41 Cmd 1:1 直通、无缓存无重试，
+见 [基础协议层 raw](raw.md)）。
 
 **v0.6+** 推荐使用**统一接口**（一个数据类型 = 一个方法，跨市场自动选路）；
 旧的按通道/市场分裂的接口仍可调用，但会发出 `DeprecationWarning`，**1.0 移除**。

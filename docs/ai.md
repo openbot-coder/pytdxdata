@@ -6,7 +6,7 @@ pytdxdata 的枚举取值**完全没有直觉**（`KlinePeriod.DAY` 是 `4` 不�
 | 文件 | 面向 | 内容 |
 |---|---|---|
 | [`llms.txt`](https://openbot-coder.github.io/pytdxdata/llms.txt) | AI 爬虫 / 问答型模型 | 心智模型、能力分组、关键陷阱，自动随站点发布 |
-| [`SKILL.md`](https://github.com/openbot-coder/pytdxdata/blob/main/SKILL.md) | AI **编程**助手 | 必守约定、枚举取值表、可运行模板、任务→方法决策表、11 条陷阱 |
+| [`SKILL.md`](https://github.com/openbot-coder/pytdxdata/blob/main/SKILL.md) | AI **编程**助手 | 必守约定、枚举取值表、可运行模板、任务→方法决策表、21 条陷阱 |
 
 `llms.txt` 解决「这个库能干什么」，`SKILL.md` 解决「代码该怎么写对」。
 
@@ -29,8 +29,8 @@ curl -o ~/.workbuddy/skills/pytdxdata/SKILL.md \
   而不是 `(market, code)` 元组；默认返回 `list[dataclass]`（要 DataFrame 得用 `TdxData(df="polars")` 显式声明后端）
 - **枚举取值表** —— `Market` / `KlinePeriod` / `Adjust` / `ExMarket` 的准确取值
 - **可运行模板** —— K 线、复权、报价、逐笔、分时、批量，全部是能直接跑的代码
-- **「想做什么 → 用哪个方法」决策表** —— 18 个常见需求的直接映射
-- **11 条真实陷阱** —— 每条都注明后果和正确做法（如 `sh000001` 是上证指数、`sz000001` 才是平安银行）
+- **「想做什么 → 用哪个方法」决策表** —— 21 个常见需求的直接映射
+- **21 条真实陷阱** —— 每条都注明后果和正确做法（如 `sh000001` 是上证指数、`sz000001` 才是平安银行）
 
 ## 为什么值得让 AI 读
 

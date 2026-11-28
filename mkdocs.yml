@@ -45,12 +45,15 @@ nav:
   - 首页: index.md
   - 快速开始:
       - 安装与配置: getting-started.md
+      - 从 0.7.x 迁移: migration-1.0.md
+      - 版本支持策略: support-policy.md
       - 场景示例: cookbook.md
   - 命令行工具: cli.md
   - DataFrame 输出: dataframe.md
   - API 参考:
       - 接口总览: api/index.md
       - TdxData 方法: api/tdxdata.md
+      - 基础协议层 raw: api/raw.md
       - 枚举速查: api/enums.md
       - 数据模型: api/models.md
       - 技术指标: api/indicator.md
@@ -61,6 +64,9 @@ nav:
       - 协议与命令: internals/protocol.md
       - 通道与数据源: internals/routing.md
       - 连接池与缓存: internals/cache-pool.md
+      - 字段字典与对账: internals/fields-reconcile.md
+      - 逐字段核对清单: internals/FIELD-CHECKLIST.md
+      - 逐字段核对结果: internals/FIELD-CHECK-RESULTS.md
   - AI 助手接入: ai.md
   - 其他:
       - 常见问题: faq.md

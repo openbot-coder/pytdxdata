@@ -1,0 +1,106 @@
+[
+ {
+  "market": 1,
+  "board_code": "880216",
+  "board_name": "上海板块",
+  "close": 1588.22,
+  "pre_close": 1565.31,
+  "symbol": ""
+ },
+ {
+  "market": 1,
+  "board_code": "880609",
+  "board_name": "跨境支付CIPS",
+  "close": 1207.7,
+  "pre_close": 1155.67,
+  "symbol": ""
+ },
+ {
+  "market": 1,
+  "board_code": "880679",
+  "board_name": "周期股",
+  "close": 1042.89,
+  "pre_close": 1039.74,
+  "symbol": ""
+ },
+ {
+  "market": 1,
+  "board_code": "880721",
+  "board_name": "北上重仓",
+  "close": 1015.66,
+  "pre_close": 1023.33,
+  "symbol": ""
+ },
+ {
+  "market": 1,
+  "board_code": "880805",
+  "board_name": "保险重仓",
+  "close": 2489.48,
+  "pre_close": 2513.42,
+  "symbol": ""
+ },
+ {
+  "market": 1,
+  "board_code": "880814",
+  "board_name": "拟增持",
+  "close": 2287.6,
+  "pre_close": 2247.12,
+  "symbol": ""
+ },
+ {
+  "market": 1,
+  "board_code": "880821",
+  "board_name": "大盘股",
+  "close": 1934.8,
+  "pre_close": 1944.01,
+  "symbol": ""
+ },
+ {
+  "market": 1,
+  "board_code": "880826",
+  "board_name": "低市盈率",
+  "close": 2988.35,
+  "pre_close": 3025.34,
+  "symbol": ""
+ },
+ {
+  "market": 1,
+  "board_code": "880829",
+  "board_name": "低市净率",
+  "close": 3423.44,
+  "pre_close": 3462.51,
+  "symbol": ""
+ },
+ {
+  "market": 1,
+  "board_code": "880846",
+  "board_name": "破净资产",
+  "close": 10154.31,
+  "pre_close": 10280.09,
+  "symbol": ""
+ },
+ {
+  "market": 1,
+  "board_code": "880883",
+  "board_name": "MSCI成份",
+  "close": 1643.53,
+  "pre_close": 1645.34,
+  "symbol": ""
+ },
+ {
+  "market": 1,
+  "board_code": "881386",
+  "board_name": "全国性银行",
+  "close": 2149.58,
+  "pre_close": 2188.51,
+  "symbol": ""
+ },
+ {
+  "market": 1,
+  "board_code": "881388",
+  "board_name": "股份制银行",
+  "close": 1270.52,
+  "pre_close": 1298.64,
+  "symbol": ""
+ }
+]

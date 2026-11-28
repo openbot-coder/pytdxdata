@@ -1,11 +1,11 @@
 ---
 name: pytdxdata
-description: 用 pytdxdata 拉取通达信行情数据——A股(沪/深/北)、港股、美股、期货、期权的 K线 / 报价 / 逐笔 / 分时 / 板块 / 除权 / 财报文件。触发词：通达信数据、tdx 行情、A股日线下载、分钟K线、批量拉K线、板块成分股、行业分类、港股美股行情、pytdx、easy-tdx、pytdxdata。
+description: 用 pytdxdata 拉取通达信行情数据——A股(沪/深/北)、港股、美股、期货、期权的 K线 / 报价 / 逐笔 / 分时 / 板块 / 除权 / 财报文件。触发词：通达信数据、tdx 行情、A股日线下载、分钟K线、批量拉K线、板块成分股、行业分类、港股美股行情、pytdx、easy-tdx、pytdxdata、1.0 迁移、parquet 落盘、wheel 安装、Rust 扩展。
 ---
 
 # pytdxdata 使用技能
 
-`pytdxdata` 是通达信公开行情服务器的纯 asyncio 客户端：动态连接池 + 双层 TTL 缓存 + 多连接并发分页，**零运行时依赖**。
+`pytdxdata` 是通达信公开行情服务器的纯 asyncio 客户端：动态连接池 + 双层 TTL 缓存 + 多连接并发分页，**零 Python 三方依赖**（Rust 核心随 wheel 提供）。
 本技能让你一次写对——重点是那三条一眼看不出来的约定，以及一张必须背下来的枚举表。
 
 > 需要精确签名时查 <https://openbot-coder.github.io/pytdxdata/api/tdxdata/>（由 docstring 实时生成，不可能过期）。
@@ -46,6 +46,19 @@ bars = await td.get_bars(["hk00700", "usAAPL", "cffex:IFL0"], KlinePeriod.DAY, c
 from dataclasses import asdict
 import pandas as pd
 df = pd.DataFrame([asdict(b) for b in bars])
+```
+
+## 两个入口：聚合层 / 基础协议层
+
+- `import pytdxdata` → `TdxData`：缓存 / 复权 / 批量 / 按日期倒推 / `to_arrow()` / `to_parquet()`。
+- `import pytdxdata.raw` → `TdxSession`：41 个 Cmd 1:1 直通，**无缓存、无重试、无聚合**，参数用协议原生 `(market: int, code: str)`，不认 `sz000001`。排障「服务器到底回了什么」时用它绕过上层逻辑：
+
+```python
+import pytdxdata.raw as raw
+from pytdxdata import KlinePeriod
+
+async with await raw.TdxSession.connect() as s:
+    bars = await s.get_security_bars(1, "600000", KlinePeriod.DAY, 0, 100)
 ```
 
 ## 安装
@@ -191,6 +204,21 @@ await td.get_bars("cffex:IFL0", KlinePeriod.DAY, count=700)   # 期货合约
 - **小数位表不用手动管，但可以手动刷**。`start()` 会检查当日缓存并后台同步一次（`SecurityInfo.decimal_point` 权威值）；要强制刷新用 `await td.sync_decimal_points()`，看同步状态用 `await td.decimal_point_status()`。`PYPYTDX_DATA_DISABLE_DECIMAL_SYNC=1` 可关闭后台同步。
 - 板块文件（`block_*.dat`）/ 行业（`tdxhy.cfg`）/ 财报（`gpcw*.zip`）是**服务器上的静态文件**，解析后是普通 dataclass，**落 JSON 后完全脱网可用**——适合做离线快照。
 
+## 1.0 的 Rust 核心与 parquet
+
+- wheel 内置 `pytdxdata._core`（PyO3，abi3-py311 一份覆盖 Python 3.11+）。协议编解码与
+  parquet 写出**可以**走 Rust；与纯 Python 实现经 45 个黄金样本逐字段交叉验证。
+- **默认查询路径仍是 Python**：连接池、缓存、重试、复权、日期倒推全在 Python。别因为「带 Rust」
+  就假设 `get_bars` 变快了。
+- `await td.to_parquet(rows, "out.parquet")`：**报价列表走 Rust 类型化路径，不需要 pyarrow**；
+  其余模型（K线/逐笔/财务…）暂走 pyarrow。schema metadata 带 `tdx.schema.version` 与字段字典。
+- `await td.to_arrow(data)` 仍需 `pyarrow`（可选 extra，核心包不含）。
+- 源码安装未编译时 `pytdxdata._native.HAS_NATIVE is False`，功能回退、不报错；
+  补编译 `uv tool run maturin develop --release`。
+- **0.7.x 已冻结**（只修 bug、不加特性）。回退：`pip install pytdxdata==0.7.4`。
+  升级与唯一语义变化见
+  [迁移指南](https://openbot-coder.github.io/pytdxdata/migration-1.0/)。
+
 ## DataFrame 输出（v0.7+）
 
 表格型方法可以直出 DataFrame，**唯一开关是构造参数 `df`**，不要在调用处传 `df=True`（没有这个参数）：
@@ -202,7 +230,7 @@ async with TdxData(df="polars") as td:      # 或 df="pandas"
 
 | 事项 | 说明 |
 |---|---|
-| 安装 | `pip install "pytdxdata[polars]"` / `[pandas]` / `[dataframe]`；核心包仍零依赖 |
+| 安装 | `pip install "pytdxdata[polars]"` / `[pandas]` / `[dataframe]`；核心包仍零 Python 三方依赖 |
 | `df=None`（默认） | 行为与 0.6.x 完全一致，返回 `list[dataclass]` |
 | 报错 | `df` 取值非法 → `ValueError`；包没装 → `FrameBackendError`（启动即失败，不拖到第一次查询） |
 | 时间列 | `year/month/day/hour/minute` **被 `datetime` 替换**，另带 `trading_date`；`XdxrRecord` 给 `date` |
@@ -235,6 +263,9 @@ async with TdxData(df="polars") as td:      # 或 df="pandas"
 | 用港股主板的 `amount / vol` 当均价 | 差 **100 倍** | 港股主板/基金的 `vol` 单位是**手（=100 股）**，要 `amount/vol/100`；港股创业板/美股才是股 |
 | 依赖实时性做信号 | 数据是 15 分钟前的 | 换券商实时源 |
 | 手动改包内 `servers.json` / 写死 IP | 容器只读、升级被覆盖、快节点捞不回来 | 日常靠内置的**当日测速缓存**自动选路；要强制指定就用 `PYPYTDX_DATA_{STANDARD,MAC,EX}_HOSTS` 环境变量 |
+| 源码安装后 `_native.HAS_NATIVE` 为 `False` | parquet 报价路径回退 pyarrow（未装则报 `FrameBackendError`） | `uv tool run maturin develop --release` 补编译；或改用官方 wheel |
+| 以为 `get_bars` 换了 Rust 就变快 | 查询路径仍是 Python（池/缓存/重试都在 Python） | 只有**报价 parquet 落盘**与协议编解码显式走 Rust |
+| 用 `get_market_stat()` 的计数值比对 0.7.x 结果 | 0.7.x 的家数被多乘了 10 | 1.0 是协议原值（5382 / 181 / 5581 / 426），旧值是 bug |
 
 ## 深入参考
 

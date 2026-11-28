@@ -144,6 +144,27 @@
     服务器文件类的解析方法（板块 / 行业 / 财报）尤其适合做「快照落盘」——
     解析后就是普通 dataclass，落 JSON 后**完全脱网可用**。见 [场景示例](cookbook.md#offline-block-snapshot)。
 
+## 1.0 升级与安装
+
+??? question "1.0 和 0.7.x 有什么区别？需要改代码吗？"
+    公开方法名、参数、返回语义**全部保留**，`df=None` 仍返回 `list[dataclass]`。
+    唯一语义变化是 `get_market_stat()` 的家数不再多乘 10（0.7.x 是 bug）。
+    新增：`pytdxdata.raw` 基础协议层、`to_arrow()` / `to_parquet()`、机器可读字段字典。
+    见 [迁移指南](migration-1.0.md)。
+
+??? question "装的时候要 Rust 吗？"
+    **官方 wheel 用户不需要**（wheel 已内置 Rust `_core`，abi3 一份覆盖 Python 3.11+）。
+    只有从源码构建才需要 Rust stable + MSVC（Windows）/ clang（macOS/Linux），
+    然后 `uv tool run maturin develop --release`。
+
+??? question "`to_parquet()` 还需要 pyarrow 吗？"
+    **报价列表不需要**（走 Rust 类型化路径）；K 线 / 逐笔 / 财务等其余模型暂走 pyarrow。
+    `to_arrow()` 仍需 pyarrow。pyarrow 不在核心依赖里，要装 `pip install pyarrow`。
+
+??? question "0.7.x 还会修吗？"
+    会，但**只修 bug、不加特性**，见 [版本支持策略](support-policy.md)。
+    严重数据错误会双线修复。需要回退：`pip install pytdxdata==0.7.4`。
+
 ## 开发与测试
 
 ??? question "本机 `uv run pytest` 报 trampoline 错误？"

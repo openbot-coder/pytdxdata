@@ -31,3 +31,13 @@ _git_backup_*.bundle
 
 # MkDocs 构建产物
 site/
+
+# Rust 构建产物
+rust/target/
+
+# 本地 maturin develop 产物（正式 wheel 由 CI 从 Rust 源码编译，不入库）
+*.pyd
+*.so
+
+# 运行日志（核对/回归脚本可复现，日志本身不入库）
+*.log

@@ -91,26 +91,36 @@ git push origin feat/xxx
 
 1. 改 `pyproject.toml` + `src/pytdxdata/__init__.py` 的版本号
 2. **`uv lock`** —— 同步 `uv.lock`，否则 CI 的 `uv sync --locked` 会失败
-3. 提交并 push 到 `main`
-4. 打标签并推送：
+3. 更新 `CHANGELOG.md`（1.0 起为单一来源，`docs/changelog.md` 用 snippet 引入）
+4. 提交并 push 到 `main`
+5. 打标签并推送：
    ```bash
-   git tag v0.6.0
-   git push origin v0.6.0
+   git tag v1.0.0
+   git push origin v1.0.0
    ```
 
-推 tag 会自动触发 GitHub Actions：**test → build（含版本号一致性校验）→ OIDC 免密钥发布到 PyPI**。
-不需要本地 token，也不需要 `twine`。
+推 tag 自动触发 GitHub Actions：
+
+| 阶段 | 内容 |
+|---|---|
+| `test` | `uv sync --locked` + `pytest`（含 Rust 编译） |
+| `build-sdist` | tag 与 pyproject 版本强校验 → sdist |
+| `build-wheels` | **6 平台目标**（Linux/macOS/Windows × x86_64+arm64）出 wheel，再按 Python 3.11/3.12/3.13 做安装冒烟 |
+| `publish` | 断言 7 个发行物（6 wheel + 1 sdist）→ twine check → OIDC 免密钥发布到 PyPI |
+
+不需要本地 token，也不需要 `twine`。发布前需在仓库 Settings → Environments 建 `pypi` 并配 Trusted Publisher
+（workflow 名必须就是 `release.yml`）。
 
 !!! warning "tag 已推送但发布失败时"
     同名 tag **不能直接重推**（push 无变化，workflow 不会触发）。先删再推：
 
     ```bash
-    git push --delete origin v0.6.0
-    git tag -d v0.6.0 && git tag v0.6.0
-    git push origin v0.6.0
+    git push --delete origin v1.0.0
+    git tag -d v1.0.0 && git tag v1.0.0
+    git push origin v1.0.0
     ```
 
-    或直接手动触发：`gh workflow run release.yml --ref v0.6.0`
+    或直接手动触发：`gh workflow run release.yml --ref v1.0.0`
 
 文档站由 `.github/workflows/docs.yml` 在 push `main` 时自动部署到
 <https://openbot-coder.github.io/pytdxdata/>。

@@ -2,11 +2,34 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [未发布]
+## [1.0.0] - 2026-11-27
 
 ### 功能
 
+- **1.0.0 架构重构：Rust 核心 + PyO3 wheel**。官方 wheel 内置 `_core` 扩展（abi3-py311 一份覆盖 3.11+）：
+  41 Cmd 协议编解码与报价 parquet 写出可走 Rust，与纯 Python 实现经 45 个黄金样本交叉验证；
+  连接池 / 缓存 / 重试 / 复权等业务语义仍在 Python，全部 0.7.x 公开方法保留。
+  报价 `to_parquet()` 不再需要 pyarrow（其余模型暂仍走 pyarrow）。零 Python 三方依赖。
+- **双入口**：`pytdxdata.TdxData`（聚合层）与 `pytdxdata.raw.TdxSession`（41 Cmd 直通）。
+- **字段字典单一真源**：142 字段 + 11 条约定，Rust 编译期嵌入同一 JSON，
+  parquet metadata 与 Python 侧同形；新增 `to_arrow()` / `to_parquet()`。
+- **逐字段核对体系**：111 接口 / 934 项清单 + 执行器，黄金回放 / 外部源 / 内部自洽
+  三类证据逐项勾选，结果见 `docs/internals/FIELD-CHECK-RESULTS.md`。
 - **扩展市场报价补盘口（bid/ask）**（#20）：`get_quotes()` 对期货/期权类扩展市场标的逐个经 0x23FA 取盘口，`SecurityQuote.bid`/`.ask` 不再恒为空。期权为完整五档，国内/美股期货多为买一/卖一；股票/指数类无盘口（不发请求）。盘口按价>0 过滤有效档位。
+- **缓存编排下沉 Rust（M5）**：有 `_core` 扩展时缓存后端自动切换为 `NativeCache`——查内存/磁盘、single-flight 去重、回源、写缓存的全部决策在 Rust 完成，Python 只提供 fetcher 协程与 pickle 编解码回调；无扩展的源码安装自动回退纯 Python 实现，接口与行为不变。磁盘缓存 schema v3 与纯 Python 实现**双向互认**（切换后端不重建、不丢缓存）。基准：5200 条报价对象路径命中 3.78ms、bytes 路径命中 0.17ms（冷 0.46ms，2.6×）。
+- **聚合接口补缓存**：`get_file`（1 天）、`get_boards` / `get_auction` / `get_capital_flow` / `get_board_of` / `get_unusual` / `get_server_info`（60s）、`get_f10`（1 天）、`get_board_members` / `get_index_members`（5s，报价语义）此前每次调用都全量回源，现按参数维度缓存（fields/count/section 等全部进键，不同参数不串味）。
+- **3 个串行逐 symbol 接口改并发**：`get_auction` / `get_capital_flow` / `get_board_of` 原为 `for` 循环逐只请求，改为 `asyncio.gather` 并发回源（连接池自然背压），并按 symbol 粒度缓存——多标的调用中已缓存的标的不再回源。
+
+### 修复
+
+- **single-flight 锁条目在异常/取消路径泄漏（M5）**：Rust `tdx-cache` 旧实现在 `fetch().await?` 出错提前返回时跳过锁表清理，锁条目永久残留（慢泄漏）；future 被取消同样漏清。改为 RAII 守卫（`EntryCleanup`），错误/取消/正常三条路径统一清理，并补回归测试。同步把磁盘 rusqlite I/O 移入 `spawn_blocking`，接入 asyncio 后不阻塞事件循环。
+- **`get_market_stat()` 家数虚高 10×**（逐字段对账发现）：880005「涨跌家数」的 `price`/`open`/`low`/`high` 与 880006「停板家数」的 `price`/`open` 本身就是家数，协议原值直接取整即可；旧实现误按价格标度再乘 10，导致 `up_count`/`down_count`/`flat_count`/`total_count`/`limit_up_count` 全部虚高一个数量级。实测盘后快照与 ftshare `stock_market(ChinaStock)` 分布已逐字段一致（5382 / 181 / 5581 / 426）。`flat_count` 与 ftshare 的剩余差额是「当日无成交家数」口径差异（TDX 恒等式：总数 = 涨 + 跌 + 平 + 当日无成交），不是解析错误。
+
+### 兼容性
+
+- 0.7.x 公开方法名、参数、返回语义全部保留；`df=None` 仍返回 `list[dataclass]`。
+- 唯一语义变化为上面的计数 bug 修复；详见 [迁移指南](https://openbot-coder.github.io/pytdxdata/migration-1.0/)。
+- 0.7.x 线自 1.0.0 起冻结，只修 bug、不加特性，见 [版本支持策略](https://openbot-coder.github.io/pytdxdata/support-policy/)。
 
 ## [0.7.2] - 2026-10-30
 

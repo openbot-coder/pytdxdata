@@ -6,7 +6,7 @@
 
 ```mermaid
 flowchart TD
-    A["api.py — TdxData<br/>唯一对外入口，28 个统一方法 + 33 个废弃别名"] --> B["router.py<br/>按命令选通道"]
+    A["api.py — TdxData<br/>唯一对外入口，70 个公开方法（含 33 废弃别名）"] --> B["router.py<br/>按命令选通道"]
     B --> C["pool/ — 动态连接池<br/>标准池 / MAC 池 / EX 池"]
     B --> D["scheduler/ — 并发分页调度<br/>Paginator"]
     C --> E["protocol/ — 协议层<br/>帧 / 变长整数 / 价格 / 日期 / 命令"]
@@ -41,13 +41,14 @@ src/pytdxdata/
 │   ├── health.py       #   健康分与选路
 │   └── probe_cache.py  #   当日全量测速 + 用户级缓存（后台、无感）
 ├── scheduler/
-│   └── paginator.py    # 并发分页调度（3 连接并行）
+│   └── paginator.py    # 并发分页调度（多连接并行）
 ├── cache/
 │   ├── key.py          #   缓存键规范化
 │   ├── ttl.py          #   TTL 分级策略
 │   ├── memory.py       #   内存 LRU
 │   ├── disk.py         #   磁盘 SQLite（WAL）
-│   └── manager.py      #   两级协同 + single-flight
+│   ├── manager.py      #   两级协同 + single-flight（纯 Python 回退）
+│   └── native_adapter.py  # Rust NativeCache 适配器（有 _core 扩展时的默认后端）
 ├── models/             # dataclass + 枚举（单文件，无子模块）
 └── codec/              # 缓存载荷序列化 + 服务器文件解析
     ├── payload.py      #   缓存载荷 pickle + zlib
@@ -92,13 +93,16 @@ sequenceDiagram
 
 - **缓存查在选路之前**——命中就完全不走网络，所以重复请求是 0.016s 量级
 - **single-flight 在缓存层**——同一个键的并发请求会合并成一次回源，其余等待结果
+- **编排决策在 Rust**——装有 `_core` 扩展时，「查→single-flight→回源→写」整段由
+  `NativeCache` 一次调用完成（`native_adapter.py` 只做键搬运与 pickle 回调桥接）；
+  源码安装无扩展时回退 `cache/manager.py` 纯 Python 实现，语义同形
 - **分页与选路分离**——`scheduler` 只管拆分与拼接，不知道通道差异；`pool` 只管给连接
 
 ## 三个设计约束
 
 | 约束 | 原因 |
 |---|---|
-| **零运行时依赖** | 用 `socket` / `zlib` / `struct` / `sqlite3` / `asyncio` 全部搞定，避免依赖地狱和版本冲突 |
+| **零 Python 三方依赖** | 用 `socket` / `zlib` / `struct` / `sqlite3` / `asyncio` 全部搞定，避免依赖地狱和版本冲突；wheel 内置 Rust `_core`（parquet 写出 / 协议编解码可走 Rust），不是 Python 依赖 |
 | **返回 `list[dataclass]`** | 不让调用方被 pandas 绑架；需要 DataFrame 自己转一行 |
 | **API 向后兼容** | 一个数据类型收敛为一个跨市场统一方法；旧方法名保留为 deprecated 别名（1.0 移除），老代码在兼容窗口内仍可用 |
 

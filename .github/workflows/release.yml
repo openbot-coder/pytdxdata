@@ -1,8 +1,8 @@
 name: Release
 
 # 触发方式：
-#   1) 推送 v* 标签（如 v0.4.0）→ 测试 → 构建 → 发布到 PyPI
-#   2) 手动 workflow_dispatch → 只跑测试 + 构建，不发布（除非从 tag 上触发）
+#   1) 推送 v* 标签（如 v1.0.0）→ 测试 → 多平台 wheel + sdist → 发布到 PyPI
+#   2) 手动 workflow_dispatch → 只跑测试 + 构建，不发布
 #
 # PyPI Trusted Publisher 配置（项目 → Manage → Publishing）需填写：
 #   Owner            : openbot-coder
@@ -31,6 +31,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
       - name: Install uv
         uses: astral-sh/setup-uv@v10.1.0
         with:
@@ -42,20 +45,23 @@ jobs:
       - name: Run tests
         run: uv run pytest -q
 
-  build:
-    name: Build distributions
+  build-sdist:
+    name: Build sdist
     needs: test
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
       - name: Install uv
         uses: astral-sh/setup-uv@v10.1.0
         with:
           python-version: "3.13"
 
-      # 防止「标签叫 v0.5.0、pyproject 里还是 0.4.0」这种低级事故
+      # 防止「标签叫 v1.0.0、pyproject 里还是 0.7.4」这种低级事故
       - name: Verify tag matches package version
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
@@ -69,22 +75,25 @@ jobs:
             exit 1
           fi
 
-      - name: Build sdist and wheel
-        run: uv build
+      - name: Build sdist
+        run: uv build --sdist
 
-      - name: Check distribution metadata
-        run: uvx twine check dist/*
-
-      - name: Upload distributions
+      - name: Upload sdist
         uses: actions/upload-artifact@v7
         with:
-          name: dist
-          path: dist/
+          name: sdist
+          path: dist/*.tar.gz
           if-no-files-found: error
+
+  # 复用 wheels.yml 的同一份矩阵；PR 与 Release 出的包完全同构
+  build-wheels:
+    name: Build wheels
+    needs: test
+    uses: ./.github/workflows/wheels.yml
 
   publish:
     name: Publish to PyPI
-    needs: build
+    needs: [test, build-sdist, build-wheels]
     # 只在 v* 标签上发布；手动 dispatch 到分支时只跑测试与构建
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
@@ -95,11 +104,31 @@ jobs:
       # Trusted Publishing 必需：允许向 PyPI 换取 OIDC 短期令牌（无需任何 token 密钥）
       id-token: write
     steps:
-      - name: Retrieve distributions
+      - name: Download wheels
         uses: actions/download-artifact@v8
         with:
-          name: dist
+          pattern: wheels-*
+          merge-multiple: true
           path: dist/
+
+      - name: Download sdist
+        uses: actions/download-artifact@v8
+        with:
+          name: sdist
+          path: dist/
+
+      - name: Expect 7 distributions (6 wheels + 1 sdist)
+        run: |
+          set -euo pipefail
+          count=$(find dist -maxdepth 1 \( -name '*.whl' -o -name '*.tar.gz' \) | wc -l)
+          echo "distributions: ${count}"
+          test "${count}" -eq 7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.1.0
+
+      - name: Check distribution metadata
+        run: uvx twine check dist/*
 
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1

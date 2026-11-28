@@ -51,6 +51,24 @@ def test_ttl_today_transaction():
     assert ttl_for("transaction") == 60.0
 
 
+def test_ttl_aggregation_categories():
+    """聚合接口类目 TTL：与 rust/tdx-cache/src/ttl.rs 的同名测试同表（交叉断言）。"""
+    cases = {
+        "file": 86400.0,
+        "board_members": 5.0,
+        "index_members": 5.0,
+        "f10": 86400.0,
+        "server_info": 60.0,  # 含「当日/上一交易日」，跨日必须失效
+        "boards": 60.0,
+        "auction": 60.0,
+        "flow": 60.0,
+        "board_of": 60.0,
+        "unusual": 60.0,
+    }
+    for cat, want in cases.items():
+        assert ttl_for(cat) == want, f"TTL 分级与 Rust 不一致: {cat}"
+
+
 # ---------- MemoryCache ----------
 
 def test_memory_ttl_expiry():
@@ -79,12 +97,31 @@ def test_memory_permanent():
 
 # ---------- CacheManager + single-flight ----------
 
+def _make_mgr(disk_path: Path | None, *, native: bool):
+    """构造指定后端的缓存管理器（接口同为 get_or_fetch/get/invalidate）。"""
+    if native:
+        from pytdxdata.cache.native_adapter import NativeCacheAdapter
+        return NativeCacheAdapter(disk_path)
+    disk = DiskCache(disk_path) if disk_path is not None else None
+    return CacheManager(MemoryCache(), disk=disk)
+
+
+# 后端矩阵：纯 Python 实现 + Rust NativeCache（编排下沉后的双实现同规约）。
+_BACKENDS = ["python"]
+try:
+    from pytdxdata import _native as _n
+    if _n.HAS_NATIVE:
+        _BACKENDS.append("native")
+except ImportError:  # pragma: no cover
+    pass
+backend_params = pytest.mark.parametrize("native", _BACKENDS)
+
+
 @pytest.mark.asyncio
-async def test_manager_double_layer():
+@backend_params
+async def test_manager_double_layer(native: bool):
     tmp = Path(tempfile.mkdtemp()) / "cache.db"
-    mem = MemoryCache()
-    disk = DiskCache(tmp)
-    mgr = CacheManager(mem, disk)
+    mgr = _make_mgr(tmp, native=native)
     await mgr.start()
 
     key = CacheKey("kline", 1, "600000", "DAY", 0, 800)
@@ -100,8 +137,8 @@ async def test_manager_double_layer():
     assert v1 == v2 == b"payload"
     assert fetch_count == 1  # 第二次命中缓存
 
-    # 磁盘持久：新管理器读同一磁盘库
-    mgr2 = CacheManager(MemoryCache(), DiskCache(tmp))
+    # 磁盘持久：新管理器读同一磁盘库（跨实例）
+    mgr2 = _make_mgr(tmp, native=native)
     await mgr2.start()
     v3 = await mgr2.get(key)
     assert v3 == b"payload"
@@ -110,9 +147,9 @@ async def test_manager_double_layer():
 
 
 @pytest.mark.asyncio
-async def test_manager_single_flight():
-    mem = MemoryCache()
-    mgr = CacheManager(mem, None)
+@backend_params
+async def test_manager_single_flight(native: bool):
+    mgr = _make_mgr(None, native=native)
     key = CacheKey("quote", extra="0:000001")
     fetch_count = 0
 
@@ -132,13 +169,59 @@ async def test_manager_single_flight():
 
 
 @pytest.mark.asyncio
-async def test_manager_invalidate():
-    mem = MemoryCache()
-    mgr = CacheManager(mem, None)
+@backend_params
+async def test_manager_invalidate(native: bool):
+    mgr = _make_mgr(None, native=native)
     key = CacheKey("kline", 1, "600000", "DAY", 0, 800)
     await mgr.set(key, b"data")
     assert await mgr.get(key) == b"data"
     n = await mgr.invalidate("kline", market=1, code="600000")
     assert n >= 1
     assert await mgr.get(key) is None
+    await mgr.close()
+
+
+@pytest.mark.asyncio
+@backend_params
+async def test_manager_obj_path(native: bool):
+    """对象路径：回源直返对象，命中走 unpack 还原。"""
+    import pickle
+
+    mgr = _make_mgr(None, native=native)
+    key = CacheKey("list")
+    fetch_count = 0
+
+    async def fetcher():
+        nonlocal fetch_count
+        fetch_count += 1
+        return {"rows": [1, 2]}
+
+    o1 = await mgr.get_or_fetch_obj(
+        key, fetcher, pack=pickle.dumps, unpack=pickle.loads,
+    )
+    o2 = await mgr.get_or_fetch_obj(
+        key, fetcher, pack=pickle.dumps, unpack=pickle.loads,
+    )
+    assert o1 == o2 == {"rows": [1, 2]}
+    assert fetch_count == 1
+    await mgr.close()
+
+
+@pytest.mark.asyncio
+@backend_params
+async def test_manager_fetch_error_recovers(native: bool):
+    """回源异常后锁条目已清理：同 key 重试可成功。"""
+    mgr = _make_mgr(None, native=native)
+    key = CacheKey("kline", 1, "600000", "DAY", 0, 800)
+
+    async def bad():
+        raise ValueError("boom")
+
+    with pytest.raises(ValueError, match="boom"):
+        await mgr.get_or_fetch(key, bad)
+
+    async def ok():
+        return b"ok"
+
+    assert await mgr.get_or_fetch(key, ok) == b"ok"
     await mgr.close()

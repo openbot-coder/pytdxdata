@@ -1,6 +1,9 @@
 # pytdxdata 对外接口清单
 
-> 以 `src/pytdxdata` 源码为准整理（v0.7.2）。分四类：Python API / 数据模型 / 辅助模块 / CLI。
+> 以 `src/pytdxdata` 源码为准整理（**1.0.0**）。分四类：Python API / 数据模型 / 辅助模块 / CLI。
+>
+> 1.0 起另有 **`pytdxdata.raw`** 基础协议层（41 Cmd 1:1 直通），见 [raw 接口](api/raw.md)；
+> 报价 parquet 落盘走内置 Rust `_core`（无需 pyarrow）。
 >
 > 方法与代码的一致性由 `scripts/check_docs.py` 在 CI 中校验。
 
@@ -38,6 +41,8 @@ from pytdxdata import (
 |------|------|
 | `async start()` | 启动（服务器探测 + 预建连接 + 缓存） |
 | `async close()` | 关闭全部池与缓存 |
+| `async to_arrow(data, *, model=None)` | 把表格型返回值转成 Arrow Table（需 `pyarrow`），字段口径与 `df=` 一致 |
+| `async to_parquet(data, path, *, model=None)` | 直接写 parquet 文件并返回 `Path`；字段 metadata 与 Rust `tdx-format` 同源 |
 | `async with TdxData() as td:` | 上下文管理器，自动 start/close |
 
 ### 2.1 统一接口（v0.6+ 推荐）{#unified}
@@ -186,7 +191,7 @@ from pytdxdata import (
 | `get_goods_transaction(market, code, *, ymd=0, start=0, count=1800)` | `list[dict]` | 扩展市场逐笔（港股 0x23FC/0x2406） |
 | `get_goods_transaction_all(market, code, ymd=0)` | `list[dict]` | 港股全量逐笔（自动翻页，≤50页/9万条） |
 
-**合计：`TdxData` 公开异步方法 63 个** = 28 个统一接口 + 33 个 deprecated 别名 + `start`/`close`
+**合计：`TdxData` 公开异步方法 70 个**（全部 `async`）= 统一接口 + 33 个 deprecated 别名 + `start`/`close` + `to_arrow`/`to_parquet`
 （另有 `_execute_standard` / `_execute_mac` / `_execute_ex` 等内部执行方法）。
 
 ## 三、数据模型（`pytdxdata.models`）

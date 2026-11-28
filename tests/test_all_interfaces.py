@@ -445,7 +445,7 @@ async def test_market(td):
                  "get_kline_offset"):
         _use(name)
     stat = await td.get_market_stat()
-    assert stat.up_count == 100  # price 10.0 * 10
+    assert stat.up_count == 10  # 880005.price=10.0，家数不做标度换算
     un = await td.get_unusual("sh")
     assert isinstance(un, list) and un
     info = await td.get_server_info()
@@ -698,6 +698,40 @@ async def test_aliases_goods(td):
         assert isinstance(await td.get_goods_tick_chart(31, "00700"), list)
         assert isinstance(await td.get_goods_transaction(31, "00700"), list)
         assert isinstance(await td.get_goods_transaction_all(31, "00700"), list)
+
+
+async def test_arrow_parquet_exports(td, tmp_path):
+    """1.0 新增的 Arrow/parquet 出口（pyarrow 未装则验证清晰报错）。"""
+    for name in ("to_arrow", "to_parquet"):
+        _use(name)
+    bars = await td.get_bars(["sz000001"], __import__("pytdxdata").KlinePeriod.DAY, count=3)
+    try:
+        import pyarrow  # noqa: F401
+    except ImportError:
+        with pytest.raises(ImportError, match="pyarrow"):
+            await td.to_arrow(bars)
+    else:
+        table = await td.to_arrow(bars)
+        assert table.num_rows == len(bars)
+        out = await td.to_parquet(bars, tmp_path / "bars.parquet")
+        assert out.exists() and out.stat().st_size > 0
+
+
+async def test_arrow_parquet_exports(td, tmp_path):
+    """1.0 新增的 Arrow/parquet 出口（pyarrow 未装则验证清晰报错）。"""
+    for name in ("to_arrow", "to_parquet"):
+        _use(name)
+    bars = await td.get_bars(["sz000001"], __import__("pytdxdata").KlinePeriod.DAY, count=3)
+    try:
+        import pyarrow  # noqa: F401
+    except ImportError:
+        with pytest.raises(ImportError, match="pyarrow"):
+            await td.to_arrow(bars)
+    else:
+        table = await td.to_arrow(bars)
+        assert table.num_rows == len(bars)
+        out = await td.to_parquet(bars, tmp_path / "bars.parquet")
+        assert out.exists() and out.stat().st_size > 0
 
 
 # --------------------------------------------------------------------------- #

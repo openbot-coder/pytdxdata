@@ -1,0 +1,669 @@
+{
+  "recorded_at": "2026-11-27 12:33:52",
+  "count": 45,
+  "ok": 45,
+  "samples": [
+    {
+      "name": "std_kline_stock",
+      "cmd": "GetSecurityBarsCmd",
+      "channel": "std",
+      "args": {
+        "market": 1,
+        "code": "600000",
+        "category": 4,
+        "start": 0,
+        "count": 8
+      },
+      "host": "103.251.85.94",
+      "body_len": 150,
+      "req_len": 38,
+      "ok": true
+    },
+    {
+      "name": "std_kline_index",
+      "cmd": "GetIndexBarsCmd",
+      "channel": "std",
+      "args": {
+        "market": 1,
+        "code": "000001",
+        "category": 4,
+        "start": 0,
+        "count": 8
+      },
+      "host": "103.251.85.94",
+      "body_len": 217,
+      "req_len": 38,
+      "ok": true
+    },
+    {
+      "name": "std_kline_minute",
+      "cmd": "GetSecurityBarsCmd",
+      "channel": "std",
+      "args": {
+        "market": 1,
+        "code": "600000",
+        "category": 7,
+        "start": 0,
+        "count": 8
+      },
+      "host": "103.251.85.94",
+      "body_len": 132,
+      "req_len": 38,
+      "ok": true
+    },
+    {
+      "name": "std_quotes",
+      "cmd": "GetSecurityQuotesCmd",
+      "channel": "std",
+      "args": {
+        "stocks": [
+          [
+            1,
+            "600000"
+          ],
+          [
+            0,
+            "000001"
+          ],
+          [
+            1,
+            "510050"
+          ],
+          [
+            1,
+            "113050"
+          ],
+          [
+            1,
+            "000001"
+          ]
+        ]
+      },
+      "host": "103.251.85.94",
+      "body_len": 401,
+      "req_len": 57,
+      "ok": true
+    },
+    {
+      "name": "std_quotes_sz399",
+      "cmd": "GetSecurityQuotesCmd",
+      "channel": "std",
+      "args": {
+        "stocks": [
+          [
+            0,
+            "399001"
+          ],
+          [
+            0,
+            "159919"
+          ]
+        ]
+      },
+      "host": "103.251.85.94",
+      "body_len": 178,
+      "req_len": 36,
+      "ok": true
+    },
+    {
+      "name": "std_tick_today",
+      "cmd": "GetTransactionDataCmd",
+      "channel": "std",
+      "args": {
+        "market": 1,
+        "code": "600000",
+        "start": 0,
+        "count": 20
+      },
+      "host": "103.251.85.94",
+      "body_len": 153,
+      "req_len": 24,
+      "ok": true
+    },
+    {
+      "name": "std_tick_hist",
+      "cmd": "GetHistoryTransactionDataCmd",
+      "channel": "std",
+      "args": {
+        "market": 1,
+        "code": "600000",
+        "date": 20261126,
+        "start": 0,
+        "count": 20
+      },
+      "host": "103.251.85.94",
+      "body_len": 129,
+      "req_len": 28,
+      "ok": true
+    },
+    {
+      "name": "std_minute",
+      "cmd": "GetHistoryMinuteTimeDataCmd",
+      "channel": "std",
+      "args": {
+        "market": 1,
+        "code": "600000",
+        "date": 20261126
+      },
+      "host": "103.251.85.94",
+      "body_len": 972,
+      "req_len": 23,
+      "ok": true
+    },
+    {
+      "name": "std_count",
+      "cmd": "GetSecurityCountCmd",
+      "channel": "std",
+      "args": {
+        "market": 1
+      },
+      "host": "103.251.85.94",
+      "body_len": 2,
+      "req_len": 18,
+      "ok": true
+    },
+    {
+      "name": "std_list",
+      "cmd": "GetSecurityListCmd",
+      "channel": "std",
+      "args": {
+        "market": 1,
+        "start": 0
+      },
+      "host": "103.251.85.94",
+      "body_len": 29002,
+      "req_len": 16,
+      "ok": true
+    },
+    {
+      "name": "std_finance",
+      "cmd": "GetFinanceInfoCmd",
+      "channel": "std",
+      "args": {
+        "market": 1,
+        "code": "600000"
+      },
+      "host": "103.251.85.94",
+      "body_len": 145,
+      "req_len": 21,
+      "ok": true
+    },
+    {
+      "name": "std_xdxr",
+      "cmd": "GetXdxrInfoCmd",
+      "channel": "std",
+      "args": {
+        "market": 1,
+        "code": "600000"
+      },
+      "host": "103.251.85.94",
+      "body_len": 2563,
+      "req_len": 21,
+      "ok": true
+    },
+    {
+      "name": "std_f10_category",
+      "cmd": "GetCompanyInfoCategoryCmd",
+      "channel": "std",
+      "args": {
+        "market": 1,
+        "code": "600000"
+      },
+      "host": "103.251.85.94",
+      "body_len": 2434,
+      "req_len": 24,
+      "ok": true
+    },
+    {
+      "name": "std_f10_content",
+      "cmd": "GetCompanyInfoContentCmd",
+      "channel": "std",
+      "args": {
+        "market": 1,
+        "code": "600000",
+        "filename": "600000.txt",
+        "offset": 0,
+        "length": 2000
+      },
+      "host": "103.251.85.94",
+      "body_len": 2013,
+      "req_len": 114,
+      "ok": true
+    },
+    {
+      "name": "std_block_meta",
+      "cmd": "GetBlockInfoMetaCmd",
+      "channel": "std",
+      "args": {
+        "filename": "block_gn.dat"
+      },
+      "host": "103.251.85.94",
+      "body_len": 38,
+      "req_len": 52,
+      "ok": true
+    },
+    {
+      "name": "std_block_data",
+      "cmd": "GetBlockInfoCmd",
+      "channel": "std",
+      "args": {
+        "filename": "block_gn.dat",
+        "start": 0,
+        "length": 500
+      },
+      "host": "103.251.85.94",
+      "body_len": 504,
+      "req_len": 120,
+      "ok": true
+    },
+    {
+      "name": "std_report_file",
+      "cmd": "GetReportFileCmd",
+      "channel": "std",
+      "args": {
+        "filename": "tdxfin/gpcw.txt",
+        "start": 0,
+        "length": 1000
+      },
+      "host": "103.251.85.94",
+      "body_len": 1004,
+      "req_len": 120,
+      "ok": true
+    },
+    {
+      "name": "mac_kline",
+      "cmd": "MacKlineCmd",
+      "channel": "mac",
+      "args": {
+        "market": 1,
+        "code": "600000",
+        "period": 4,
+        "adjust": 0,
+        "start": 0,
+        "count": 8,
+        "times": 1
+      },
+      "host": "121.37.207.165",
+      "body_len": 441,
+      "req_len": 58,
+      "ok": true
+    },
+    {
+      "name": "mac_kline_min",
+      "cmd": "MacKlineCmd",
+      "channel": "mac",
+      "args": {
+        "market": 1,
+        "code": "600000",
+        "period": 7,
+        "adjust": 0,
+        "start": 0,
+        "count": 8,
+        "times": 1
+      },
+      "host": "121.37.207.165",
+      "body_len": 441,
+      "req_len": 58,
+      "ok": true
+    },
+    {
+      "name": "mac_tick_hist",
+      "cmd": "MacTransactionCmd",
+      "channel": "mac",
+      "args": {
+        "market": 1,
+        "code": "600000",
+        "ymd": 20261126,
+        "start": 0,
+        "count": 20
+      },
+      "host": "121.37.207.165",
+      "body_len": 399,
+      "req_len": 56,
+      "ok": true
+    },
+    {
+      "name": "mac_tickchart",
+      "cmd": "MacTickChartCmd",
+      "channel": "mac",
+      "args": {
+        "market": 1,
+        "code": "600000",
+        "date": 20261126
+      },
+      "host": "121.37.207.165",
+      "body_len": 4475,
+      "req_len": 50,
+      "ok": true
+    },
+    {
+      "name": "mac_board_list",
+      "cmd": "MacBoardListCmd",
+      "channel": "mac",
+      "args": {
+        "board_type": 1,
+        "start": 0,
+        "page_size": 5
+      },
+      "host": "121.37.207.165",
+      "body_len": 804,
+      "req_len": 30,
+      "ok": true
+    },
+    {
+      "name": "mac_board_members",
+      "cmd": "MacBoardMembersQuotesCmd",
+      "channel": "mac",
+      "args": {
+        "board_code": 21363,
+        "sort_type": 0,
+        "start": 0,
+        "page_size": 5
+      },
+      "host": "121.37.207.165",
+      "body_len": 526,
+      "req_len": 55,
+      "ok": true
+    },
+    {
+      "name": "mac_belong",
+      "cmd": "MacBelongBoardCmd",
+      "channel": "mac",
+      "args": {
+        "market": 1,
+        "code": "600000"
+      },
+      "host": "121.37.207.165",
+      "body_len": 840,
+      "req_len": 59,
+      "ok": true
+    },
+    {
+      "name": "mac_auction",
+      "cmd": "MacAuctionCmd",
+      "channel": "mac",
+      "args": {
+        "market": 1,
+        "code": "600000",
+        "start": 0,
+        "count": 10
+      },
+      "host": "121.37.207.165",
+      "body_len": 196,
+      "req_len": 54,
+      "ok": true
+    },
+    {
+      "name": "mac_unusual",
+      "cmd": "MacUnusualCmd",
+      "channel": "mac",
+      "args": {
+        "market": 1,
+        "start": 0,
+        "count": 5
+      },
+      "host": "121.37.207.165",
+      "body_len": 207,
+      "req_len": 34,
+      "ok": true
+    },
+    {
+      "name": "mac_symbol_info",
+      "cmd": "MacSymbolInfoCmd",
+      "channel": "mac",
+      "args": {
+        "market": 1,
+        "code": "600000"
+      },
+      "host": "121.37.207.165",
+      "body_len": 216,
+      "req_len": 52,
+      "ok": true
+    },
+    {
+      "name": "mac_server_info",
+      "cmd": "MacServerInfoCmd",
+      "channel": "mac",
+      "args": {},
+      "host": "121.37.207.165",
+      "body_len": 203,
+      "req_len": 80,
+      "ok": true
+    },
+    {
+      "name": "mac_kline_offset",
+      "cmd": "MacKlineOffsetCmd",
+      "channel": "mac",
+      "args": {
+        "offset": 0,
+        "count": 100
+      },
+      "host": "121.37.207.165",
+      "body_len": 8,
+      "req_len": 25,
+      "ok": true
+    },
+    {
+      "name": "mac_capital_flow",
+      "cmd": "MacCapitalFlowCmd",
+      "channel": "mac",
+      "args": {
+        "market": 1,
+        "code": "600000"
+      },
+      "host": "121.37.207.165",
+      "body_len": 183,
+      "req_len": 59,
+      "ok": true
+    },
+    {
+      "name": "mac_symbol_quotes",
+      "cmd": "MacSymbolQuotesCmd",
+      "channel": "mac",
+      "args": {
+        "stocks": [
+          [
+            1,
+            "600000"
+          ],
+          [
+            0,
+            "000001"
+          ]
+        ]
+      },
+      "host": "121.37.207.165",
+      "body_len": 226,
+      "req_len": 82,
+      "ok": true
+    },
+    {
+      "name": "mac_file_list",
+      "cmd": "MacFileListCmd",
+      "channel": "mac",
+      "args": {
+        "filename": "tdxhy.cfg"
+      },
+      "host": "121.37.207.165",
+      "body_len": 42,
+      "req_len": 116,
+      "ok": true
+    },
+    {
+      "name": "mac_file_download",
+      "cmd": "MacFileDownloadCmd",
+      "channel": "mac",
+      "args": {
+        "filename": "tdxhy.cfg",
+        "index": 0,
+        "offset": 0,
+        "size": 200
+      },
+      "host": "121.37.207.165",
+      "body_len": 9,
+      "req_len": 124,
+      "ok": true
+    },
+    {
+      "name": "ex_setup",
+      "cmd": "ExSetupCmd",
+      "channel": "ex_setup",
+      "args": {},
+      "host": "116.205.135.205",
+      "body_len": 299,
+      "req_len": 92,
+      "ok": true
+    },
+    {
+      "name": "ex_markets",
+      "cmd": "GetMarketsCmd",
+      "channel": "ex",
+      "args": {},
+      "host": "116.205.135.205",
+      "body_len": 3266,
+      "req_len": 12,
+      "ok": true
+    },
+    {
+      "name": "ex_bars_hk",
+      "cmd": "GetExInstrumentBarsCmd",
+      "channel": "ex",
+      "args": {
+        "market": 31,
+        "code": "00700",
+        "category": 4,
+        "start": 0,
+        "count": 8
+      },
+      "host": "116.205.135.205",
+      "body_len": 276,
+      "req_len": 32,
+      "ok": true
+    },
+    {
+      "name": "ex_bars_min_hk",
+      "cmd": "GetExInstrumentBarsCmd",
+      "channel": "ex",
+      "args": {
+        "market": 31,
+        "code": "00700",
+        "category": 7,
+        "start": 0,
+        "count": 8
+      },
+      "host": "116.205.135.205",
+      "body_len": 276,
+      "req_len": 32,
+      "ok": true
+    },
+    {
+      "name": "ex_quote_hk",
+      "cmd": "GetExInstrumentQuoteCmd",
+      "channel": "ex",
+      "args": {
+        "market": 31,
+        "code": "00700"
+      },
+      "host": "116.205.135.205",
+      "body_len": 300,
+      "req_len": 22,
+      "ok": true
+    },
+    {
+      "name": "ex_instruments",
+      "cmd": "GetExInstrumentInfoCmd",
+      "channel": "ex",
+      "args": {
+        "market": 31,
+        "start": 0,
+        "count": 20
+      },
+      "host": "116.205.135.205",
+      "body_len": 1286,
+      "req_len": 18,
+      "ok": true
+    },
+    {
+      "name": "ex_instrument_count",
+      "cmd": "GetExInstrumentCountCmd",
+      "channel": "ex",
+      "args": {},
+      "host": "116.205.135.205",
+      "body_len": 31,
+      "req_len": 12,
+      "ok": true
+    },
+    {
+      "name": "ex_tick_today",
+      "cmd": "GetExTransactionDataCmd",
+      "channel": "ex",
+      "args": {
+        "market": 31,
+        "code": "00700",
+        "start": 0,
+        "count": 20
+      },
+      "host": "116.205.135.205",
+      "body_len": 336,
+      "req_len": 28,
+      "ok": true
+    },
+    {
+      "name": "ex_tick_hist",
+      "cmd": "GetExHistoryTransactionDataCmd",
+      "channel": "ex",
+      "args": {
+        "ymd": 20261126,
+        "market": 31,
+        "code": "00700",
+        "start": 0,
+        "count": 20
+      },
+      "host": "116.205.135.205",
+      "body_len": 336,
+      "req_len": 32,
+      "ok": true
+    },
+    {
+      "name": "ex_tickchart",
+      "cmd": "SymbolTickChartCmd",
+      "channel": "ex",
+      "args": {
+        "market": 31,
+        "code": "00700",
+        "ymd": 20261126
+      },
+      "host": "116.205.135.205",
+      "body_len": 6095,
+      "req_len": 50,
+      "ok": true
+    },
+    {
+      "name": "mac_goods",
+      "cmd": "MacGoodsListCmd",
+      "channel": "ex",
+      "args": {
+        "market": 30,
+        "start": 0,
+        "count": 5
+      },
+      "host": "116.205.135.205",
+      "body_len": 2,
+      "req_len": 22,
+      "ok": true
+    },
+    {
+      "name": "mac_chart_sampling",
+      "cmd": "MacChartSamplingCmd",
+      "channel": "ex",
+      "args": {
+        "market": 31,
+        "code": "00700"
+      },
+      "host": "116.205.135.205",
+      "body_len": 198,
+      "req_len": 49,
+      "ok": true
+    }
+  ]
+}

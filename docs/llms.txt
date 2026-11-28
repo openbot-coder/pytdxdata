@@ -1,6 +1,6 @@
 # pytdxdata
 
-> 通达信(TongDaXin)行情数据客户端：动态连接池 + 双层 TTL 缓存 + 3 连接并发分页。纯 asyncio，零运行时依赖，覆盖 A股(沪/深/北)/港股/美股/期货/期权。
+> 通达信(TongDaXin)行情数据客户端：动态连接池 + 双层 TTL 缓存 + 多连接并发分页。纯 asyncio，零 Python 三方依赖（wheel 内置 Rust `pytdxdata._core`），覆盖 A股(沪/深/北)/港股/美股/期货/期权。当前版本 **1.0.0**（0.7.x 已冻结）。
 
 pytdxdata 是一个 Python 库，从通达信**公开**行情服务器直接读取行情与服务器文件，无需账号。
 面向量化研究与历史数据落库场景（数据为 15 分钟延时，不适合实时交易）。
@@ -26,8 +26,9 @@ asyncio.run(main())
 
 ## 心智模型（AI 必读）
 
-1. **入口只有一个类**：`TdxData`。所有数据获取都是它的公开异步方法（v0.6 起为 **28 个统一方法**，
-   另有 33 个 deprecated 别名与 `start()` / `close()` 生命周期方法），必须在 `async with` 内使用。
+0. **两个入口**：`TdxData` 聚合层（缓存/复权/批量/Arrow 导出）；`pytdxdata.raw.TdxSession` 基础协议层（41 Cmd 1:1 直通、无缓存无重试，传协议原生 `market:int, code:str`）。
+1. **入口只有一个类**：`TdxData`。所有数据获取都是它的公开异步方法（**70 个公开异步方法**，
+   含 33 个 deprecated 别名与 `to_arrow` / `to_parquet`），必须在 `async with` 内使用。
 2. **标的用字符串**，形如 `sz000001` / `sh600000` / `hk00700` / `usAAPL` / `cffex:IFL0`。
    同一个 6 位代码在不同市场含义不同：`sh000001` 是上证指数，`sz000001` 是平安银行；
    裸 6 位数字（如 `000001`）视为沪市指数。统一接口不再接受 `(market, code)` 元组。
@@ -36,7 +37,7 @@ asyncio.run(main())
    - `KlinePeriod`: MIN_5=0, MIN_15=1, MIN_30=2, MIN_60=3, **DAY=4**, WEEK=5, MONTH=6, **MIN_1=7**, MIN_3=8, YEAR=9, SEASON=10, YEAR_ALT=11
    - `Adjust`: NONE=0 / QFQ=1(前复权) / HFQ=2(后复权)；**默认 NONE**，很多券商软件默认前复权，对比数据前先对齐
    - `ExMarket`: 港股主板 HK_MAIN_BOARD=31 / 美股 US_STOCK=74 / 中金所 CFFEX_FUTURES=47 / 沪股票期权 SH_STOCK_OPTION=8 等，共 46 个成员
-4. **返回 `list[dataclass]`**，不是 DataFrame。需要 pandas 自行转换（见 cookbook）。包本身无任何运行时依赖。
+4. **返回 `list[dataclass]`**，不是 DataFrame。需要 pandas 自行转换（见 cookbook）。核心包 `dependencies` 为空（零 Python 三方依赖）。
 5. **实例要复用**：连接池与缓存都挂在 `TdxData` 实例上。长驻进程（Web 服务）应只创建一个实例，
    不要每请求新建，否则等于每请求重建连接池且缓存全部失效。
 
@@ -69,6 +70,21 @@ asyncio.run(main())
 > 旧的分通道/市场方法（`get_kline` / `get_transactions` / `get_goods_*` 等共 33 个）保留为
 > deprecated 别名，1.0 移除；完整对照见[接口重构审查](https://openbot-coder.github.io/pytdxdata/refactor-audit/)与 CHANGELOG。
 
+## 1.0 的 Rust 核心与 parquet（AI 必读）
+
+- wheel 内置 **`pytdxdata._core`**（PyO3，abi3-py311 一份覆盖 3.11+）。协议编解码与 parquet 写出
+  可走 Rust；与纯 Python 实现经 **45 个黄金样本**逐字段交叉验证，两者输出必须一致。
+- **默认查询路径仍是 Python**（连接池 / 缓存 / 重试 / 复权全在 Python），不要假设换了实现就变快。
+- `to_parquet()`：**报价列表走 Rust 类型化路径，不需要 pyarrow**；其余模型暂走 pyarrow。
+  schema 带 `tdx.schema.version` 与 `tdx.fields`（字段字典）metadata。
+- `to_arrow()` 仍需 `pyarrow`（可选，核心包不含）。
+- 扩展缺失（源码安装未编译）时 `_native.HAS_NATIVE=False`，功能回退，不报错。
+- **0.7.x 已冻结**：只修 bug、不加特性。升级见
+  [迁移指南](https://openbot-coder.github.io/pytdxdata/migration-1.0/)，
+  回退 `pip install pytdxdata==0.7.4`。
+- 逐字段核对结果（含已知口径差异，如 `flat_count`）见
+  [FIELD-CHECK-RESULTS](https://openbot-coder.github.io/pytdxdata/internals/FIELD-CHECK-RESULTS/)。
+
 ## DataFrame 输出（v0.7+）
 
 表格型接口可以直出 pandas / polars DataFrame，开关只有构造参数 `df`：
@@ -80,7 +96,7 @@ async with TdxData(df="polars") as td:      # 或 df="pandas"；df=None（默认
     df = await td.get_bars("sh600000", count=240)
 ```
 
-- 需先装 extra：`pip install "pytdxdata[polars]"` / `[pandas]` / `[dataframe]`。**核心包仍零依赖**。
+- 需先装 extra：`pip install "pytdxdata[polars]"` / `[pandas]` / `[dataframe]`。**核心包仍零 Python 三方依赖**。
 - `df=None` 时行为与 0.6.x 完全一致（装饰器直接透传，零开销）；`df` 非法抛 `ValueError`，包没装抛 `FrameBackendError`（带安装命令）。
 - 列口径：**时间列替换**拆开的 `year/month/day/hour/minute` → `datetime`（+ `trading_date`）；`bid`/`ask` 五档展开成 10 列；`fields` 字典 JSON 化成字符串列（空字典给 `None`）；`TdxBlock.codes` 保持列表。
 - `get_indicators` → bars + 指标合并成一张表；`get_index_trade_stats(_multi)` → `minutes` 展开并补 `index`/`date` 常量列；`get_kline_batch`/`get_minute_batch` → 各标的纵向拼接成一张表。
@@ -147,6 +163,10 @@ tdx financial gpcw20260331.zip --limit 5
 - [协议与命令](https://openbot-coder.github.io/pytdxdata/internals/protocol/)
 - [通道与数据源](https://openbot-coder.github.io/pytdxdata/internals/routing/)
 - [连接池与缓存](https://openbot-coder.github.io/pytdxdata/internals/cache-pool/)
+- [从 0.7.x 迁移](https://openbot-coder.github.io/pytdxdata/migration-1.0/)
+- [版本支持策略](https://openbot-coder.github.io/pytdxdata/support-policy/)
+- [基础协议层 raw](https://openbot-coder.github.io/pytdxdata/api/raw/)
+- [逐字段核对清单](https://openbot-coder.github.io/pytdxdata/internals/FIELD-CHECKLIST/)
 - [常见问题](https://openbot-coder.github.io/pytdxdata/faq/)
 
 ## 可选

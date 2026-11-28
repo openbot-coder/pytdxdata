@@ -2,7 +2,7 @@
 
 全部数据模型位于 `pytdxdata.models`，统一为 `@dataclass(slots=True)`。
 
-默认（`df=None`）所有接口返回这些 dataclass —— **零依赖 + 零转换开销**。
+默认（`df=None`）所有接口返回这些 dataclass —— **零 Python 三方依赖 + 零转换开销**。
 不想要 dataclass 就直接开 DataFrame 出口，不用自己 `asdict` 再建表：
 
 ```python

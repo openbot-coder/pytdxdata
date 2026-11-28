@@ -1,0 +1,11 @@
+[workspace]
+resolver = "2"
+members = ["tdx-proto", "tdx-net", "tdx-cache", "tdx-format", "tdx-core", "tdxd-bench"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+anyhow = "1"
