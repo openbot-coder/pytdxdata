@@ -1,0 +1,105 @@
+name: Wheels
+
+# 编译 wheel 矩阵。abi3-py311 让一个 wheel 覆盖 3.11+，
+# 因此按「平台×架构」出包，再按 Python 版本做安装冒烟。
+# release.yml 通过 workflow_call 复用同一份矩阵，避免两处漂移。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "rust/**"
+      - "src/pytdxdata/fields/**"
+      - "pyproject.toml"
+      - ".github/workflows/wheels.yml"
+  pull_request:
+    paths:
+      - "rust/**"
+      - "src/pytdxdata/fields/**"
+      - "pyproject.toml"
+      - ".github/workflows/wheels.yml"
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wheels-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Wheel ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            manylinux: auto
+          - os: ubuntu-latest
+            target: aarch64-unknown-linux-gnu
+            manylinux: auto
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            manylinux: off
+          - os: windows-latest
+            target: aarch64-pc-windows-msvc
+            manylinux: off
+          - os: macos-13
+            target: x86_64-apple-darwin
+            manylinux: off
+          - os: macos-14
+            target: aarch64-apple-darwin
+            manylinux: off
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Build wheel
+        uses: PyO3/maturin-action@v1
+        with:
+          target: ${{ matrix.target }}
+          args: --release --out dist
+          manylinux: ${{ matrix.manylinux }}
+          sccache: "true"
+
+      - name: Upload wheel
+        uses: actions/upload-artifact@v7
+        with:
+          name: wheels-${{ matrix.target }}
+          path: dist/*.whl
+          if-no-files-found: error
+
+  smoke:
+    name: Install smoke (Python ${{ matrix.python-version }})
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - name: Download wheels
+        uses: actions/download-artifact@v8
+        with:
+          pattern: wheels-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/dist
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.1.0
+
+      - name: Create clean venv and install wheel
+        run: |
+          cd "${{ runner.temp }}"
+          uv venv .smoke --python ${{ matrix.python-version }}
+          uv pip install --python .smoke/bin/python --no-index --find-links dist pytdxdata
+
+      - name: Smoke test
+        working-directory: ${{ runner.temp }}
+        # 单行 -c：避免 heredoc 结束标记在 YAML block scalar 中的缩进问题
+        run: |
+          .smoke/bin/python -c "from pytdxdata._native import HAS_NATIVE, build_info, field_dictionary; from pytdxdata import TdxData; import pytdxdata.raw as raw; assert HAS_NATIVE, 'wheel 缺少 Rust _core 扩展'; assert len(field_dictionary()['fields']) >= 142; assert len(raw.COMMANDS) == 41; assert hasattr(TdxData, 'to_parquet') and hasattr(TdxData, 'to_arrow'); print(build_info())"
