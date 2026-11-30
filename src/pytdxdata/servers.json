@@ -1,6 +1,6 @@
 {
-  "version": "2026-10-16",
-  "note": "离线探针复测(2026-10-16 13:46): 可达=30/36, 入池fast_pool=10台",
+  "version": "2026-11-30",
+  "note": "离线探针复测(2026-11-30 09:27): 可达=29/36, 入池fast_pool=19台",
   "servers": [
     {
       "ip": "139.9.52.158",
@@ -10,16 +10,13 @@
         "mac"
       ],
       "handshake": null,
-      "status": "ok",
-      "latency": 0.172,
-      "checked_at": "2026-10-16 13:46:17",
+      "status": "fail",
+      "latency": null,
+      "checked_at": "2026-11-30 09:27:09",
       "source": "probe-2026-08-12",
-      "fast_pool": true,
-      "checked_date": "2026-10-16",
-      "_per_proto": {
-        "standard": 0.172,
-        "mac": 0.183
-      }
+      "fast_pool": false,
+      "checked_date": "2026-11-30",
+      "_per_proto": {}
     },
     {
       "ip": "103.251.85.94",
@@ -30,14 +27,14 @@
       ],
       "handshake": null,
       "status": "ok",
-      "latency": 0.298,
-      "checked_at": "2026-10-16 13:46:18",
+      "latency": 0.877,
+      "checked_at": "2026-11-30 09:27:07",
       "source": "probe-2026-08-12",
       "fast_pool": true,
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "standard": 0.316,
-        "mac": 0.298
+        "standard": 1.738,
+        "mac": 0.877
       }
     },
     {
@@ -48,13 +45,13 @@
       ],
       "handshake": null,
       "status": "ok",
-      "latency": 0.236,
-      "checked_at": "2026-10-16 13:46:23",
+      "latency": 0.307,
+      "checked_at": "2026-11-30 09:23:37",
       "source": "probe-2026-08-12",
       "fast_pool": true,
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "mac": 0.236
+        "mac": 0.307
       }
     },
     {
@@ -65,13 +62,13 @@
       ],
       "handshake": null,
       "status": "ok",
-      "latency": 0.213,
-      "checked_at": "2026-10-16 13:46:17",
+      "latency": 0.271,
+      "checked_at": "2026-11-30 09:23:37",
       "source": "probe-2026-08-12",
       "fast_pool": true,
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "mac": 0.213
+        "mac": 0.271
       }
     },
     {
@@ -84,15 +81,13 @@
       ],
       "handshake": "setup",
       "status": "ok",
-      "latency": 0.316,
-      "checked_at": "2026-10-16 13:46:13",
+      "latency": 0.224,
+      "checked_at": "2026-11-30 09:27:09",
       "source": "probe-2026-08-12",
-      "fast_pool": false,
-      "checked_date": "2026-10-16",
+      "fast_pool": true,
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "standard": 0.316,
-        "mac": 0.329,
-        "ex": 0.539
+        "ex": 0.224
       }
     },
     {
@@ -104,10 +99,10 @@
       "handshake": null,
       "status": "fail",
       "latency": null,
-      "checked_at": "2026-10-16 13:46:34",
+      "checked_at": "2026-11-30 09:27:05",
       "source": "probe-2026-08-12",
       "fast_pool": false,
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "_per_proto": {}
     },
     {
@@ -118,13 +113,13 @@
       ],
       "handshake": null,
       "status": "ok",
-      "latency": 0.682,
-      "checked_at": "2026-10-16 13:46:24",
+      "latency": 0.385,
+      "checked_at": "2026-11-30 09:23:37",
       "source": "probe-2026-08-12",
       "fast_pool": false,
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "mac": 0.682
+        "mac": 0.385
       }
     },
     {
@@ -136,10 +131,10 @@
       "handshake": null,
       "status": "fail",
       "latency": null,
-      "checked_at": "2026-10-16 13:46:34",
+      "checked_at": "2026-11-30 09:27:04",
       "source": "probe-2026-08-12",
       "fast_pool": false,
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "_per_proto": {}
     },
     {
@@ -150,13 +145,13 @@
       ],
       "handshake": null,
       "status": "ok",
-      "latency": 0.607,
-      "checked_at": "2026-10-16 13:46:23",
+      "latency": 0.366,
+      "checked_at": "2026-11-30 09:23:37",
       "source": "probe-2026-08-12",
       "fast_pool": false,
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "mac": 0.607
+        "mac": 0.366
       }
     },
     {
@@ -167,13 +162,13 @@
       ],
       "handshake": null,
       "status": "ok",
-      "latency": 1.264,
-      "checked_at": "2026-10-16 13:46:24",
+      "latency": 0.374,
+      "checked_at": "2026-11-30 09:23:37",
       "source": "probe-2026-08-12",
       "fast_pool": false,
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "mac": 1.264
+        "mac": 0.374
       }
     },
     {
@@ -185,10 +180,10 @@
       "handshake": null,
       "status": "fail",
       "latency": null,
-      "checked_at": "2026-10-16 13:46:34",
+      "checked_at": "2026-11-30 09:27:05",
       "source": "probe-2026-08-12",
       "fast_pool": false,
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "_per_proto": {}
     },
     {
@@ -200,10 +195,10 @@
       "handshake": null,
       "status": "fail",
       "latency": null,
-      "checked_at": "2026-10-16 13:46:34",
+      "checked_at": "2026-11-30 09:27:05",
       "source": "probe-2026-08-12",
       "fast_pool": false,
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "_per_proto": {}
     },
     {
@@ -214,13 +209,13 @@
       ],
       "handshake": null,
       "status": "ok",
-      "latency": 0.612,
-      "checked_at": "2026-10-16 13:46:23",
+      "latency": 0.372,
+      "checked_at": "2026-11-30 09:23:37",
       "source": "probe-2026-08-12",
       "fast_pool": false,
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "mac": 0.612
+        "mac": 0.372
       }
     },
     {
@@ -231,13 +226,13 @@
       ],
       "handshake": null,
       "status": "ok",
-      "latency": 0.613,
-      "checked_at": "2026-10-16 13:46:23",
+      "latency": 0.369,
+      "checked_at": "2026-11-30 09:23:37",
       "source": "probe-2026-08-12",
       "fast_pool": false,
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "mac": 0.613
+        "mac": 0.369
       }
     },
     {
@@ -248,13 +243,13 @@
       ],
       "handshake": null,
       "status": "ok",
-      "latency": 0.624,
-      "checked_at": "2026-10-16 13:46:23",
+      "latency": 0.363,
+      "checked_at": "2026-11-30 09:23:37",
       "source": "probe-2026-08-12",
       "fast_pool": false,
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "mac": 0.624
+        "mac": 0.363
       }
     },
     {
@@ -265,13 +260,13 @@
       ],
       "handshake": null,
       "status": "ok",
-      "latency": 0.592,
-      "checked_at": "2026-10-16 13:46:23",
+      "latency": 0.376,
+      "checked_at": "2026-11-30 09:23:37",
       "source": "probe-2026-08-12",
       "fast_pool": false,
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "mac": 0.592
+        "mac": 0.376
       }
     },
     {
@@ -282,13 +277,13 @@
       ],
       "handshake": null,
       "status": "ok",
-      "latency": 0.624,
-      "checked_at": "2026-10-16 13:46:23",
+      "latency": 0.365,
+      "checked_at": "2026-11-30 09:23:37",
       "source": "probe-2026-08-12",
       "fast_pool": false,
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "mac": 0.624
+        "mac": 0.365
       }
     },
     {
@@ -300,14 +295,13 @@
       ],
       "handshake": null,
       "status": "ok",
-      "latency": 0.306,
-      "checked_at": "2026-10-16 13:46:18",
+      "latency": 0.323,
+      "checked_at": "2026-11-30 09:27:05",
       "source": "probe-2026-08-12",
-      "fast_pool": false,
-      "checked_date": "2026-10-16",
+      "fast_pool": true,
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "standard": 0.352,
-        "mac": 0.306
+        "mac": 0.323
       }
     },
     {
@@ -319,10 +313,10 @@
       "handshake": null,
       "status": "fail",
       "latency": null,
-      "checked_at": "2026-10-16 13:46:18",
+      "checked_at": "2026-11-30 09:27:04",
       "source": "probe-2026-08-12",
       "fast_pool": false,
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "_per_proto": {}
     },
     {
@@ -334,14 +328,13 @@
       ],
       "handshake": null,
       "status": "ok",
-      "latency": 0.307,
-      "checked_at": "2026-10-16 13:46:18",
+      "latency": 0.35,
+      "checked_at": "2026-11-30 09:27:05",
       "source": "probe-2026-08-12",
-      "fast_pool": false,
-      "checked_date": "2026-10-16",
+      "fast_pool": true,
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "standard": 0.35,
-        "mac": 0.307
+        "mac": 0.35
       }
     },
     {
@@ -353,14 +346,13 @@
       ],
       "handshake": null,
       "status": "ok",
-      "latency": 0.395,
-      "checked_at": "2026-10-16 13:46:18",
+      "latency": 0.308,
+      "checked_at": "2026-11-30 09:27:05",
       "source": "probe-2026-08-12",
-      "fast_pool": false,
-      "checked_date": "2026-10-16",
+      "fast_pool": true,
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "standard": 0.395,
-        "mac": 0.675
+        "mac": 0.308
       }
     },
     {
@@ -372,14 +364,13 @@
       ],
       "handshake": null,
       "status": "ok",
-      "latency": 0.345,
-      "checked_at": "2026-10-16 13:46:18",
+      "latency": 0.395,
+      "checked_at": "2026-11-30 09:27:05",
       "source": "probe-2026-08-12",
-      "fast_pool": false,
-      "checked_date": "2026-10-16",
+      "fast_pool": true,
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "standard": 0.345,
-        "mac": 0.726
+        "mac": 0.395
       }
     },
     {
@@ -391,14 +382,13 @@
       ],
       "handshake": null,
       "status": "ok",
-      "latency": 0.326,
-      "checked_at": "2026-10-16 13:46:18",
+      "latency": 0.328,
+      "checked_at": "2026-11-30 09:27:05",
       "source": "probe-2026-08-12",
-      "fast_pool": false,
-      "checked_date": "2026-10-16",
+      "fast_pool": true,
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "standard": 0.326,
-        "mac": 0.743
+        "mac": 0.328
       }
     },
     {
@@ -410,14 +400,13 @@
       ],
       "handshake": null,
       "status": "ok",
-      "latency": 0.394,
-      "checked_at": "2026-10-16 13:46:18",
+      "latency": 0.323,
+      "checked_at": "2026-11-30 09:27:06",
       "source": "probe-2026-08-12",
-      "fast_pool": false,
-      "checked_date": "2026-10-16",
+      "fast_pool": true,
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "standard": 0.394,
-        "mac": 0.78
+        "mac": 0.323
       }
     },
     {
@@ -429,14 +418,13 @@
       ],
       "handshake": null,
       "status": "ok",
-      "latency": 0.327,
-      "checked_at": "2026-10-16 13:46:18",
+      "latency": 0.362,
+      "checked_at": "2026-11-30 09:27:05",
       "source": "probe-2026-08-12",
-      "fast_pool": false,
-      "checked_date": "2026-10-16",
+      "fast_pool": true,
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "standard": 0.327,
-        "mac": 0.328
+        "mac": 0.362
       }
     },
     {
@@ -448,14 +436,13 @@
       ],
       "handshake": null,
       "status": "ok",
-      "latency": 0.348,
-      "checked_at": "2026-10-16 13:46:18",
+      "latency": 0.3,
+      "checked_at": "2026-11-30 09:27:05",
       "source": "probe-2026-08-12",
-      "fast_pool": false,
-      "checked_date": "2026-10-16",
+      "fast_pool": true,
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "standard": 0.348,
-        "mac": 0.74
+        "mac": 0.3
       }
     },
     {
@@ -467,9 +454,9 @@
       "handshake": null,
       "status": "fail",
       "latency": null,
-      "checked_at": "2026-10-16 13:46:37",
+      "checked_at": "2026-11-30 09:27:09",
       "source": "probe-2026-08-12",
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "fast_pool": false,
       "_per_proto": {}
     },
@@ -481,13 +468,13 @@
       ],
       "handshake": null,
       "status": "ok",
-      "latency": 0.726,
-      "checked_at": "2026-10-16 13:46:18",
+      "latency": 0.293,
+      "checked_at": "2026-11-30 09:23:37",
       "source": "probe-2026-08-12",
-      "checked_date": "2026-10-16",
-      "fast_pool": false,
+      "checked_date": "2026-11-30",
+      "fast_pool": true,
       "_per_proto": {
-        "mac": 0.726
+        "mac": 0.293
       }
     },
     {
@@ -498,13 +485,13 @@
       ],
       "handshake": null,
       "status": "ok",
-      "latency": 0.624,
-      "checked_at": "2026-10-16 13:46:18",
+      "latency": 0.435,
+      "checked_at": "2026-11-30 09:23:37",
       "source": "probe-2026-08-12",
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "fast_pool": false,
       "_per_proto": {
-        "mac": 0.624
+        "mac": 0.435
       }
     },
     {
@@ -515,13 +502,13 @@
       ],
       "handshake": null,
       "status": "ok",
-      "latency": 0.56,
-      "checked_at": "2026-10-16 13:46:30",
+      "latency": 1.3,
+      "checked_at": "2026-11-30 09:23:38",
       "source": "probe-2026-08-12",
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "fast_pool": false,
       "_per_proto": {
-        "mac": 0.56
+        "mac": 1.3
       }
     },
     {
@@ -532,13 +519,13 @@
       ],
       "handshake": "login",
       "status": "ok",
-      "latency": 0.097,
-      "checked_at": "2026-10-16 13:46:21",
+      "latency": 0.224,
+      "checked_at": "2026-11-30 09:23:37",
       "source": "probe-2026-08-12",
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "fast_pool": true,
       "_per_proto": {
-        "ex": 0.097
+        "ex": 0.224
       }
     },
     {
@@ -549,13 +536,13 @@
       ],
       "handshake": "login",
       "status": "ok",
-      "latency": 0.097,
-      "checked_at": "2026-10-16 13:46:21",
+      "latency": 0.21,
+      "checked_at": "2026-11-30 09:23:37",
       "source": "probe-2026-08-12",
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "fast_pool": true,
       "_per_proto": {
-        "ex": 0.097
+        "ex": 0.21
       }
     },
     {
@@ -566,13 +553,13 @@
       ],
       "handshake": "setup",
       "status": "ok",
-      "latency": 0.103,
-      "checked_at": "2026-10-16 13:46:21",
+      "latency": 0.214,
+      "checked_at": "2026-11-30 09:23:37",
       "source": "probe-2026-08-12",
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "fast_pool": true,
       "_per_proto": {
-        "ex": 0.103
+        "ex": 0.214
       }
     },
     {
@@ -583,13 +570,13 @@
       ],
       "handshake": "login",
       "status": "ok",
-      "latency": 0.095,
-      "checked_at": "2026-10-16 13:46:21",
+      "latency": 0.209,
+      "checked_at": "2026-11-30 09:23:37",
       "source": "connect.cfg",
       "fast_pool": true,
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "ex": 0.095
+        "ex": 0.209
       }
     },
     {
@@ -600,13 +587,13 @@
       ],
       "handshake": "login",
       "status": "ok",
-      "latency": 0.101,
-      "checked_at": "2026-10-16 13:46:21",
+      "latency": 0.222,
+      "checked_at": "2026-11-30 09:23:37",
       "source": "connect.cfg",
       "fast_pool": true,
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "ex": 0.101
+        "ex": 0.222
       }
     },
     {
@@ -617,15 +604,15 @@
       ],
       "handshake": "login",
       "status": "ok",
-      "latency": 0.149,
-      "checked_at": "2026-10-16 13:46:22",
+      "latency": 0.319,
+      "checked_at": "2026-11-30 09:23:37",
       "source": "connect.cfg",
       "fast_pool": true,
-      "checked_date": "2026-10-16",
+      "checked_date": "2026-11-30",
       "_per_proto": {
-        "ex": 0.149
+        "ex": 0.319
       }
     }
   ],
-  "checked_date": "2026-10-16"
+  "checked_date": "2026-11-30"
 }
