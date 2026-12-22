@@ -394,7 +394,12 @@ class MacSymbolQuotesCmd(BaseCommand[list[MemberQuote]]):
     def _field_fmt(bit: int) -> str:
         if bit in (0x05, 0x08, 0x09, 0x0A, 0x0B, 0x13, 0x14, 0x15, 0x18, 0x19, 0x1A):
             return "<I"
-        if bit in (0x2E,):
+        # 0x122B 五档量字段（easy-tdx-plus bitmap 位表）：
+        #   0x5D/0x5E 买二/卖二量，0x86~0x8B 买三~五 / 卖三~五档量。
+        if bit in (0x5D, 0x5E, 0x86, 0x87, 0x88, 0x89, 0x8A, 0x8B):
+            return "<I"
+        # 0x8C 委差（有符号）。
+        if bit in (0x2E, 0x8C):
             return "<i"
         return "<f"
 

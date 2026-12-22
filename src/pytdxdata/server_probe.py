@@ -26,6 +26,7 @@ from pathlib import Path
 
 from .config import is_valid_host
 from .models import Adjust, KlinePeriod
+from .pool import connection as _conn_mod
 from .pool.connection import TdxConnection
 from .pool.ex_connection import ExTdxConnection
 from .protocol.commands.ex_proto import GetExInstrumentBarsCmd
@@ -40,6 +41,10 @@ FAST_POOL_MAX_LATENCY = 0.2
 
 ALL_PROTOCOLS = ("standard", "mac", "ex")
 
+# --probe-cmd3 诊断时并发探测会同时改写全局 SETUP_COMMANDS，
+# 用锁保证同一时刻只有一个带 CMD3 的连接（增量拼接才不会累加出多个 CMD3）。
+_CMD3_LOCK = asyncio.Lock()
+
 
 def load_servers() -> dict:
     if not SERVERS_FILE.exists():
@@ -51,7 +56,8 @@ def save_servers(cfg: dict) -> None:
     SERVERS_FILE.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-async def probe_standard(ip: str, timeout: float = 5.0) -> tuple[bool, float]:
+async def _probe_standard_once(ip: str, timeout: float) -> tuple[bool, float]:
+    """单次标准通道探测（不含握手 patch）。"""
     conn = TdxConnection(ip, 7709, timeout)
     t0 = time.monotonic()
     try:
@@ -62,6 +68,27 @@ async def probe_standard(ip: str, timeout: float = 5.0) -> tuple[bool, float]:
         return (False, time.monotonic() - t0)
     finally:
         await conn.close()
+
+
+async def probe_standard(
+    ip: str, timeout: float = 5.0, *, with_cmd3: bool = False
+) -> tuple[bool, float]:
+    """探测标准通道。with_cmd3=True 时临时恢复已废弃的 SETUP_CMD3 握手，
+
+    用于对照诊断：CMD3 会毒化 std 数据命令（见 reports/fix-plan-setup3.md），
+    正常运行永远=False；仅 --probe-cmd3 显式开启。带 CMD3 的探测全程持锁，
+    避免 gather 并发时多个连接同时改写全局握手字节。
+    """
+    if not with_cmd3:
+        return await _probe_standard_once(ip, timeout)
+    from .protocol.commands.setup import SETUP_CMD1, SETUP_CMD2, SETUP_CMD3
+    before = _conn_mod.SETUP_COMMANDS
+    try:
+        async with _CMD3_LOCK:
+            _conn_mod.SETUP_COMMANDS = (SETUP_CMD1, SETUP_CMD2, SETUP_CMD3)
+            return await _probe_standard_once(ip, timeout)
+    finally:
+        _conn_mod.SETUP_COMMANDS = before
 
 
 async def probe_mac(ip: str, timeout: float = 5.0) -> tuple[bool, float]:
@@ -99,7 +126,9 @@ async def probe_proto(proto: str, ip: str, handshake: str, timeout: float) -> tu
     return await probe_standard(ip, timeout)
 
 
-async def probe_one(server: dict, timeout: float, discover: bool = False) -> dict:
+async def probe_one(
+    server: dict, timeout: float, discover: bool = False, *, probe_cmd3: bool = False
+) -> dict:
     ip = server["ip"]
     declared = server.get("protocols", [])
     handshake = server.get("handshake") or "setup"
@@ -123,6 +152,12 @@ async def probe_one(server: dict, timeout: float, discover: bool = False) -> dic
         if ok:
             per[proto] = lat
 
+    # 对照诊断：标准通道额外跑一次带 CMD3 的握手，验证毒化是否复现。
+    # 仅 --probe-cmd3 开启；结果放 _cmd3 下划线字段，不落盘（不污染入池判定）。
+    if probe_cmd3 and "standard" in targets:
+        ok3, lat3 = await probe_standard(ip, timeout, with_cmd3=True)
+        server["_cmd3"] = {"ok": ok3, "latency": round(lat3, 3)}
+
     if discover and per:
         # 据实测结果修正申报协议（保序：standard / mac / ex）
         server["protocols"] = [p for p in ALL_PROTOCOLS if p in per]
@@ -145,6 +180,9 @@ async def main() -> None:
     ap.add_argument("--refresh", action="store_true", help="只重测status=ok的")
     ap.add_argument("--discover", action="store_true",
                     help="三种协议全测并据实修正 protocols（同时剔除 ip 非法的脏记录）")
+    ap.add_argument("--probe-cmd3", action="store_true",
+                    help="对照诊断：标准通道额外测一次「带已废弃 SETUP_CMD3」的握手，"
+                         "验证毒化是否复现（结果仅打印，不写回清单）")
     args = ap.parse_args()
 
     cfg = load_servers()
@@ -172,7 +210,8 @@ async def main() -> None:
     print("=" * 96)
     t0 = time.time()
     results = await asyncio.gather(
-        *[probe_one(s, args.timeout, args.discover) for s in servers]
+        *[probe_one(s, args.timeout, args.discover, probe_cmd3=args.probe_cmd3)
+          for s in servers]
     )
     elapsed = time.time() - t0
 
@@ -207,14 +246,28 @@ async def main() -> None:
             "%s=%s" % (p, ("%.3fs" % v) if v is not None else "-")
             for p, v in per.items()
         ) or "/".join(s.get("protocols", []))
-        print("  [OK] %-16s %-24s %-24s %.3fs  %s%s" % (
+        cmd3 = s.get("_cmd3")
+        cmd3_note = ""
+        if cmd3 is not None:
+            cmd3_note = "  [CMD3:%s%s]" % (
+                "通" if cmd3["ok"] else "毒化",
+                (" %.3fs" % cmd3["latency"]) if cmd3["ok"] else "",
+            )
+        print("  [OK] %-16s %-24s %-24s %.3fs  %s%s%s" % (
             s["ip"], "/".join(s.get("protocols", [])), s["name"], s["latency"],
-            "★" if s["fast_pool"] else " ", detail))
+            "★" if s["fast_pool"] else " ", detail, cmd3_note))
     if fail_list:
         print("\n不可用: %d台" % len(fail_list))
         for s in fail_list:
-            print("  [X] %-16s %-24s %s" % (
-                s["ip"], "/".join(s.get("protocols", [])), s["name"]))
+            cmd3 = s.get("_cmd3")
+            cmd3_note = ""
+            if cmd3 is not None:
+                cmd3_note = "  [CMD3:%s%s]" % (
+                    "通" if cmd3["ok"] else "毒化",
+                    (" %.3fs" % cmd3["latency"]) if cmd3["ok"] else "",
+                )
+            print("  [X] %-16s %-24s %s%s" % (
+                s["ip"], "/".join(s.get("protocols", [])), s["name"], cmd3_note))
     print("\n已写回 %s" % SERVERS_FILE)
 
 

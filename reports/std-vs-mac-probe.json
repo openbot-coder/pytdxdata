@@ -1,0 +1,380 @@
+{
+ "139.9.52.158": {
+  "std": [
+   false,
+   0,
+   2.1969602999888593,
+   "ConnectionRefusedError: [WinError 1225] 远程计算机拒绝网络连接。"
+  ],
+  "mac": [
+   false,
+   0,
+   2.2097606000024825,
+   "ConnectionRefusedError: [WinError 1225] 远程计算机拒绝网络连接。"
+  ]
+ },
+ "103.251.85.94": {
+  "std": [
+   false,
+   0,
+   0.4500545000046259,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   true,
+   100,
+   0.29596020000462886,
+   "2026-12-22"
+  ]
+ },
+ "103.221.142.82": {
+  "std": [
+   false,
+   0,
+   2.3161509000055958,
+   "ConnectionRefusedError: [WinError 1225] 远程计算机拒绝网络连接。"
+  ],
+  "mac": [
+   false,
+   0,
+   2.3012822000018787,
+   "ConnectionRefusedError: [WinError 1225] 远程计算机拒绝网络连接。"
+  ]
+ },
+ "218.106.92.182": {
+  "std": [
+   false,
+   0,
+   0.25699880000320263,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   false,
+   0,
+   6.24954410000646,
+   "ConnectionError: 通信超时 218.106.92.182 (6.0s)"
+  ]
+ },
+ "218.106.92.183": {
+  "std": [
+   false,
+   0,
+   0.2831145999953151,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   false,
+   0,
+   6.223176599989529,
+   "ConnectionError: 通信超时 218.106.92.183 (6.0s)"
+  ]
+ },
+ "220.178.55.86": {
+  "std": [
+   false,
+   0,
+   0.34521489999315236,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   false,
+   0,
+   6.270532099995762,
+   "ConnectionError: 通信超时 220.178.55.86 (6.0s)"
+  ]
+ },
+ "220.178.55.71": {
+  "std": [
+   false,
+   0,
+   0.3464061999984551,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   false,
+   0,
+   6.282727600002545,
+   "ConnectionError: 通信超时 220.178.55.71 (6.0s)"
+  ]
+ },
+ "117.34.114.16": {
+  "std": [
+   false,
+   0,
+   0.38504709998960607,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   true,
+   100,
+   0.36883160000434145,
+   "2026-12-22"
+  ]
+ },
+ "159.75.55.232": {
+  "std": [
+   false,
+   0,
+   0.14345270000922028,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   false,
+   0,
+   0.17901100000017323,
+   "ConnectionError: 通信错误 159.75.55.232: [WinError 64] 指定的网络名不再可用。"
+  ]
+ },
+ "117.34.114.17": {
+  "std": [
+   false,
+   0,
+   0.39803469998878427,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   true,
+   100,
+   0.3921942000015406,
+   "2026-12-22"
+  ]
+ },
+ "117.34.114.14": {
+  "std": [
+   false,
+   0,
+   0.3263073000125587,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   true,
+   100,
+   0.3376181999919936,
+   "2026-12-22"
+  ]
+ },
+ "117.34.114.15": {
+  "std": [
+   false,
+   0,
+   0.3298702000029152,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   true,
+   100,
+   0.397672799997963,
+   "2026-12-22"
+  ]
+ },
+ "117.34.114.13": {
+  "std": [
+   false,
+   0,
+   0.3548741999984486,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   true,
+   100,
+   0.3306772999931127,
+   "2026-12-22"
+  ]
+ },
+ "117.34.114.27": {
+  "std": [
+   false,
+   0,
+   2.4595697000040673,
+   "ConnectionRefusedError: [WinError 1225] 远程计算机拒绝网络连接。"
+  ],
+  "mac": [
+   false,
+   0,
+   2.442503999991459,
+   "ConnectionRefusedError: [WinError 1225] 远程计算机拒绝网络连接。"
+  ]
+ },
+ "117.34.114.18": {
+  "std": [
+   false,
+   0,
+   0.3696581999975024,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   true,
+   100,
+   0.3534351999987848,
+   "2026-12-22"
+  ]
+ },
+ "117.34.114.20": {
+  "std": [
+   false,
+   0,
+   0.41625560000829864,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   true,
+   100,
+   0.3369805999973323,
+   "2026-12-22"
+  ]
+ },
+ "117.34.114.30": {
+  "std": [
+   false,
+   0,
+   6.00374980000197,
+   "TimeoutError: "
+  ],
+  "mac": [
+   false,
+   0,
+   6.006779399991501,
+   "TimeoutError: "
+  ]
+ },
+ "58.67.221.146": {
+  "std": [
+   false,
+   0,
+   0.15539949999947567,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   true,
+   100,
+   0.18792219999886584,
+   "2026-12-22"
+  ]
+ },
+ "59.36.5.11": {
+  "std": [
+   false,
+   0,
+   0.18862739999894984,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   true,
+   100,
+   0.1973874999966938,
+   "2026-12-22"
+  ]
+ },
+ "60.12.136.251": {
+  "std": [
+   false,
+   0,
+   0.2637185999919893,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   true,
+   100,
+   0.2636127000005217,
+   "2026-12-22"
+  ]
+ },
+ "60.12.136.250": {
+  "std": [
+   false,
+   0,
+   0.4516455999983009,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   true,
+   100,
+   0.4359184000059031,
+   "2026-12-22"
+  ]
+ },
+ "115.238.90.170": {
+  "std": [
+   false,
+   0,
+   0.4199181000003591,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   true,
+   100,
+   0.32118840000475757,
+   "2026-12-22"
+  ]
+ },
+ "180.153.18.170": {
+  "std": [
+   false,
+   0,
+   0.28569920000154525,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   true,
+   100,
+   0.29299230000469834,
+   "2026-12-22"
+  ]
+ },
+ "115.238.90.165": {
+  "std": [
+   false,
+   0,
+   0.30381100000522565,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   true,
+   100,
+   0.314875199997914,
+   "2026-12-22"
+  ]
+ },
+ "60.191.117.167": {
+  "std": [
+   false,
+   0,
+   0.39713869999104645,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   true,
+   100,
+   0.3213652000122238,
+   "2026-12-22"
+  ]
+ },
+ "218.75.126.9": {
+  "std": [
+   false,
+   0,
+   0.34541180000815075,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   true,
+   100,
+   0.32465809999848716,
+   "2026-12-22"
+  ]
+ },
+ "115.238.56.198": {
+  "std": [
+   false,
+   0,
+   0.3167536000109976,
+   "TdxDecodeError: K线响应为空（声称800条但首条解析失败:day datetime 解包失败 @2 fmt=<I: unpack_from re"
+  ],
+  "mac": [
+   true,
+   100,
+   0.29678689999855123,
+   "2026-12-22"
+  ]
+ }
+}

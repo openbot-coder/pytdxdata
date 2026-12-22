@@ -1,6 +1,6 @@
 # pytdxdata 对外接口清单
 
-> 以 `src/pytdxdata` 源码为准整理（**1.0.0**）。分四类：Python API / 数据模型 / 辅助模块 / CLI。
+> 以 `src/pytdxdata` 源码为准整理（**1.0.1**）。分四类：Python API / 数据模型 / 辅助模块 / CLI。
 >
 > 1.0 起另有 **`pytdxdata.raw`** 基础协议层（41 Cmd 1:1 直通），见 [raw 接口](api/raw.md)；
 > 报价 parquet 落盘走内置 Rust `_core`（无需 pyarrow）。

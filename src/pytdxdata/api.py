@@ -1828,6 +1828,14 @@ class TdxData:
         stat = MarketStat()
         qmap = {x.code: x for x in q}
         q5 = qmap.get("880005")
+        if not q5:
+            # 不再静默返回全 0：报价缺失往往是握手/通道退化（issue #22），
+            # 静默全 0 会把故障伪装成「今日零涨跌」。
+            log.warning(
+                "get_market_stat: 880005 报价缺失（共取回 %d 条），"
+                "涨跌家数/总成交额将为 0，请检查 standard 通道握手与 0x05053E",
+                len(q),
+            )
         if q5:
             # 880005「涨跌家数」的四个报价字段本身就是家数，不是价格：
             #   price=上涨 / open=下跌 / low=平盘 / high=总数（不含当日无成交）。
